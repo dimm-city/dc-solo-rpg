@@ -12,7 +12,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { browser } from '$app/environment';
 	import { resolve as resolvePath } from '$app/paths';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { untrack } from 'svelte';
 	import { animationTokensCss } from '$lib/constants/animations.js';
 	import { appPath } from '$lib/configuration/appPath.js';
@@ -28,7 +28,7 @@
 	// Show dice only when on game screens (not home, not about). SvelteKit resolves to a
 	// relative path while a page renders on the server, so it is read against the page's URL.
 	const showDice = $derived(
-		$page.url.pathname.startsWith(new URL(resolvePath(appPath('/game/')), $page.url).pathname)
+		page.url.pathname.startsWith(new URL(resolvePath(appPath('/game/')), page.url).pathname)
 	);
 	const diceRolling = $derived(diceState.isRolling);
 

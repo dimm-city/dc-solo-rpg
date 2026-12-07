@@ -36,7 +36,7 @@
 	],
 	"peerDependencies": {
 		"svelte": "^5.43.5",
-		"@sveltejs/kit": "^2.49.0"
+		"@sveltejs/kit": "^2.49.0 || ^3.0.0"
 	},
 	"devDependencies": {
 		"@auth/sveltekit": "^1.11.1",
