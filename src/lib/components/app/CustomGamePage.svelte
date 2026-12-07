@@ -1,4 +1,11 @@
 <script>
+	/**
+	 * CustomGamePage - plays a game stored in this browser (an uploaded one, or one from a
+	 * GitHub source), full screen.
+	 *
+	 * @prop {string} slug The game's slug, from the page's URL
+	 * @prop {{ name: string }} [player] Who is playing; a guest by default
+	 */
 	import Game from '$lib/components/Game.svelte';
 	import { initializeGame } from '$lib/stores/gameInit.js';
 	import { gameState } from '$lib/stores/gameStore.svelte.js';
@@ -6,20 +13,20 @@
 	import { getCustomGame } from '$lib/stores/customGames.js';
 	import { getSourceGame } from '$lib/stores/gameSources.svelte.js';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
 	import ErrorScreen from '$lib/components/ErrorScreen.svelte';
+	import GameLayout from './GameLayout.svelte';
+
+	/** @type {{ slug?: string, player?: { name: string } }} */
+	let { slug, player = { name: 'Guest' } } = $props();
 
 	const availableDiceThemes = getAllDiceThemes();
 	let gameConfig = $state(null);
-	let player = $state({ name: 'Guest' });
 	let error = $state(null);
 	const docTitle = $derived(
 		error ? 'Signal lost · Dream Console' : `${gameConfig?.title ?? 'Loading'} · Dream Console`
 	);
 
 	onMount(() => {
-		const slug = $page.params.slug;
-
 		if (!slug) {
 			error = 'No game slug provided';
 			return;
@@ -52,17 +59,19 @@
 	<title>{docTitle}</title>
 </svelte:head>
 
-{#if error}
-	<ErrorScreen message={error} />
-{:else if gameConfig}
-	<div class="game-page" data-testid="game-page">
-		<Game systemSettings={{ player, availableDiceThemes }} />
-	</div>
-{:else}
-	<div class="loading-screen">
-		<p>Loading the game…</p>
-	</div>
-{/if}
+<GameLayout>
+	{#if error}
+		<ErrorScreen message={error} />
+	{:else if gameConfig}
+		<div class="game-page" data-testid="game-page">
+			<Game systemSettings={{ player, availableDiceThemes }} />
+		</div>
+	{:else}
+		<div class="loading-screen">
+			<p>Loading the game…</p>
+		</div>
+	{/if}
+</GameLayout>
 
 <style>
 	.game-page {

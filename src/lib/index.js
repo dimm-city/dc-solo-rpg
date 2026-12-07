@@ -1,5 +1,9 @@
 // Reexport your entry components here
+// The whole app, for a host that mounts it under a path (see "Embedding the app" in README.md)
 export { configureSoloRpg } from './configuration/appPath.js';
+export { default as AppShell } from './components/app/AppShell.svelte';
+export { default as HomePage } from './components/app/HomePage.svelte';
+export { default as CustomGamePage } from './components/app/CustomGamePage.svelte';
 export { default as Game } from './components/Game.svelte';
 export { default as GameSelector } from './components/GameSelector.svelte';
 export { default as Splash } from './components/Splash.svelte';
