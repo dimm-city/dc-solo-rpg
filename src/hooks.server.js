@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { sequence } from '@sveltejs/kit/hooks';
 import { handle as authHandle } from './auth.js';
-import { isPublicPath } from '$lib/auth/publicPaths.js';
+import { isPublicPath } from './routes/signin/publicPaths.js';
 
 // Google sign-in is turned off until there is an OAuth client for the deployed sites.
 // Set to true to require it again (needs GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and AUTH_SECRET).
