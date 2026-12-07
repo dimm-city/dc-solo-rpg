@@ -74,6 +74,65 @@ You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
 
+## Embedding the App in Another Site
+
+The package holds the whole app (the home screen, the play page, the dice and the global stylesheet), not only the game components, so another SvelteKit site can mount it under a path of its own, such as `/solo`. The standalone app in this repository is built from the same components: its routes only wrap them.
+
+Install the package (it needs `svelte` 5.43.5 or later and `@sveltejs/kit` 2.49 or later), then add four route files. The home screen needs the browser (saved games and settings live there), so server-side rendering is turned off for these routes.
+
+```js
+// src/routes/solo/+layout.js
+export const ssr = false;
+```
+
+```svelte
+<!-- src/routes/solo/+layout.svelte -->
+<script>
+	import { AppShell, configureSoloRpg } from '@dimm-city/dc-solo-rpg';
+
+	let { children } = $props();
+
+	// The path these routes are served at: every link inside the app goes through it
+	configureSoloRpg({ basePath: '/solo' });
+</script>
+
+<AppShell>
+	{@render children()}
+</AppShell>
+```
+
+```svelte
+<!-- src/routes/solo/+page.svelte -->
+<script>
+	import { HomePage } from '@dimm-city/dc-solo-rpg';
+</script>
+
+<HomePage />
+```
+
+```svelte
+<!-- src/routes/solo/game/custom/[slug]/+page.svelte -->
+<script>
+	import { page } from '$app/state';
+	import { CustomGamePage } from '@dimm-city/dc-solo-rpg';
+</script>
+
+<CustomGamePage slug={page.params.slug} />
+```
+
+| Export                           | Props                                             | What it does                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `configureSoloRpg({ basePath })` |                                                   | Sets the path the app is mounted at (`''`, the site root, by default). Call it once, before anything renders.                                             |
+| `AppShell`                       | `children`                                        | Imports the global stylesheet and renders the motion tokens, the page's scroller (`<main>`), the dice container and the page transitions around the page. |
+| `HomePage`                       | `games` (`[]`), `signedIn` (`false`), `onsignout` | The home screen. `games` lists the site's built-in games (`{ slug, title, subtitle }`), which play at `/game/[slug]`, a route the site provides itself.   |
+| `CustomGamePage`                 | `slug`, `player` (`{ name: 'Guest' }`)            | Plays an uploaded game, or one from a GitHub source, full screen.                                                                                         |
+
+What the site provides:
+
+- **The dice assets at `/dice/`.** Copy the `sounds` and `textures` folders from `node_modules/@3d-dice/dice-box-threejs/public` into the site's `static/dice`. Everything else the app shows (fonts, the logo, the dice theme previews) is bundled with the package.
+- **The signed-in person, if there is one.** The package never signs anyone in. `HomePage` offers "Sign out" when `signedIn` is true and calls `onsignout`; `CustomGamePage` takes the player's name in `player`.
+- **A document of its own for the app.** `AppShell` imports the app's global stylesheet (also exported as `@dimm-city/dc-solo-rpg/styles.css`). It styles `html`, `body`, `main`, headings and form controls, and it stops the page itself from scrolling: the app scrolls inside `AppShell`. So keep the site's own stylesheet out of these routes, and make every link between the site and the app a full page load (`data-sveltekit-reload`), because a stylesheet stays in the document after a client-side navigation. Anything the site adds to these pages (a bar that leads back to the site, say) goes inside `AppShell`, above `HomePage`, where it scrolls with the app.
+
 ## Authentication Setup
 
 > **Sign-in is currently turned off** (`REQUIRE_SIGN_IN = false` in `src/hooks.server.js`), so anyone can play without an account and no OAuth settings are needed.
