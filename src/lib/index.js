@@ -1,4 +1,5 @@
 // Reexport your entry components here
+export { configureSoloRpg } from './configuration/appPath.js';
 export { default as Game } from './components/Game.svelte';
 export { default as GameSelector } from './components/GameSelector.svelte';
 export { default as Splash } from './components/Splash.svelte';

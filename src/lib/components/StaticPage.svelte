@@ -7,6 +7,7 @@
 	 * @prop {import('svelte').Snippet} children Page body
 	 */
 	import { resolve } from '$app/paths';
+	import { appPath } from '../configuration/appPath.js';
 	import NeuralBackground from './NeuralBackground.svelte';
 
 	let { title, children } = $props();
@@ -21,7 +22,7 @@
 
 <div class="static-page">
 	<nav class="static-nav" aria-label="Page">
-		<a class="back-link" href={resolve('/')}>
+		<a class="back-link" href={resolve(appPath('/'))}>
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				width="20"

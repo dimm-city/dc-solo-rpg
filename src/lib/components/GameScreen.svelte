@@ -3,6 +3,7 @@
 	import { fade } from 'svelte/transition';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { appPath } from '../configuration/appPath.js';
 	import { marked } from 'marked';
 	import { sanitizeHtml } from '../utils/sanitizeHtml.js';
 	import '../game.css';
@@ -448,9 +449,9 @@
 		await exitGame();
 		// Full page reload to ensure clean state
 		if (typeof window !== 'undefined') {
-			window.location.href = '/';
+			window.location.href = resolve(appPath('/'));
 		} else {
-			goto(resolve('/'));
+			goto(resolve(appPath('/')));
 		}
 	}
 
@@ -497,7 +498,7 @@
 		// An ending reached on the way was saved as a completed game already
 		if (gameState.state !== 'gameOver') await saveGame(gameState);
 
-		await goto(resolve('/'));
+		await goto(resolve(appPath('/')));
 		await exitGame();
 	}
 
