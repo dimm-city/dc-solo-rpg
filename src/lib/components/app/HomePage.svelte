@@ -4,7 +4,7 @@
 	 * with its save, plus the Story Library, Settings, the Game Guide and About.
 	 *
 	 * @prop {{slug: string, title: string, subtitle?: string}[]} [games] The site's built-in
-	 *   games, played at /game/[slug]; none by default
+	 *   games, played at /game/[slug] under the path the app is mounted at; none by default
 	 * @prop {boolean} [signedIn] Someone is signed in: the header menu offers "Sign out"
 	 * @prop {() => void} [onsignout] Called when "Sign out" is chosen
 	 * @prop {import('svelte').Snippet} [bar] A host's own bar (a way back to its site, say),
