@@ -5,7 +5,7 @@
 	 * @prop {2|3} [level=3] Heading level of the section titles (3 inside a modal, 2 on a page)
 	 * @prop {string} [appVersion]
 	 */
-	let { level = 3, appVersion = '0.2.0' } = $props();
+	let { level = 3, appVersion = '0.3.0' } = $props();
 
 	const uid = $props.id();
 	const headingTag = `h${level}`;

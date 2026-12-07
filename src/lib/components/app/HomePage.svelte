@@ -60,7 +60,7 @@
 	let { games = [], signedIn = false, onsignout } = $props();
 
 	// App version - hardcoded for now (matches package.json)
-	const APP_VERSION = '0.2.0';
+	const APP_VERSION = '0.3.0';
 
 	/** 'splash' (first visit on this install), 'first-run' (the one-time choice) or 'games' */
 	let view = $state(null);
