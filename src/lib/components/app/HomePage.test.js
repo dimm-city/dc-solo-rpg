@@ -1,9 +1,11 @@
 /**
  * HomePage with no built-in games, a host's case: the games list says that it is looking for
- * games, why it found none, or that there are none, instead of staying blank.
+ * games, why it found none, or that there are none, instead of staying blank. Also the host's
+ * `bar` snippet, shown at the top of the games list.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/svelte';
+import { createRawSnippet } from 'svelte';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { resetGameSources, seedDefaultSources } from '../../stores/gameSources.svelte.js';
@@ -132,5 +134,16 @@ describe('HomePage without built-in games', () => {
 
 		await waitFor(() => expect(cards()).toHaveLength(1));
 		expect(empty()).toBeNull();
+	});
+
+	it('renders the host’s bar first in the games list', async () => {
+		stubGitHub(listing)();
+		const bar = createRawSnippet(() => ({
+			render: () => '<nav data-testid="host-bar">Back to the site</nav>'
+		}));
+		render(HomePage, { bar });
+
+		const home = await screen.findByTestId('home-page');
+		expect(home.firstElementChild).toBe(screen.getByTestId('host-bar'));
 	});
 });

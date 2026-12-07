@@ -7,6 +7,8 @@
 	 *   games, played at /game/[slug]; none by default
 	 * @prop {boolean} [signedIn] Someone is signed in: the header menu offers "Sign out"
 	 * @prop {() => void} [onsignout] Called when "Sign out" is chosen
+	 * @prop {import('svelte').Snippet} [bar] A host's own bar (a way back to its site, say),
+	 *   shown above the header of the games list and nowhere else
 	 */
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -59,10 +61,11 @@
 	 * @type {{
 	 *   games?: { slug: string, title: string, subtitle?: string }[],
 	 *   signedIn?: boolean,
-	 *   onsignout?: () => void
+	 *   onsignout?: () => void,
+	 *   bar?: import('svelte').Snippet
 	 * }}
 	 */
-	let { games = [], signedIn = false, onsignout } = $props();
+	let { games = [], signedIn = false, onsignout, bar } = $props();
 
 	// App version - hardcoded for now (matches package.json)
 	const APP_VERSION = '0.3.0';
@@ -453,6 +456,10 @@
 		inert={anyModalOpen ? true : undefined}
 		aria-hidden={anyModalOpen ? 'true' : undefined}
 	>
+		<!-- Inside the view, so the view's full height includes it; the Story Library and story
+		     mode cover the whole page and would lie over anything placed outside -->
+		{@render bar?.()}
+
 		<input
 			type="file"
 			accept=".game.md,.md"
