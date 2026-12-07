@@ -4,7 +4,8 @@
 	 * GitHub source), full screen.
 	 *
 	 * @prop {string} slug The game's slug, from the page's URL
-	 * @prop {{ name: string }} [player] Who is playing; a guest by default
+	 * @prop {{ name: string } | null} [player] Who is playing. Left out, null or without a name:
+	 *   a guest
 	 */
 	import Game from '$lib/components/Game.svelte';
 	import { initializeGame } from '$lib/stores/gameInit.js';
@@ -16,8 +17,12 @@
 	import ErrorScreen from '$lib/components/ErrorScreen.svelte';
 	import GameLayout from './GameLayout.svelte';
 
-	/** @type {{ slug?: string, player?: { name: string } }} */
-	let { slug, player = { name: 'Guest' } } = $props();
+	/** @type {{ slug?: string, player?: { name: string } | null }} */
+	let { slug, player } = $props();
+
+	/** The host named a player (a host's guest is null, or has no name) */
+	const named = $derived(Boolean(player?.name?.trim()));
+	const who = $derived(named ? player : { name: 'Guest' });
 
 	const availableDiceThemes = getAllDiceThemes();
 	let gameConfig = $state(null);
@@ -50,7 +55,12 @@
 
 		if (!isAlreadyLoaded) {
 			// Initialize game state
-			initializeGame(gameConfig, player);
+			initializeGame(gameConfig, who);
+		} else if (named) {
+			// A continued game is played under the name the host gives now, not the one its save
+			// was started under; a guest leaves the save's name as it is
+			gameState.player = who;
+			gameState.playerName = who.name;
 		}
 	});
 </script>
@@ -64,7 +74,7 @@
 		<ErrorScreen message={error} />
 	{:else if gameConfig}
 		<div class="game-page" data-testid="game-page">
-			<Game systemSettings={{ player, availableDiceThemes }} />
+			<Game systemSettings={{ player: who, availableDiceThemes }} />
 		</div>
 	{:else}
 		<div class="loading-screen">
