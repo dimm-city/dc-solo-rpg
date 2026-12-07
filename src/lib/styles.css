@@ -159,7 +159,7 @@
 
 	/* === MOTION ===
 	   Durations and easings (--dur-*, --ease-*, and the older --transition-* and --anim-*
-	   names) come from src/lib/constants/animations.js, rendered on :root by +layout.svelte.
+	   names) come from src/lib/constants/animations.js, rendered on :root by AppShell.svelte.
 	   Do not define motion numbers here. */
 
 	/* === AUGMENTED UI SIZES === */

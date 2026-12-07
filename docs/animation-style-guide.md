@@ -9,7 +9,7 @@
 ## The Standard (v2) — read this first
 
 One token set lives in `src/lib/constants/animations.js`. `animationTokensCss()` renders the same
-values as CSS custom properties on `:root` (from `src/routes/+layout.svelte`), so JS and CSS can
+values as CSS custom properties on `:root` (from `src/lib/components/app/AppShell.svelte`), so JS and CSS can
 never disagree. `styles.css` defines no motion numbers of its own; a unit test checks that.
 
 | Token (JS)                             | CSS                       | Value     | Use                                              |
@@ -1300,7 +1300,7 @@ All animations must respect the `prefers-reduced-motion` media query. This is a 
 **Global implementation:**
 
 ```css
-/* From src/styles.css */
+/* From src/lib/styles.css */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -1729,7 +1729,7 @@ async function onDismiss() {
 
 - **Animation Constants:** `src/lib/constants/animations.js`
 - **Example Components:** `src/lib/components/OverlayModal.svelte`, `CardDeck.svelte`, `StoryMode.svelte`
-- **Global Styles:** `src/styles.css`
+- **Global Styles:** `src/lib/styles.css`
 - **WCAG 2.1 Animation Guidelines:** https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions
 - **Svelte Transitions Docs:** https://svelte.dev/docs/svelte/transition
 - **Chrome DevTools Performance:** https://developer.chrome.com/docs/devtools/performance
