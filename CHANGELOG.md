@@ -23,6 +23,7 @@ Version 0.3.0.
 - Every link and navigation inside the package (home, a game, "Read your story") goes through one path helper, `appPath` in `configuration/appPath.js`, and then SvelteKit's `resolve()`, so the app works under a base path.
 - The page's scroller (`<main>`) is rendered by `AppShell` instead of `src/app.html`, so the app does not depend on the document it is mounted in.
 - `peerDependencies.svelte` is `^5.43.5` (it was pinned to exactly `5.43.5`).
+- `dependencies.onnxruntime-web` is exactly `1.23.2` (it was `^1.23.2`): the on-device voice loads that version's WebAssembly files from jsDelivr, and a site that installed the package resolved the range to a newer runtime (1.31.1), which does not match them.
 
 ### Fixed
 

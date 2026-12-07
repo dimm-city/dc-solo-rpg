@@ -758,7 +758,7 @@ Nothing is bundled in the package or served from `static/`. At initialization th
 - `onnx/*.onnx` (the four models above)
 - `voice_styles/{F1,F2,M1,M2}.json` (pre-extracted voice style embeddings)
 
-The ONNX Runtime Web WASM files are loaded from jsDelivr (`ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/'`). Keep that version in step with the `onnxruntime-web` dependency. `static/assets/` only holds the upstream model card (`README.md`), `LICENSE` and `config.json`.
+The ONNX Runtime Web WASM files are loaded from jsDelivr (`ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/'`). Keep that version in step with the `onnxruntime-web` dependency, which is pinned to exactly `1.23.2` in `package.json` (no caret): a host site resolves a range afresh, and a newer runtime's JavaScript does not match the 1.23.2 files. `static/assets/` only holds the upstream model card (`README.md`), `LICENSE` and `config.json`.
 
 ### Key Files
 

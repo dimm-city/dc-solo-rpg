@@ -75,6 +75,6 @@
 		"dseg": "^0.46.0",
 		"idb": "^8.0.3",
 		"marked": "^17.0.0",
-		"onnxruntime-web": "^1.23.2"
+		"onnxruntime-web": "1.23.2"
 	}
 }

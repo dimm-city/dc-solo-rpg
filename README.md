@@ -78,7 +78,7 @@ You can preview the production build with `npm run preview`.
 
 The package holds the whole app (the home screen, the play page, the dice and the global stylesheet), not only the game components, so another SvelteKit site can mount it under a path of its own, such as `/solo`. The standalone app in this repository is built from the same components: its routes only wrap them.
 
-Install the package (it needs `svelte` 5.43.5 or later and `@sveltejs/kit` 2.49 or later), then add four route files. The home screen needs the browser (saved games and settings live there), so server-side rendering is turned off for these routes.
+Install the package (it needs `svelte` 5.43.5 or later and `@sveltejs/kit` 2.49 or later, and it brings `onnxruntime-web` at exactly 1.23.2, the version whose WebAssembly files the on-device voice loads from jsDelivr), then add four route files. The home screen needs the browser (saved games and settings live there), so server-side rendering is turned off for these routes.
 
 ```js
 // src/routes/solo/+layout.js
