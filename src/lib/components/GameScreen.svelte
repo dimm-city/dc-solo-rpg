@@ -5,7 +5,7 @@
 	import { resolve } from '$app/paths';
 	import { marked } from 'marked';
 	import { sanitizeHtml } from '../utils/sanitizeHtml.js';
-	import '../../game.css';
+	import '../game.css';
 	import { getAudioSettings, getGameplaySettings, speak } from '../stores/audioStore.svelte.js';
 	import { autoAdvance, autoRoll } from '../utils/autoPlay.js';
 	import { ANIMATION_DURATION } from '../constants/animations.js';

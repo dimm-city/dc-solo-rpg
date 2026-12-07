@@ -1,5 +1,5 @@
 <script>
-	import '../styles.css';
+	import '$lib/styles.css';
 	import { onNavigate } from '$app/navigation';
 	import { browser } from '$app/environment';
 	import { page } from '$app/stores';

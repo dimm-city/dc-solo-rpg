@@ -19,6 +19,7 @@
 	import { gameState } from '../../stores/gameStore.svelte.js';
 	import { ANIMATION_DURATION } from '../../constants/animations.js';
 	import { kingsTier, kingsSpoken } from './hudTiers.js';
+	import skull from '../../assets/skull-color-64.png';
 
 	// The fourth King: a hold, then four flares 250ms apart, each one beat long. The hold is
 	// whatever the 1.5s maximum leaves (350ms), so the card is seen before the skulls answer.
@@ -89,7 +90,7 @@
 					class:igniting={i === igniting}
 					class:dimming={i >= dimFrom && i < dimTo}
 					style="--i: {i}"
-					src="/skull-color-64.png"
+					src={skull}
 					alt=""
 				/>
 			{/each}
