@@ -10,8 +10,22 @@ import PlayerInfoBar from './PlayerInfoBar.svelte';
 import { gameState } from '../../stores/gameStore.svelte.js';
 import { resetSettings } from '../../stores/audioStore.svelte.js';
 
-// Reduced motion: the menu's fade is instant
+// Reduced motion: the menu's fade is instant. jsdom has no Web Animations API, which newer
+// Svelte versions call even for an instant fade out: a stand-in that finishes at once
 vi.hoisted(() => {
+	Element.prototype.animate = function () {
+		const animation = {
+			onfinish: null,
+			currentTime: 0,
+			effect: { getComputedTiming: () => ({ progress: 1 }) },
+			cancel() {},
+			finish() {},
+			play() {},
+			pause() {}
+		};
+		setTimeout(() => animation.onfinish?.(), 0);
+		return animation;
+	};
 	window.matchMedia = (query) => ({
 		matches: query.includes('reduce'),
 		media: query,
