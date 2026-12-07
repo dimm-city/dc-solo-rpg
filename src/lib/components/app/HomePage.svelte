@@ -36,7 +36,12 @@
 	import { gameSlug, homeGameList, saveRoundLabel } from '$lib/utils/homeGames.js';
 	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
 	import { getCustomGames, addCustomGame, removeCustomGame } from '$lib/stores/customGames.js';
-	import { getSourceGames, refreshGameSources } from '$lib/stores/gameSources.svelte.js';
+	import {
+		getGameSources,
+		getSourceGames,
+		isRefreshingSources,
+		refreshGameSources
+	} from '$lib/stores/gameSources.svelte.js';
 	import {
 		hasSavedGame,
 		getSaveMetadata,
@@ -72,6 +77,14 @@
 	let rulesFromFirstRun = false;
 
 	let allGames = $state([]);
+	/** The list was built once and the sources were asked: an empty list may now say why */
+	let listReady = $state(false);
+	/** Sources are being checked, or their games are on the way into the list */
+	const lookingForGames = $derived(isRefreshingSources() || getSourceGames().length > 0);
+	/** What the last check of a source ran into (the sentence Settings shows), or '' */
+	const sourceError = $derived(
+		getGameSources().find((source) => source.error)?.error.message ?? ''
+	);
 	let fileInput = $state(null);
 	let uploading = $state(false);
 	let gameSaveData = $state({});
@@ -140,6 +153,7 @@
 		// Sources not checked for an hour are asked again, in the background; their games (and
 		// the cached ones meanwhile) are already in the list
 		refreshGameSources().catch((error) => console.error('Game sources refresh failed:', error));
+		listReady = true;
 	});
 
 	onDestroy(() => clearTimeout(toastTimer));
@@ -480,6 +494,19 @@
 							ondeletesave={(g) => (confirmation = { kind: 'delete', game: g })}
 							onremove={(g) => (confirmation = { kind: 'remove', game: g })}
 						/>
+					{:else}
+						<!-- No built-in games (a host's case) and none from a source or an upload yet -->
+						{#if listReady}
+							<p class="games-empty" role="status" data-testid="games-empty">
+								{#if lookingForGames}
+									Looking for games…
+								{:else if sourceError}
+									{sourceError} Upload a game file from the menu to play now.
+								{:else}
+									No games yet. Upload a game file from the menu, or add a game source in Settings.
+								{/if}
+							</p>
+						{/if}
 					{/each}
 				</div>
 			</div>
@@ -579,6 +606,12 @@
 		.game-cards-grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+
+	/* The line shown in place of the cards while there are none */
+	.games-empty {
+		grid-column: 1 / -1;
+		margin: 0;
 	}
 
 	.sr-only {
