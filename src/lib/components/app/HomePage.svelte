@@ -14,48 +14,48 @@
 	import { resolve } from '$app/paths';
 	import { onMount, onDestroy } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { browser } from '$app/environment';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import AboutModal from '$lib/components/AboutModal.svelte';
-	import SettingsModal from '$lib/components/settings/SettingsModal.svelte';
-	import HelpModal from '$lib/components/HelpModal.svelte';
-	import DiceThemePicker from '$lib/components/DiceThemePicker.svelte';
-	import Splash from '$lib/components/Splash.svelte';
-	import NeuralBackground from '$lib/components/NeuralBackground.svelte';
-	import BrowseGames from '$lib/components/BrowseGames.svelte';
-	import StoryMode from '$lib/components/StoryMode.svelte';
-	import HomeHeader from '$lib/components/home/HomeHeader.svelte';
-	import HomeGameCard from '$lib/components/home/HomeGameCard.svelte';
-	import FirstRunPanel from '$lib/components/home/FirstRunPanel.svelte';
-	import Toast from '$lib/components/home/Toast.svelte';
+	import { browser } from '$app/env';
+	import ConfirmModal from '#lib/components/ConfirmModal.svelte';
+	import AboutModal from '#lib/components/AboutModal.svelte';
+	import SettingsModal from '#lib/components/settings/SettingsModal.svelte';
+	import HelpModal from '#lib/components/HelpModal.svelte';
+	import DiceThemePicker from '#lib/components/DiceThemePicker.svelte';
+	import Splash from '#lib/components/Splash.svelte';
+	import NeuralBackground from '#lib/components/NeuralBackground.svelte';
+	import BrowseGames from '#lib/components/BrowseGames.svelte';
+	import StoryMode from '#lib/components/StoryMode.svelte';
+	import HomeHeader from '#lib/components/home/HomeHeader.svelte';
+	import HomeGameCard from '#lib/components/home/HomeGameCard.svelte';
+	import FirstRunPanel from '#lib/components/home/FirstRunPanel.svelte';
+	import Toast from '#lib/components/home/Toast.svelte';
 	import {
 		hasSeenInstructions,
 		markInstructionsAsSeen,
 		hasSeenSplash,
 		markSplashSeen,
 		setRuleTipsEnabled
-	} from '$lib/utils/instructionsStorage.js';
-	import { gameSlug, homeGameList, saveRoundLabel } from '$lib/utils/homeGames.js';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
-	import { getCustomGames, addCustomGame, removeCustomGame } from '$lib/stores/customGames.js';
+	} from '#lib/utils/instructionsStorage.js';
+	import { gameSlug, homeGameList, saveRoundLabel } from '#lib/utils/homeGames.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
+	import { getCustomGames, addCustomGame, removeCustomGame } from '#lib/stores/customGames.js';
 	import {
 		getGameSources,
 		getSourceGames,
 		isRefreshingSources,
 		refreshGameSources
-	} from '$lib/stores/gameSources.svelte.js';
+	} from '#lib/stores/gameSources.svelte.js';
 	import {
 		hasSavedGame,
 		getSaveMetadata,
 		loadAllSaves,
 		migrateFromLocalStorage,
 		clearLocalStorageSaves
-	} from '$lib/stores/indexedDBStorage.js';
-	import { resumeGame, deleteSavedGame } from '$lib/stores/gameActions.svelte.js';
-	import { initializeAudioStore } from '$lib/stores/audioStore.svelte.js';
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { latestCompletedStory } from '$lib/components/browse/latestStory.js';
-	import { appPath } from '$lib/configuration/appPath.js';
+	} from '#lib/stores/indexedDBStorage.js';
+	import { resumeGame, deleteSavedGame } from '#lib/stores/gameActions.svelte.js';
+	import { initializeAudioStore } from '#lib/stores/audioStore.svelte.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { latestCompletedStory } from '#lib/components/browse/latestStory.js';
+	import { appPath } from '#lib/configuration/appPath.js';
 
 	/**
 	 * @type {{

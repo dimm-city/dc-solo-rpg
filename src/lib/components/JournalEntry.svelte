@@ -6,7 +6,7 @@
 	import { fade } from 'svelte/transition';
 	import { resolve } from '$app/paths';
 	import { appPath } from '../configuration/appPath.js';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 	import { getAudioSettings, getGameplaySettings, speak } from '../stores/audioStore.svelte.js';
 	import VoiceNote from './journal/VoiceNote.svelte';
 	import AutoJournalTimer from './journal/AutoJournalTimer.svelte';

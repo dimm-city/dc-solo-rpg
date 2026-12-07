@@ -7,7 +7,7 @@ import { isPublicPath } from './routes/signin/publicPaths.js';
 // Set to true to require it again (needs GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and AUTH_SECRET).
 const REQUIRE_SIGN_IN = false;
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 async function authorize({ event, resolve }) {
 	const { pathname } = event.url;
 	const session = await event.locals.auth();
@@ -21,7 +21,7 @@ async function authorize({ event, resolve }) {
 	return resolve(event);
 }
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 const withoutAuth = ({ event, resolve }) => resolve(event);
 
 export const handle = REQUIRE_SIGN_IN ? sequence(authHandle, authorize) : withoutAuth;

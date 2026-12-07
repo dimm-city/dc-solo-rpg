@@ -14,7 +14,7 @@ import { logger } from '../../utils/logger.js';
 import CustomGamePage from './CustomGamePage.svelte';
 
 // The game itself is not under test: the page only has to start it
-vi.mock('$lib/components/Game.svelte', () => ({ default: () => {} }));
+vi.mock('#lib/components/Game.svelte', () => ({ default: () => {} }));
 
 const SLUG = 'ghost-in-the-machine';
 const gameMarkdown = readFileSync(

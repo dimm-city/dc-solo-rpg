@@ -10,13 +10,13 @@
 	 */
 	import '../../styles.css';
 	import { onNavigate } from '$app/navigation';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { resolve as resolvePath } from '$app/paths';
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import { animationTokensCss } from '$lib/constants/animations.js';
-	import { appPath } from '$lib/configuration/appPath.js';
-	import { initializeDiceBox, resetDiceBox, diceState } from '$lib/stores/diceStore.svelte.js';
+	import { animationTokensCss } from '#lib/constants/animations.js';
+	import { appPath } from '#lib/configuration/appPath.js';
+	import { initializeDiceBox, resetDiceBox, diceState } from '#lib/stores/diceStore.svelte.js';
 
 	/** @type {{ children: import('svelte').Snippet }} */
 	let { children } = $props();

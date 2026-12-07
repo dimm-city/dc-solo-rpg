@@ -11,7 +11,7 @@
 	import ContentModal from './ContentModal.svelte';
 	import GeneratedStory from './story/GeneratedStory.svelte';
 	import AISettingsForm from './story/AISettingsForm.svelte';
-	import { useStoryGeneration } from '$lib/composables/useStoryGeneration.svelte.js';
+	import { useStoryGeneration } from '#lib/composables/useStoryGeneration.svelte.js';
 
 	let {
 		savedGame = null, // Complete saved game object

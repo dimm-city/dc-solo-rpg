@@ -1,5 +1,5 @@
 <script>
-	import AppShell from '$lib/components/app/AppShell.svelte';
+	import AppShell from '#lib/components/app/AppShell.svelte';
 
 	let { children, data } = $props();
 </script>

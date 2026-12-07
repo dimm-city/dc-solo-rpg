@@ -1,4 +1,4 @@
-import { ttsService } from '$lib/services/tts/textToSpeech.js';
+import { ttsService } from '#lib/services/tts/textToSpeech.js';
 import { logger } from '../utils/logger.js';
 import { isReadAloudOn } from '../utils/playMode.js';
 

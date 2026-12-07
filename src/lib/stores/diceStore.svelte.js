@@ -2,7 +2,7 @@ import DiceBox from '@3d-dice/dice-box-threejs';
 import { asset } from '$app/paths';
 import { gameState } from './gameStore.svelte.js';
 import { randomInt } from '../services/random.js';
-import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 import { logger } from '../utils/logger.js';
 
 /**
@@ -105,7 +105,7 @@ export async function initializeDiceBox(container) {
 
 	const config = {
 		// The site's static/dice folder: under its base (or assets) path, if it has one
-		assetPath: asset('/dice/'),
+		assetPath: asset('dice/'),
 		sounds: true,
 		volume: 100,
 		baseScale: 100,

@@ -71,7 +71,7 @@ The easiest way to use DimmCityAI TTS is through the game's settings interface:
 ### Using in a Game Component
 
 ```javascript
-import { ttsService } from '$lib/services/tts/textToSpeech.js';
+import { ttsService } from '#lib/services/tts/textToSpeech.js';
 
 // Initialize once (e.g., in settings or game initialization)
 await ttsService.setProvider('dimmcityai', {

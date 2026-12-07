@@ -1,5 +1,5 @@
 <script>
-	import GameLayout from '$lib/components/app/GameLayout.svelte';
+	import GameLayout from '#lib/components/app/GameLayout.svelte';
 
 	let { children } = $props();
 </script>

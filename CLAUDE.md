@@ -198,8 +198,8 @@ lose-message: Defeat message
 
 ```svelte
 <script>
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { someAction } from '$lib/stores/gameActions.svelte.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { someAction } from '#lib/stores/gameActions.svelte.js';
 
 	// Access reactive state directly
 	$: tower = gameState.tower;
@@ -322,7 +322,7 @@ Per SRD, rules should be revealed **through play**, not presented upfront. Card 
 All randomness goes through `src/lib/services/random.js`:
 
 ```javascript
-import { rollDie, rollAdvantage, rollDisadvantage } from '$lib/services/random.js';
+import { rollDie, rollAdvantage, rollDisadvantage } from '#lib/services/random.js';
 
 // Standard roll
 const roll = rollDie(20); // 1-20
@@ -337,7 +337,7 @@ const surrealRoll = rollDisadvantage(20); // 2d20 keep low
 **Testing Support:** The random service can be mocked for deterministic tests:
 
 ```javascript
-import { mockDieRoll, mockDieRollSequence, resetRNG } from '$lib/services/random.js';
+import { mockDieRoll, mockDieRollSequence, resetRNG } from '#lib/services/random.js';
 
 // Mock a single roll
 mockDieRoll(20); // Next roll will be natural 20
@@ -456,9 +456,9 @@ npm run package  # Prepares for publishing
 A host SvelteKit site mounts the whole app under a path with a few route files (README, "Embedding the App in Another Site"): a layout that calls `configureSoloRpg({ basePath: '/solo' })` and renders `<AppShell>`, a page with `<HomePage>`, and `game/custom/[slug]` with `<CustomGamePage>`. The standalone routes wrap the same three components, so both run the same code. Rules that keep this working:
 
 - **Paths**: never write a root path in `src/lib`. Every link and navigation goes through `appPath` and then SvelteKit's `resolve()`: `goto(resolve(appPath('/game/custom/[slug]'), { slug }))`, `href={resolve(appPath('/'))}`. `appPath` adds the configured base path (`''` standalone), `resolve` adds SvelteKit's own `base` and fills in the parameters. `configureSoloRpg` is module-level, not context: the path is fixed per deployment and holds nothing per user.
-- **The user**: the package never signs anyone in and does not import Auth.js. `HomePage` takes `signedIn` and `onsignout`; `CustomGamePage` takes `player` (`{ name }`; left out, `null` or without a name, the player is `Guest`). A continued game takes the name of the `player` passed now, and keeps its save's name for a guest. Sign-in lives in the standalone routes (`src/auth.js`, `src/routes/signin/`).
+- **The user**: the package never signs anyone in and does not import Auth.js. `HomePage` takes `signedIn` and `onsignout`; `CustomGamePage` takes `player` (`{ name }`; left out, `null` or without a name, the player is `Guest`). A continued game takes the name of the `player` passed now, and keeps its save's name for a guest. Sign-in lives in the standalone routes (`src/auth.js`, which calls `@auth/core` itself because `@auth/sveltekit` does not support SvelteKit 3, and `src/routes/signin/`).
 - **The document**: nothing may depend on `src/app.html`. `AppShell` renders the page's scroller (`<main>`) itself; a host's `app.html` has only SvelteKit's `<div style="display: contents">`.
-- **Files**: fonts and pictures are imported from `src/lib/assets` (`import logo from '../../assets/d20-150.png'`, `url('./assets/fonts/lixdu.woff')` in `styles.css`, the dice previews by name in `configuration/dicePreviews.js`), never read from `static/`. The one exception is the dice-box assets at `/dice/` (`asset('/dice/')` in `diceStore`). Do not use `import.meta.glob` in `src/lib`: a host's dev server pre-bundles Svelte libraries, and a glob inside a pre-bundled file finds nothing (it works in a build, and in this repository).
+- **Files**: fonts and pictures are imported from `src/lib/assets` (`import logo from '../../assets/d20-150.png'`, `url('./assets/fonts/lixdu.woff')` in `styles.css`, the dice previews by name in `configuration/dicePreviews.js`), never read from `static/`. The one exception is the dice-box assets at `/dice/` (`asset('dice/')` in `diceStore`; SvelteKit 3 takes the path without its leading slash). Do not use `import.meta.glob` in `src/lib`: a host's dev server pre-bundles Svelte libraries, and a glob inside a pre-bundled file finds nothing (it works in a build, and in this repository).
 - **The host's bar**: a host passes its own bar (a way back to its site) to `HomePage` as the `bar` snippet, rendered first inside the games view (`.home-view.home-screen`), so the view's `min-height: 100%` includes it. Nothing of the host's goes beside `HomePage` inside `AppShell`: the Story Library (`position: absolute`) and story mode (`position: fixed`) fill the page and would lie over it.
 - **No built-in games**: a host passes no `games`, so the list can be empty. `HomePage` then shows one line (`.games-empty`): "Looking for games…" while the sources are checked, the source's error if the check failed, or that there are no games.
 - **The stylesheet stays global** (`:root`, `html`, `body`, `main`, headings, form controls). A host keeps it apart from its own styles with a full page load between its pages and the app.
@@ -495,8 +495,8 @@ export const myAction = () => {
 ```svelte
 <!-- src/lib/components/MyComponent.svelte -->
 <script>
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { myAction } from '$lib/stores/gameActions.svelte.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { myAction } from '#lib/stores/gameActions.svelte.js';
 
 	// Access reactive state
 	$: value = gameState.someValue;
@@ -549,7 +549,7 @@ describe('My Feature', () => {
 | `DRAW_PAUSE`              | (none)                 | 100ms   | Gap before the next card is drawn   |
 
 ```javascript
-import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '$lib/constants/animations.js';
+import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '#lib/constants/animations.js';
 
 in:fade={{ duration: ANIMATION_DURATION.ENTER }} // 200ms
 ```
@@ -641,7 +641,7 @@ Standard 200ms modal with fog overlay, used project-wide:
 
 ```svelte
 <script>
-	import OverlayModal from '$lib/components/OverlayModal.svelte';
+	import OverlayModal from '#lib/components/OverlayModal.svelte';
 	let showModal = false;
 </script>
 
@@ -770,7 +770,7 @@ The ONNX Runtime Web WASM files are loaded from jsDelivr (`ort.env.wasm.wasmPath
 ### Usage
 
 ```javascript
-import { SupertonicTTSProvider } from '$lib/services/tts/providers/SupertonicTTSProvider.js';
+import { SupertonicTTSProvider } from '#lib/services/tts/providers/SupertonicTTSProvider.js';
 
 const provider = new SupertonicTTSProvider();
 await provider.initialize({ voice: 'F1', speed: 1.0 }); // downloads models; can take a while
@@ -791,8 +791,9 @@ await provider.speak('Hello world');
 
 ## Notes
 
-- **Node version**: Requires Node.js >= 20.0.0 (use `nvm use` if available)
-- **Svelte version**: 5.43.5 (uses modern runes API)
+- **Node version**: Requires Node.js ^22.19.0 or >= 24 (`engines`; use `nvm use` if available)
+- **SvelteKit version**: 3 (`@sveltejs/kit` ^3.0.0 as a peer), on Vite 8. There is no `svelte.config.js`: the SvelteKit options (adapter, version) are passed to `sveltekit({ ... })` in `vite.config.js`. Kit 3 removed `$lib` and `$app/stores`, and `asset()` takes a path without a leading slash: import library files as `#lib/...` (the `imports` field in `package.json`; `svelte-package` rewrites them to relative paths in `dist`), read the page from `$app/state`, `browser` from `$app/env`, and server environment variables from `$app/env/private` (declared in `src/env.js`).
+- **Svelte version**: 5.59 in development and ^5.57.1 as a peer, what SvelteKit 3 needs (uses modern runes API)
 - **Package scope**: `@dimm-city/dc-solo-rpg`
 - **License**: CC-BY-4.0 (Creative Commons Attribution)
 - **Attribution required**: See LICENSE file for Wretched and Alone attribution requirements

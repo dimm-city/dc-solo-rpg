@@ -1,10 +1,20 @@
+import adapter from 'svelte-adapter-azure-swa';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
 import { svelteTesting } from '@testing-library/svelte/vite';
 
 export default defineConfig({
-	plugins: [sveltekit(), devtoolsJson(), svelteTesting()],
+	plugins: [
+		sveltekit({
+			adapter: adapter({ customStaticWebAppConfig: { platform: { apiRuntime: 'node:22' } } }),
+			version: {
+				name: process.env.npm_package_version || 'development'
+			}
+		}),
+		devtoolsJson(),
+		svelteTesting()
+	],
 	test: {
 		include: ['src/**/*.{test,spec}.{js,ts}'],
 		environment: 'jsdom',

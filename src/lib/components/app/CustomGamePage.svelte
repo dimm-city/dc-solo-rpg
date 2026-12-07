@@ -7,14 +7,14 @@
 	 * @prop {{ name: string } | null} [player] Who is playing. Left out, null or without a name:
 	 *   a guest
 	 */
-	import Game from '$lib/components/Game.svelte';
-	import { initializeGame } from '$lib/stores/gameInit.js';
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { getAllDiceThemes } from '$lib/configuration/DiceThemes.js';
-	import { getCustomGame } from '$lib/stores/customGames.js';
-	import { getSourceGame } from '$lib/stores/gameSources.svelte.js';
+	import Game from '#lib/components/Game.svelte';
+	import { initializeGame } from '#lib/stores/gameInit.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { getAllDiceThemes } from '#lib/configuration/DiceThemes.js';
+	import { getCustomGame } from '#lib/stores/customGames.js';
+	import { getSourceGame } from '#lib/stores/gameSources.svelte.js';
 	import { onMount } from 'svelte';
-	import ErrorScreen from '$lib/components/ErrorScreen.svelte';
+	import ErrorScreen from '#lib/components/ErrorScreen.svelte';
 	import GameLayout from './GameLayout.svelte';
 
 	/** @type {{ slug?: string, player?: { name: string } | null }} */
