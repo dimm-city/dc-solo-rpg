@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { logger } from '../utils/logger.js';
 import { isDifficulty } from '../constants/difficulty.js';
 

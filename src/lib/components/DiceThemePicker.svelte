@@ -2,7 +2,7 @@
 	/**
 	 * DiceThemePicker - "Dice": pick how the dice look, from a small render of a d20 per theme.
 	 * Built on ContentModal like every other dialog. Choosing a theme applies it at once.
-	 * The previews in /dice/previews were rendered once with the app's own dice-box.
+	 * The previews (configuration/dicePreviews.js) were rendered once with the app's own dice-box.
 	 */
 	import { untrack } from 'svelte';
 	import ContentModal from './ContentModal.svelte';
@@ -13,6 +13,7 @@
 		updateSettings
 	} from '../stores/settingsStore.svelte.js';
 	import { updateDiceTheme } from '../stores/diceStore.svelte.js';
+	import { dicePreviews } from '../configuration/dicePreviews.js';
 
 	let { isOpen = $bindable(false) } = $props();
 
@@ -55,7 +56,7 @@
 			>
 				<img
 					class="preview"
-					src="/dice/previews/{theme.key}.webp"
+					src={dicePreviews[theme.key]}
 					alt=""
 					width="64"
 					height="64"

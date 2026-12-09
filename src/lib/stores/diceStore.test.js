@@ -106,13 +106,14 @@ describe('DiceStore - Theme Configuration', () => {
 				removeChild: vi.fn()
 			};
 
-			// Mock DOM element
-			global.document = {
+			// Mock DOM element (stubbed: since Vitest 5 assigning global.document also assigns
+			// jsdom's window.document, which has only a getter)
+			vi.stubGlobal('document', {
 				querySelector: vi.fn().mockReturnValue(global.mockContainer),
 				body: {
 					contains: vi.fn().mockReturnValue(true) // Container is attached to DOM
 				}
-			};
+			});
 
 			global.window = {
 				dispatchEvent: vi.fn(),

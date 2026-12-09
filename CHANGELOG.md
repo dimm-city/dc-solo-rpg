@@ -7,8 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Version 0.3.0.
+
+### Added
+
+- **The whole app can be embedded in another SvelteKit site.** The package now exports the app itself, not only the game components: `AppShell` (the global stylesheet, the motion tokens, the page's scroller, the dice container and the page transitions), `HomePage` (props `games`, `signedIn`, `onsignout`, `bar`) and `CustomGamePage` (props `slug`, `player`), plus `configureSoloRpg({ basePath })` for a site that mounts the app under a path such as `/solo`. The standalone routes are thin wrappers around the same components. See "Embedding the App in Another Site" in the README.
+- `@dimm-city/dc-solo-rpg/styles.css`: the app's global stylesheet, as a package export.
+- A `prepare` script builds `dist`, so the package installs from git. It does nothing when the dev dependencies are not installed (`npm ci --omit=dev`).
+- `HomePage` takes a `bar` snippet for a host's own bar, shown at the top of the games list, and says so when it has no games to list: "Looking for games…" while the GitHub sources are checked, the reason when a source could not be read, or that there are none yet.
+- `CustomGamePage` plays as `Guest` when `player` is left out, `null` or has no name, and a continued game takes the name of the `player` passed now.
+
+### Changed
+
+- The stylesheets (`styles.css`, `game.css`), the display font, the logo, the Kings skull and the dice theme previews moved into `src/lib` and are imported, so they ship with the package and the bundler serves them. Inter, Share Tech Mono and DSEG (`@fontsource-variable/inter`, `@fontsource/share-tech-mono`, `dseg`) are now dependencies. A host only serves the dice-box assets at `/dice/` (its `static/dice`; the app asks for them through SvelteKit's `asset()`, so under the site's `paths.base` if it has one).
+- Every link and navigation inside the package (home, a game, "Read your story") goes through one path helper, `appPath` in `configuration/appPath.js`, and then SvelteKit's `resolve()`, so the app works under a base path.
+- The page's scroller (`<main>`) is rendered by `AppShell` instead of `src/app.html`, so the app does not depend on the document it is mounted in.
+- **SvelteKit 3 (breaking for a host site):** the package targets SvelteKit 3 on Vite 8. `peerDependencies` are `@sveltejs/kit` `^3.0.0` and `svelte` `^5.57.1` (it was pinned to exactly `5.43.5`), and `engines.node` is `^22.19.0 || >=24.0.0`. Inside the package `$app/state` replaces `$app/stores`, `$app/env` replaces `$app/environment`, and the dice assets are asked for as `asset('dice/')`; the exports are unchanged.
+- The repository's own app and tooling moved to SvelteKit 3 too: its SvelteKit options live in `vite.config.js` (there is no `svelte.config.js`), library files are imported as `#lib/...` (the `imports` field of `package.json`), and the standalone sign-in calls `@auth/core` itself (`@auth/sveltekit` does not support SvelteKit 3). The Azure adapter is a fork of `svelte-adapter-azure-swa` 0.22.1 that supports SvelteKit 3, and CI builds with Node.js 22.
+- `dependencies.onnxruntime-web` is exactly `1.23.2` (it was `^1.23.2`): the on-device voice loads that version's WebAssembly files from jsDelivr, and a site that installed the package resolved the range to a newer runtime (1.31.1), which does not match them.
+
+### Fixed
+
+- The package could not be built by a consumer: `GameScreen.svelte` imported `game.css` from outside `dist`, and the stylesheet's fonts were dev dependencies or files in `static/`.
+
 ### Removed
 
+- `@auth/sveltekit` as a dependency of the package: `SignIn.svelte` and the sign-in path list (`publicPaths.js`) moved from the library to the standalone sign-in route (neither was exported), and `HomePage` reports "Sign out" through `onsignout` instead of calling Auth.js.
 - **Public API (breaking):** the legacy d6 final damage roll exports `performFinalDamageRoll` and `applyPendingFinalDamageRoll`, and the no-op placeholders `confirmFailureCheck` and `confirmSuccessCheck` (all re-exported from `gameActions.svelte.js`). The D20 flow never used them.
 - The unreachable `finalDamageRoll` game state, `GAME_STATES.FINAL_DAMAGE_ROLL`, and its transitions.
 - Unused internals: the `configuration/` classes (`GameSettings`, `GameOptions`, `DifficultyLevels`, `GameLabels`), the superseded `gameSave.js`, orphaned components and composables, unused helper exports, unused CSS, and unused dependencies (`fft.js`, `@auth/core`, `@sveltejs/adapter-auto`, `happy-dom`, `puppeteer-core`, `tslib`).

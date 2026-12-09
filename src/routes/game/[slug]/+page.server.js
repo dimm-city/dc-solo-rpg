@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { logger } from '$lib/utils/logger.js';
-import { parseGameFile, ValidationError } from '$lib/parsers/markdownParser.js';
+import { logger } from '#lib/utils/logger.js';
+import { parseGameFile, ValidationError } from '#lib/parsers/markdownParser.js';
 
 /**
  * Format introduction sections into markdown

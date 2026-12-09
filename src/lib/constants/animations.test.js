@@ -62,7 +62,7 @@ describe('animation tokens', () => {
 	});
 
 	it('are not defined a second time in styles.css', () => {
-		const styles = readFileSync('src/styles.css', 'utf8');
+		const styles = readFileSync('src/lib/styles.css', 'utf8');
 		for (const name of Object.keys(animationCssVariables())) {
 			expect(styles).not.toMatch(new RegExp(`${name}\\s*:`));
 		}

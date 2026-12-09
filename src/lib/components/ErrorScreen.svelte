@@ -5,6 +5,7 @@
 	 * @prop {string} message One sentence that says what went wrong
 	 */
 	import { resolve } from '$app/paths';
+	import { appPath } from '../configuration/appPath.js';
 
 	let { message } = $props();
 </script>
@@ -17,7 +18,7 @@
 	<div class="error-panel">
 		<h1 id="error-title" class="error-title">Signal lost</h1>
 		<p class="error-message">{message}</p>
-		<a class="error-action" href={resolve('/')}>Back to home</a>
+		<a class="error-action" href={resolve(appPath('/'))}>Back to home</a>
 	</div>
 </section>
 

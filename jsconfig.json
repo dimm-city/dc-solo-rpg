@@ -1,10 +1,14 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
+		"checkJs": false,
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
-		"sourceMap": true
-	}
+		"sourceMap": true,
+		"strict": false
+	},
+	"include": ["src", "tests", "vite.config.js"],
+	"exclude": ["src/service-worker"]
 }

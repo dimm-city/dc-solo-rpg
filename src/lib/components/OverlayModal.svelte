@@ -15,7 +15,7 @@
 	 */
 	import { fade, fly, scale } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	let {
 		children,

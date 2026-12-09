@@ -7,11 +7,11 @@
 	import SortControls from './browse/SortControls.svelte';
 	import GameCard from './browse/GameCard.svelte';
 	import ConfirmModal from './ConfirmModal.svelte';
-	import { useSavedGames } from '$lib/composables/useSavedGames.svelte.js';
-	import { getStoryOutcome } from '$lib/utils/storyOutcome.js';
+	import { useSavedGames } from '#lib/composables/useSavedGames.svelte.js';
+	import { getStoryOutcome } from '#lib/utils/storyOutcome.js';
 	import { fade, fly } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	let {
 		onSelectGame = () => {}, // Callback when game is selected

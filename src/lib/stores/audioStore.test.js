@@ -7,7 +7,7 @@ import {
 } from './audioStore.svelte.js';
 
 // Mock the TTS service
-vi.mock('$lib/services/tts/textToSpeech.js', () => ({
+vi.mock('#lib/services/tts/textToSpeech.js', () => ({
 	ttsService: {
 		setProvider: vi.fn().mockResolvedValue(undefined),
 		updateSettings: vi.fn(),

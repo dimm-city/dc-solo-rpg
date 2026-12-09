@@ -14,8 +14,8 @@
 <script>
 	import { fly } from 'svelte/transition';
 	import { quintOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
-	import { getStoryOutcome, formatRounds } from '$lib/utils/storyOutcome.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
+	import { getStoryOutcome, formatRounds } from '#lib/utils/storyOutcome.js';
 
 	let {
 		game = null,

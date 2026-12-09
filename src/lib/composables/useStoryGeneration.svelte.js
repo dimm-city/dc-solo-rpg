@@ -13,11 +13,11 @@
  */
 
 import { onMount } from 'svelte';
-import { generateStory } from '$lib/services/storyGeneration.js';
-import { logger } from '$lib/utils/logger.js';
-import { generateAudioNarration, isTTSAvailable } from '$lib/services/textToSpeech.js';
-import { saveAIStory, loadAIStory, deleteAIStory } from '$lib/stores/indexedDBStorage.js';
-import { isAIConfigured } from '$lib/services/aiSettings.js';
+import { generateStory } from '#lib/services/storyGeneration.js';
+import { logger } from '#lib/utils/logger.js';
+import { generateAudioNarration, isTTSAvailable } from '#lib/services/textToSpeech.js';
+import { saveAIStory, loadAIStory, deleteAIStory } from '#lib/stores/indexedDBStorage.js';
+import { isAIConfigured } from '#lib/services/aiSettings.js';
 
 export function useStoryGeneration(savedGame, saveKey) {
 	// Story state

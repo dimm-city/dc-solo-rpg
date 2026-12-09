@@ -1,18 +1,19 @@
 {
 	"name": "@dimm-city/dc-solo-rpg",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"license": "cc-by-4.0",
 	"publishConfig": {
 		"access": "public"
 	},
 	"engines": {
-		"node": ">=20.0.0"
+		"node": "^22.19.0 || >=24.0.0"
 	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build && npm run package",
 		"preview": "vite preview",
 		"package": "svelte-kit sync && svelte-package && publint",
+		"prepare": "node -e \"try { require.resolve('@sveltejs/package/package.json') } catch { process.exit(0) } require('child_process').execSync('svelte-kit sync && svelte-package', { stdio: 'inherit' })\"",
 		"prepublishOnly": "npm run package",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json --watch",
@@ -25,7 +26,11 @@
 		".": {
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
-		}
+		},
+		"./styles.css": "./dist/styles.css"
+	},
+	"imports": {
+		"#lib/*": "./src/lib/*"
 	},
 	"files": [
 		"dist",
@@ -33,46 +38,47 @@
 		"!dist/**/*.spec.*"
 	],
 	"peerDependencies": {
-		"svelte": "5.43.5",
-		"@sveltejs/kit": "^2.49.0"
+		"svelte": "^5.57.1",
+		"@sveltejs/kit": "^3.0.0"
 	},
 	"devDependencies": {
+		"@auth/core": "^0.41.3",
 		"@eslint/js": "^9.39.1",
-		"@fontsource-variable/inter": "^5.3.0",
-		"@fontsource/share-tech-mono": "^5.3.0",
 		"@playwright/test": "^1.48.0",
-		"@sveltejs/kit": "^2.49.0",
-		"@sveltejs/package": "^2.3.0",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/package": "^3.0.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"@testing-library/jest-dom": "^6.9.1",
-		"@testing-library/svelte": "^5.2.8",
-		"@vitest/coverage-v8": "^4.0.8",
-		"dseg": "^0.46.0",
+		"@testing-library/svelte": "^5.4.2",
+		"@vitest/coverage-v8": "^5.1.2",
 		"eslint": "^9.39.1",
 		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-svelte": "^3.13.0",
+		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^16.5.0",
 		"jsdom": "^27.1.0",
 		"prettier": "^3.0.0",
 		"prettier-plugin-svelte": "^3.0.0",
 		"publint": "^0.3.15",
-		"svelte": "^5.43.5",
-		"svelte-adapter-azure-swa": "^0.22.1",
-		"svelte-check": "^4.0.0",
-		"typescript": "^5.0.0",
-		"vite": "^7.2.2",
-		"vite-plugin-devtools-json": "^1.0.0",
-		"vitest": "^4.0.8"
+		"svelte": "^5.59.2",
+		"svelte-adapter-azure-swa": "https://codeload.github.com/fwdslsh/svelte-adapter-azure-swa/tar.gz/92b98babb5bd95f59ebb0fb0da336fb401c3f3cc",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.0",
+		"vite-plugin-devtools-json": "^1.1.2",
+		"vitest": "^5.1.2"
 	},
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"type": "module",
 	"dependencies": {
 		"@3d-dice/dice-box-threejs": "^0.0.12",
-		"@auth/sveltekit": "^1.11.1",
+		"@fontsource-variable/inter": "^5.3.0",
+		"@fontsource/share-tech-mono": "^5.3.0",
 		"augmented-ui": "^2.0.0",
 		"dompurify": "^3.4.17",
+		"dseg": "^0.46.0",
 		"idb": "^8.0.3",
 		"marked": "^17.0.0",
-		"onnxruntime-web": "^1.23.2"
+		"onnxruntime-web": "1.23.2"
 	}
 }

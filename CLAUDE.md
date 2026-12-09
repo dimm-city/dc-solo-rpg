@@ -58,14 +58,20 @@ npm run prepublishOnly   # Pre-publish checks (runs automatically)
 
 - **`src/lib/`** - Library code (the actual published package)
   - **`components/`** - Svelte components (Game, GameSelector, CardDeck, etc.)
+  - **`components/app/`** - The app itself, for the standalone routes and for a host site: `AppShell`, `HomePage`, `CustomGamePage`, and the full-screen `GameLayout` (see "Embedding" below)
   - **`stores/`** - Game state management using Svelte 5 runes
   - **`parsers/`** - Markdown game file parser (markdownParser.js)
-  - **`configuration/`** - Game configuration objects and constants
+  - **`configuration/`** - Game configuration objects and constants, and `appPath.js` (the path the app is mounted at)
   - **`utils/`** - Utility functions (logger, timing)
+  - **`styles.css`**, **`game.css`** - The global stylesheet (imported by `AppShell`, exported as `@dimm-city/dc-solo-rpg/styles.css`) and the game container's custom properties (imported by `GameScreen`)
+  - **`assets/`** - Files the components and the stylesheet import, so they ship with the package: the display font (`fonts/lixdu.woff`), the logo (`d20-150.png`), the Kings skull and the dice theme previews (`dice-previews/`)
 
-- **`src/routes/`** - SvelteKit routes (demo/showcase app)
-  - Demo pages and examples
+- **`src/routes/`** - SvelteKit routes (the standalone app)
+  - `+layout.svelte`, `+page.svelte` and `game/custom/[slug]/+page@.svelte` are thin wrappers around `AppShell`, `HomePage` and `CustomGamePage`; `game/+layout.svelte` wraps `GameLayout` for the built-in game route
+  - `/game/[slug]` (built-in games), `/about`, `/how-to` and `/signin` (with its `SignIn.svelte` and the sign-in path list, `publicPaths.js`) exist only here
   - Not included in published package
+
+- **`static/`** - Files the standalone app serves by URL. Library code uses only one folder of it: the dice-box assets (`dice/sounds`, `dice/textures`, identical to `node_modules/@3d-dice/dice-box-threejs/public`), which `diceStore` loads from `/dice/` (through SvelteKit's `asset()`, so under the site's `paths.base` if it has one) and a host serves itself. Everything else `src/lib` shows is imported from `src/lib/assets`, never read from `static/` (`static/d20-150.png` is the favicon, the same picture as the logo in `src/lib/assets`).
 
 - **`static/games/`** - The built-in games (`*.game.md`, plus a folder per game for its card art). The home loader finds them at build time (`src/routes/builtInGames.js`, an `import.meta.glob`), so adding a game is adding its file. There is no games index to generate or maintain. One game ships built in, `ghost-in-the-machine` (Locked in the Tech District): it is also the fixture the unit and e2e tests play, so it carries every edge of the format on purpose (an explicit `difficulty`, images in every placement including a decorative one and one before the headline, explicit card names on the skip-damage Ace and the last Challenge, and a last Event with no story). The other Dimm City games live in the `dimm-city/solo-rpg-games` repository and reach players through the default game source.
 
@@ -186,14 +192,14 @@ lose-message: Defeat message
 - `GameScreen.svelte` - Main game play screen: the intro, the table and the one step button (`game/StepAction.svelte`)
 - `CardDeck.svelte` - Card drawing interface (the card itself is `card/CardDisplay.svelte`)
 - `StatusDisplay.svelte` - In-game header plus the one-row HUD (`status/StatusHUD.svelte`)
-- 3D dice: `stores/diceStore.svelte.js` (uses @3d-dice/dice-box-threejs), shown in the dice container in `src/routes/+layout.svelte`
+- 3D dice: `stores/diceStore.svelte.js` (uses @3d-dice/dice-box-threejs), shown in the dice container in `components/app/AppShell.svelte`
 
 **Component Pattern:**
 
 ```svelte
 <script>
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { someAction } from '$lib/stores/gameActions.svelte.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { someAction } from '#lib/stores/gameActions.svelte.js';
 
 	// Access reactive state directly
 	$: tower = gameState.tower;
@@ -316,7 +322,7 @@ Per SRD, rules should be revealed **through play**, not presented upfront. Card 
 All randomness goes through `src/lib/services/random.js`:
 
 ```javascript
-import { rollDie, rollAdvantage, rollDisadvantage } from '$lib/services/random.js';
+import { rollDie, rollAdvantage, rollDisadvantage } from '#lib/services/random.js';
 
 // Standard roll
 const roll = rollDie(20); // 1-20
@@ -331,7 +337,7 @@ const surrealRoll = rollDisadvantage(20); // 2d20 keep low
 **Testing Support:** The random service can be mocked for deterministic tests:
 
 ```javascript
-import { mockDieRoll, mockDieRollSequence, resetRNG } from '$lib/services/random.js';
+import { mockDieRoll, mockDieRollSequence, resetRNG } from '#lib/services/random.js';
 
 // Mock a single roll
 mockDieRoll(20); // Next roll will be natural 20
@@ -410,6 +416,10 @@ resetRNG();
 - `src/lib/index.js` - Main library exports
 - `src/lib/components/Game.svelte` - Root game component
 - `src/lib/components/GameSelector.svelte` - Game selection component
+- `src/lib/components/app/AppShell.svelte` - The app shell (was `src/routes/+layout.svelte`)
+- `src/lib/components/app/HomePage.svelte` - The home screen (was `src/routes/+page.svelte`)
+- `src/lib/components/app/CustomGamePage.svelte` - The play page for uploaded and GitHub games
+- `src/lib/configuration/appPath.js` - `configureSoloRpg` and `appPath`
 
 ## Package Publishing
 
@@ -421,6 +431,8 @@ This is a published npm package: `@dimm-city/dc-solo-rpg`
 export { Game, GameSelector } from '@dimm-city/dc-solo-rpg';
 export { gameState, getCurrentScreen, getGameStats } from '@dimm-city/dc-solo-rpg';
 export * from '@dimm-city/dc-solo-rpg'; // All game actions
+export { configureSoloRpg, AppShell, HomePage, CustomGamePage } from '@dimm-city/dc-solo-rpg';
+import '@dimm-city/dc-solo-rpg/styles.css'; // The global stylesheet (AppShell imports it itself)
 ```
 
 **Build:**
@@ -430,11 +442,26 @@ npm run build    # Builds to dist/
 npm run package  # Prepares for publishing
 ```
 
+`prepare` runs `svelte-package` on `npm install`, so a git install of the package has its `dist`. It does nothing when the dev dependencies are not installed (`npm ci --omit=dev`), where there is nothing to build with.
+
 **Package Contents:**
 
 - `dist/` directory only (no tests, no routes)
 - Type definitions included
 - Svelte component exports
+- The stylesheets and the assets they and the components import (`dist/assets`)
+
+### Embedding (the app inside another site)
+
+A host SvelteKit site mounts the whole app under a path with a few route files (README, "Embedding the App in Another Site"): a layout that calls `configureSoloRpg({ basePath: '/solo' })` and renders `<AppShell>`, a page with `<HomePage>`, and `game/custom/[slug]` with `<CustomGamePage>`. The standalone routes wrap the same three components, so both run the same code. Rules that keep this working:
+
+- **Paths**: never write a root path in `src/lib`. Every link and navigation goes through `appPath` and then SvelteKit's `resolve()`: `goto(resolve(appPath('/game/custom/[slug]'), { slug }))`, `href={resolve(appPath('/'))}`. `appPath` adds the configured base path (`''` standalone), `resolve` adds SvelteKit's own `base` and fills in the parameters. `configureSoloRpg` is module-level, not context: the path is fixed per deployment and holds nothing per user.
+- **The user**: the package never signs anyone in and does not import Auth.js. `HomePage` takes `signedIn` and `onsignout`; `CustomGamePage` takes `player` (`{ name }`; left out, `null` or without a name, the player is `Guest`). A continued game takes the name of the `player` passed now, and keeps its save's name for a guest. Sign-in lives in the standalone routes (`src/auth.js`, which calls `@auth/core` itself because `@auth/sveltekit` does not support SvelteKit 3, and `src/routes/signin/`).
+- **The document**: nothing may depend on `src/app.html`. `AppShell` renders the page's scroller (`<main>`) itself; a host's `app.html` has only SvelteKit's `<div style="display: contents">`.
+- **Files**: fonts and pictures are imported from `src/lib/assets` (`import logo from '../../assets/d20-150.png'`, `url('./assets/fonts/lixdu.woff')` in `styles.css`, the dice previews by name in `configuration/dicePreviews.js`), never read from `static/`. The one exception is the dice-box assets at `/dice/` (`asset('dice/')` in `diceStore`; SvelteKit 3 takes the path without its leading slash). Do not use `import.meta.glob` in `src/lib`: a host's dev server pre-bundles Svelte libraries, and a glob inside a pre-bundled file finds nothing (it works in a build, and in this repository).
+- **The host's bar**: a host passes its own bar (a way back to its site) to `HomePage` as the `bar` snippet, rendered first inside the games view (`.home-view.home-screen`), so the view's `min-height: 100%` includes it. Nothing of the host's goes beside `HomePage` inside `AppShell`: the Story Library (`position: absolute`) and story mode (`position: fixed`) fill the page and would lie over it.
+- **No built-in games**: a host passes no `games`, so the list can be empty. `HomePage` then shows one line (`.games-empty`): "Looking for games…" while the sources are checked, the source's error if the check failed, or that there are no games.
+- **The stylesheet stays global** (`:root`, `html`, `body`, `main`, headings, form controls). A host keeps it apart from its own styles with a full page load between its pages and the app.
 
 ## Development Workflow
 
@@ -468,8 +495,8 @@ export const myAction = () => {
 ```svelte
 <!-- src/lib/components/MyComponent.svelte -->
 <script>
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { myAction } from '$lib/stores/gameActions.svelte.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { myAction } from '#lib/stores/gameActions.svelte.js';
 
 	// Access reactive state
 	$: value = gameState.someValue;
@@ -506,7 +533,7 @@ describe('My Feature', () => {
 
 **Key File:** `src/lib/constants/animations.js`, the one token set for JS and CSS.
 `animationTokensCss()` renders the same values as custom properties on `:root` (from
-`src/routes/+layout.svelte`); `styles.css` defines no motion numbers of its own.
+`src/lib/components/app/AppShell.svelte`); `styles.css` defines no motion numbers of its own.
 
 | JS (`ANIMATION_DURATION`) | CSS                    | Value   | Use                                 |
 | ------------------------- | ---------------------- | ------- | ----------------------------------- |
@@ -522,7 +549,7 @@ describe('My Feature', () => {
 | `DRAW_PAUSE`              | (none)                 | 100ms   | Gap before the next card is drawn   |
 
 ```javascript
-import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '$lib/constants/animations.js';
+import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '#lib/constants/animations.js';
 
 in:fade={{ duration: ANIMATION_DURATION.ENTER }} // 200ms
 ```
@@ -604,7 +631,7 @@ sink is a plain 350ms fade (`DICE_SINK_REDUCED`, `--dur-dice-sink-reduced`).
 
 **Applies to:**
 
-- Dice (`src/routes/+layout.svelte`, `diceStore.rollDice`)
+- Dice (`src/lib/components/app/AppShell.svelte`, `diceStore.rollDice`)
 
 ### OverlayModal Reusable Pattern
 
@@ -614,7 +641,7 @@ Standard 200ms modal with fog overlay, used project-wide:
 
 ```svelte
 <script>
-	import OverlayModal from '$lib/components/OverlayModal.svelte';
+	import OverlayModal from '#lib/components/OverlayModal.svelte';
 	let showModal = false;
 </script>
 
@@ -731,7 +758,7 @@ Nothing is bundled in the package or served from `static/`. At initialization th
 - `onnx/*.onnx` (the four models above)
 - `voice_styles/{F1,F2,M1,M2}.json` (pre-extracted voice style embeddings)
 
-The ONNX Runtime Web WASM files are loaded from jsDelivr (`ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/'`). Keep that version in step with the `onnxruntime-web` dependency. `static/assets/` only holds the upstream model card (`README.md`), `LICENSE` and `config.json`.
+The ONNX Runtime Web WASM files are loaded from jsDelivr (`ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/'`). Keep that version in step with the `onnxruntime-web` dependency, which is pinned to exactly `1.23.2` in `package.json` (no caret): a host site resolves a range afresh, and a newer runtime's JavaScript does not match the 1.23.2 files. `static/assets/` only holds the upstream model card (`README.md`), `LICENSE` and `config.json`.
 
 ### Key Files
 
@@ -743,7 +770,7 @@ The ONNX Runtime Web WASM files are loaded from jsDelivr (`ort.env.wasm.wasmPath
 ### Usage
 
 ```javascript
-import { SupertonicTTSProvider } from '$lib/services/tts/providers/SupertonicTTSProvider.js';
+import { SupertonicTTSProvider } from '#lib/services/tts/providers/SupertonicTTSProvider.js';
 
 const provider = new SupertonicTTSProvider();
 await provider.initialize({ voice: 'F1', speed: 1.0 }); // downloads models; can take a while
@@ -764,8 +791,9 @@ await provider.speak('Hello world');
 
 ## Notes
 
-- **Node version**: Requires Node.js >= 20.0.0 (use `nvm use` if available)
-- **Svelte version**: 5.43.5 (uses modern runes API)
+- **Node version**: Requires Node.js ^22.19.0 or >= 24 (`engines`; use `nvm use` if available)
+- **SvelteKit version**: 3 (`@sveltejs/kit` ^3.0.0 as a peer), on Vite 8. There is no `svelte.config.js`: the SvelteKit options (adapter, version) are passed to `sveltekit({ ... })` in `vite.config.js`. Kit 3 removed `$lib` and `$app/stores`, and `asset()` takes a path without a leading slash: import library files as `#lib/...` (the `imports` field in `package.json`; `svelte-package` rewrites them to relative paths in `dist`), read the page from `$app/state`, `browser` from `$app/env`, and server environment variables from `$app/env/private` (declared in `src/env.js`).
+- **Svelte version**: 5.59 in development and ^5.57.1 as a peer, what SvelteKit 3 needs (uses modern runes API)
 - **Package scope**: `@dimm-city/dc-solo-rpg`
 - **License**: CC-BY-4.0 (Creative Commons Attribution)
 - **Attribution required**: See LICENSE file for Wretched and Alone attribution requirements

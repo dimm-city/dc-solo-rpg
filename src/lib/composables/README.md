@@ -40,7 +40,7 @@ driven by the current screen's composable.
 **Usage Example (useRollForTasks):**
 
 ```javascript
-import { useRollForTasks } from '$lib/composables/screen/useRollForTasks.svelte.js';
+import { useRollForTasks } from '#lib/composables/screen/useRollForTasks.svelte.js';
 
 const rollTasks = useRollForTasks();
 

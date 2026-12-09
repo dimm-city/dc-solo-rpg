@@ -2,7 +2,7 @@
  * The animation standard: one token set for JS and CSS.
  *
  * `animationTokensCss()` writes the same values as CSS custom properties on :root
- * (rendered in the head by src/routes/+layout.svelte), so components never define
+ * (rendered in the head by components/app/AppShell.svelte), so components never define
  * their own numbers. Use the `--dur-*` and `--ease-*` properties in CSS and these
  * constants in JS.
  *

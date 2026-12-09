@@ -1,8 +1,8 @@
 <script>
-	import Game from '$lib/components/Game.svelte';
-	import { initializeGame } from '$lib/stores/gameInit.js';
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
-	import { getAllDiceThemes } from '$lib/configuration/DiceThemes.js';
+	import Game from '#lib/components/Game.svelte';
+	import { initializeGame } from '#lib/stores/gameInit.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
+	import { getAllDiceThemes } from '#lib/configuration/DiceThemes.js';
 	import { onMount } from 'svelte';
 
 	/** @type {import('./$types').PageData} */

@@ -9,6 +9,7 @@
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { ANIMATION_DURATION } from '../../constants/animations.js';
+	import logo from '../../assets/d20-150.png';
 
 	let {
 		uploading = false,
@@ -126,7 +127,7 @@
 
 <header class="page-header" bind:this={headerEl}>
 	<div class="header-logo">
-		<img src="/d20-150.png" alt="Dream Console logo" class="logo-dice" width="56" height="56" />
+		<img src={logo} alt="Dream Console logo" class="logo-dice" width="56" height="56" />
 		<div class="brand">
 			<span class="version-text">Dream Console</span>
 			<span class="maker">Dimm City</span>

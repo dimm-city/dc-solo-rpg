@@ -9,7 +9,7 @@
 ## The Standard (v2) — read this first
 
 One token set lives in `src/lib/constants/animations.js`. `animationTokensCss()` renders the same
-values as CSS custom properties on `:root` (from `src/routes/+layout.svelte`), so JS and CSS can
+values as CSS custom properties on `:root` (from `src/lib/components/app/AppShell.svelte`), so JS and CSS can
 never disagree. `styles.css` defines no motion numbers of its own; a unit test checks that.
 
 | Token (JS)                             | CSS                       | Value     | Use                                              |
@@ -158,7 +158,7 @@ All standard animations fall within **120-400ms** (see the v2 table) to maintain
 
 ### Easing Functions Philosophy
 
-We use easing functions from `$lib/constants/animations.js`:
+We use easing functions from `#lib/constants/animations.js`:
 
 ```javascript
 export const ANIMATION_EASING = {
@@ -293,7 +293,7 @@ Is it story mode navigation?
 
 ```svelte
 <script>
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 </script>
 
 <button class="status-btn"> Status </button>
@@ -328,7 +328,7 @@ Is it story mode navigation?
 <script>
 	import { fade, scale } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 </script>
 
 {#if isVisible}
@@ -361,7 +361,7 @@ Is it story mode navigation?
 <script>
 	import { crossfade } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	const [send, receive] = crossfade({
 		duration: ANIMATION_DURATION.ROUND_TRANSITION, // 300ms
@@ -423,7 +423,7 @@ async function onDismiss() {
 
 ```svelte
 <script>
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 	import { fade, scale } from 'svelte/transition';
 
 	// After dice roll completes
@@ -468,7 +468,7 @@ async function onDismiss() {
 
 ```svelte
 <script>
-	import OverlayModal from '$lib/components/OverlayModal.svelte';
+	import OverlayModal from '#lib/components/OverlayModal.svelte';
 
 	let showModal = $state(false);
 </script>
@@ -522,8 +522,8 @@ function cloudFogTransition(node, { delay = 0, duration = ANIMATION_DURATION.NOR
 
 ```svelte
 <script>
-	import { sleep } from '$lib/utils/timing.js';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { sleep } from '#lib/utils/timing.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	let animationStage = $state('revealed');
 
@@ -584,7 +584,7 @@ CARD_DISMISS (600ms)  → Animation completes
 <script>
 	import { crossfade } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	// Create crossfade pair
 	const [send, receive] = crossfade({
@@ -633,7 +633,7 @@ CARD_DISMISS (600ms)  → Animation completes
 
 ```svelte
 <script>
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 </script>
 
 <button class="augmented-button"> Click Me </button>
@@ -681,8 +681,8 @@ CARD_DISMISS (600ms)  → Animation completes
 ```svelte
 <script>
 	import { fade, scale } from 'svelte/transition';
-	import { ANIMATION_DURATION, Z_INDEX } from '$lib/constants/animations.js';
-	import { sleep } from '$lib/utils/timing.js';
+	import { ANIMATION_DURATION, Z_INDEX } from '#lib/constants/animations.js';
+	import { sleep } from '#lib/utils/timing.js';
 
 	let showDice = $state(false);
 	let rolling = $state(false);
@@ -745,7 +745,7 @@ CARD_DISMISS (600ms)  → Animation completes
 
 ```svelte
 <script>
-	import { gameState } from '$lib/stores/gameStore.svelte.js';
+	import { gameState } from '#lib/stores/gameStore.svelte.js';
 
 	// Reactive tower value
 	const tower = $derived(gameState.tower);
@@ -892,7 +892,7 @@ Use this checklist when creating or reviewing animations:
 ### Duration & Easing
 
 - [ ] Duration is within 150-300ms range (or documented exception)
-- [ ] Uses animation constants from `$lib/constants/animations.js`
+- [ ] Uses animation constants from `#lib/constants/animations.js`
 - [ ] Easing is mechanical/ethereal (cubicOut, ease-out, quintOut)
 - [ ] NO bounce or spring easing functions
 - [ ] Total animation sequence is under 1000ms (unless narratively justified)
@@ -990,7 +990,7 @@ import { cubicOut } from 'svelte/easing';
 **Good example:**
 
 ```javascript
-import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 // ✅ GOOD - Uses documented constant
 <div transition:fade={{ duration: ANIMATION_DURATION.NORMAL }}>
@@ -1109,7 +1109,7 @@ async function onDismiss() {
 
 ```javascript
 // ✅ GOOD - Conditional z-index with cleanup
-import { Z_INDEX } from '$lib/constants/animations.js';
+import { Z_INDEX } from '#lib/constants/animations.js';
 
 let rolling = $state(false);
 
@@ -1300,7 +1300,7 @@ All animations must respect the `prefers-reduced-motion` media query. This is a 
 **Global implementation:**
 
 ```css
-/* From src/styles.css */
+/* From src/lib/styles.css */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -1438,7 +1438,7 @@ Important state changes should be announced to screen readers.
 
 ```svelte
 <script>
-	import { announce } from '$lib/utils/a11y.js';
+	import { announce } from '#lib/utils/a11y.js';
 
 	function onCardDrawn(card) {
 		// Visual animation
@@ -1502,7 +1502,7 @@ Follow these steps to add animations that conform to this style guide:
 #### Step 1: Import Constants
 
 ```javascript
-import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '$lib/constants/animations.js';
+import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '#lib/constants/animations.js';
 import { fade, scale } from 'svelte/transition';
 import { cubicOut } from 'svelte/easing';
 ```
@@ -1586,7 +1586,7 @@ Use the [Testing Checklist](#testing-checklist) to verify:
 <script>
 	import { fade, scale } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	function cloudFogTransition(node, { delay = 0, duration = ANIMATION_DURATION.NORMAL }) {
 		return {
@@ -1675,7 +1675,7 @@ async function onDismiss() {
 <script>
 	import { crossfade } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	const [send, receive] = crossfade({
 		duration: ANIMATION_DURATION.ROUND_TRANSITION,
@@ -1729,7 +1729,7 @@ async function onDismiss() {
 
 - **Animation Constants:** `src/lib/constants/animations.js`
 - **Example Components:** `src/lib/components/OverlayModal.svelte`, `CardDeck.svelte`, `StoryMode.svelte`
-- **Global Styles:** `src/styles.css`
+- **Global Styles:** `src/lib/styles.css`
 - **WCAG 2.1 Animation Guidelines:** https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions
 - **Svelte Transitions Docs:** https://svelte.dev/docs/svelte/transition
 - **Chrome DevTools Performance:** https://developer.chrome.com/docs/devtools/performance

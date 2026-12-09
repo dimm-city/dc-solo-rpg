@@ -1,6 +1,6 @@
 <script>
 	import { page } from '$app/state';
-	import ErrorScreen from '$lib/components/ErrorScreen.svelte';
+	import ErrorScreen from '#lib/components/ErrorScreen.svelte';
 </script>
 
 <ErrorScreen

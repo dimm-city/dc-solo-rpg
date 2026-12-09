@@ -4,8 +4,8 @@
  * (Reading the folder at request time worked in dev but not on the host, whose server function
  * has no static folder, and a generated index used to paper over that.)
  */
-import { parseGameFile } from '$lib/parsers/markdownParser.js';
-import { logger } from '$lib/utils/logger.js';
+import { parseGameFile } from '#lib/parsers/markdownParser.js';
+import { logger } from '#lib/utils/logger.js';
 
 const gameFiles = import.meta.glob('/static/games/*.game.md', {
 	query: '?raw',

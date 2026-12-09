@@ -13,8 +13,8 @@
  */
 
 import { onMount } from 'svelte';
-import { loadAllSaves, deleteCompletedGame } from '$lib/stores/indexedDBStorage.js';
-import { logger } from '$lib/utils/logger.js';
+import { loadAllSaves, deleteCompletedGame } from '#lib/stores/indexedDBStorage.js';
+import { logger } from '#lib/utils/logger.js';
 
 export function useSavedGames() {
 	let completedGames = $state([]);

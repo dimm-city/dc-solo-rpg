@@ -22,10 +22,10 @@
 	import StoryGenerationPanel from './StoryGenerationPanel.svelte';
 	import StoryProgressBar from './story/StoryProgressBar.svelte';
 	import StoryNavigation from './story/StoryNavigation.svelte';
-	import { useEnrichedRounds } from '$lib/composables/useEnrichedRounds.svelte.js';
-	import { useStoryNavigation } from '$lib/composables/useStoryNavigation.svelte.js';
-	import { getStoryOutcome, formatRounds } from '$lib/utils/storyOutcome.js';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { useEnrichedRounds } from '#lib/composables/useEnrichedRounds.svelte.js';
+	import { useStoryNavigation } from '#lib/composables/useStoryNavigation.svelte.js';
+	import { getStoryOutcome, formatRounds } from '#lib/utils/storyOutcome.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 
 	/** Incoming round: slide 16px from its side */
 	const ROUND_ENTER_MS = ANIMATION_DURATION.ENTER;

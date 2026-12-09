@@ -193,7 +193,7 @@
 
 - [x] Environment variables documented
   - ✅ No environment-specific configuration required
-  - ✅ Build-time configuration in `svelte.config.js`
+  - ✅ Build-time configuration in `vite.config.js` (`sveltekit({ ... })`)
 
 - [x] Error handling validated
   - ✅ Try-catch blocks in async operations
@@ -269,7 +269,7 @@
 
 - [x] Dependencies up to date
 - [x] No known vulnerabilities (npm audit)
-- [x] SvelteKit 2.x stable
+- [x] SvelteKit 3.x stable
 
 ---
 

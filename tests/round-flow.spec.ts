@@ -197,7 +197,7 @@ test.describe('Round flow', () => {
 		await expect(page.getByTestId('home-page')).toBeVisible();
 
 		// The game's page rules are gone: the home's scroller scrolls again
-		const main = page.locator('body > main');
+		const main = page.locator('main');
 		await expect(main).toHaveCSS('overflow-y', 'auto');
 		const cards = page.locator('[data-testid="game-selector"] .card-actions');
 		const last = cards.last().getByRole('button').first();

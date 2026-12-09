@@ -1,5 +1,5 @@
 <script>
-	import SignIn from '$lib/components/SignIn.svelte';
+	import SignIn from './SignIn.svelte';
 </script>
 
 <SignIn />

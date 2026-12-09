@@ -11,10 +11,10 @@
 @import '@fontsource-variable/inter/wght-italic.css';
 @import '@fontsource/share-tech-mono/400.css';
 
-/* Display font (house face), self-hosted in static/fonts */
+/* Display font (house face), bundled from assets/fonts */
 @font-face {
 	font-family: 'lixdu';
-	src: url('/fonts/lixdu.woff') format('woff');
+	src: url('./assets/fonts/lixdu.woff') format('woff');
 	font-display: swap;
 	font-weight: 700 900;
 }
@@ -159,7 +159,7 @@
 
 	/* === MOTION ===
 	   Durations and easings (--dur-*, --ease-*, and the older --transition-* and --anim-*
-	   names) come from src/lib/constants/animations.js, rendered on :root by +layout.svelte.
+	   names) come from src/lib/constants/animations.js, rendered on :root by AppShell.svelte.
 	   Do not define motion numbers here. */
 
 	/* === AUGMENTED UI SIZES === */

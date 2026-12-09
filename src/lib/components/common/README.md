@@ -16,7 +16,7 @@ Displays a centered message when there's no data to show.
 
 ```svelte
 <script>
-	import EmptyState from '$lib/components/common/EmptyState.svelte';
+	import EmptyState from '#lib/components/common/EmptyState.svelte';
 </script>
 
 <EmptyState
@@ -55,7 +55,7 @@ Displays a spinning loader with optional text.
 
 ```svelte
 <script>
-	import LoadingSpinner from '$lib/components/common/LoadingSpinner.svelte';
+	import LoadingSpinner from '#lib/components/common/LoadingSpinner.svelte';
 </script>
 
 <!-- Large spinner with text -->
@@ -96,7 +96,7 @@ Displays error messages with consistent styling and optional retry action.
 
 ```svelte
 <script>
-	import ErrorMessage from '$lib/components/common/ErrorMessage.svelte';
+	import ErrorMessage from '#lib/components/common/ErrorMessage.svelte';
 </script>
 
 <!-- Error with retry -->
@@ -159,7 +159,7 @@ Displays information about card types in the Wretched and Alone system.
 
 ```svelte
 <script>
-	import CardTypeInfo from '$lib/components/common/CardTypeInfo.svelte';
+	import CardTypeInfo from '#lib/components/common/CardTypeInfo.svelte';
 </script>
 
 <!-- Full variant with description -->
@@ -232,7 +232,7 @@ Components use the standard spacing scale:
 All components use centralized animation constants:
 
 ```javascript
-import { ANIMATION_DURATION, ANIMATION_EASING } from '$lib/constants/animations.js';
+import { ANIMATION_DURATION, ANIMATION_EASING } from '#lib/constants/animations.js';
 
 // Durations
 ANIMATION_DURATION.FAST; // 150ms

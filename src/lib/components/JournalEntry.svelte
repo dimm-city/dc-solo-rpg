@@ -4,7 +4,9 @@
 	import GameTimeline from './journal/GameTimeline.svelte';
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { ANIMATION_DURATION } from '$lib/constants/animations.js';
+	import { resolve } from '$app/paths';
+	import { appPath } from '../configuration/appPath.js';
+	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 	import { getAudioSettings, getGameplaySettings, speak } from '../stores/audioStore.svelte.js';
 	import VoiceNote from './journal/VoiceNote.svelte';
 	import AutoJournalTimer from './journal/AutoJournalTimer.svelte';
@@ -343,7 +345,7 @@
 				<ContinueButton
 					text="Read your story"
 					variant="primary"
-					onclick={() => window.location.assign('/?story=latest')}
+					onclick={() => window.location.assign(`${resolve(appPath('/'))}?story=latest`)}
 					testid="journal-story-button"
 				/>
 				<div class="text-actions">
