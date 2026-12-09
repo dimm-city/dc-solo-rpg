@@ -366,6 +366,63 @@ describe('game sources', () => {
 			expect(getGameSources().map((s) => s.id)).toEqual(['a/one/games']);
 		});
 	});
+
+	// Leaving or reloading the page cancels its requests, which then fail like a lost network
+	describe('a check cut off by leaving the page', () => {
+		const leave = () => window.dispatchEvent(new Event('pagehide'));
+		afterEach(() => window.dispatchEvent(new Event('pageshow')));
+
+		it('records no failure when the listing request is cancelled', async () => {
+			stubFetch({
+				[api('a/one/contents/games')]: () => {
+					leave();
+					throw new TypeError('Failed to fetch');
+				}
+			});
+			addGameSource('a/one/games');
+			await refreshGameSources();
+
+			const [source] = getGameSources();
+			expect(source.error).toBeNull();
+			expect(source.checkedAt).toBeNull();
+			expect(stored().sources[0]).toMatchObject({ error: null, checkedAt: null });
+			// so the next visit checks at once instead of five minutes later
+			expect(shouldRefresh(stored().sources[0], NOW)).toBe(true);
+		});
+
+		it('keeps no listing whose game downloads were cancelled', async () => {
+			stubFetch({
+				[api('a/one/contents/games')]: () => json([file('a/one', 'ghost-in-the-machine.game.md')]),
+				[raw('a/one/main/games/ghost-in-the-machine.game.md')]: () => {
+					leave();
+					throw new TypeError('Failed to fetch');
+				}
+			});
+			addGameSource('a/one/games');
+			await refreshGameSources();
+
+			// An ETag kept with a game missing would make the next check a 304 that never fetches it
+			const [source] = getGameSources();
+			expect(source).toMatchObject({ etag: null, fetchedAt: null, skipped: [], games: [] });
+			expect(stored().sources[0]).toMatchObject({ etag: null, fetchedAt: null, skipped: [] });
+		});
+
+		it('records failures again once the page is shown again (back from the back/forward cache)', async () => {
+			leave();
+			window.dispatchEvent(new Event('pageshow'));
+			stubFetch({
+				[api('a/one/contents/games')]: () => {
+					throw new TypeError('Failed to fetch');
+				}
+			});
+			addGameSource('a/one/games');
+			await refreshGameSources();
+			expect(getGameSources()[0].error).toEqual({
+				kind: 'network',
+				message: "Couldn't reach GitHub."
+			});
+		});
+	});
 });
 
 describe('default sources', () => {

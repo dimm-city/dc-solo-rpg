@@ -190,6 +190,15 @@ export function shouldRefresh(source, now = Date.now(), { force = false } = {}) 
 let inFlight = null;
 let forceNext = false;
 
+// Leaving or reloading the page cancels its requests, which then fail as if GitHub could not be
+// reached. A check cut off that way is dropped, not saved: a saved failure would hold back the
+// next check for five minutes, and a listing saved with a game missing would never fetch it.
+let leaving = false;
+if (typeof window !== 'undefined') {
+	window.addEventListener('pagehide', () => (leaving = true));
+	window.addEventListener('pageshow', () => (leaving = false));
+}
+
 /**
  * Check every source that is due (see shouldRefresh), one after another, and save the result.
  * A call while a check runs joins it; that check then makes another pass, so a source added
@@ -217,7 +226,7 @@ async function runRefresh({ force = false, now = Date.now(), fetch = globalThis.
 	store.refreshing = true;
 	try {
 		// Another pass picks up a source added, or a forced refresh asked for, during this one
-		for (;;) {
+		passes: for (;;) {
 			force ||= forceNext;
 			forceNext = false;
 			const due = store.sources.filter(
@@ -235,6 +244,7 @@ async function runRefresh({ force = false, now = Date.now(), fetch = globalThis.
 				const result = rateLimit
 					? { ...cached, checkedAt: new Date(now).toISOString(), error: rateLimit }
 					: await fetchSourceGames(cached, cached, { fetch, now });
+				if (leaving) break passes;
 				if (result.error?.kind === 'rate-limit') rateLimit = result.error;
 				Object.assign(source, result, { refreshing: false });
 				if (result.error) logger.warn(`[gameSources] ${id}: ${result.error.message}`);
