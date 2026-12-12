@@ -1434,7 +1434,7 @@
 	}
 
 	.dc-table-bg {
-		border-radius: var(--dc-default-border-radius);
+		border-radius: var(--solo-default-border-radius);
 		/* Background removed to show neural network animation on all screens */
 		background: transparent;
 	}

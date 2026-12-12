@@ -1,0 +1,21 @@
+/* The Solo RPG's theme: where it still differs from the Dimm City core (@dimm-city/ui
+   tokens.css, imported just before this file). Each line is a core role set to the value the
+   Solo RPG had before it read the core, so that reading the core changed nothing on screen (S1).
+   S2 deletes the lines for the fonts, the body text colour and the measure, and the game takes
+   the brand's. */
+:root {
+	/* Text: white body text, and white at 60% for muted text */
+	--dc-text-body: #ffffff;
+	--dc-text-muted: rgba(255, 255, 255, 0.6);
+
+	/* Fonts: lixdu for screen titles, Inter for reading text and for the UI (buttons, labels) */
+	--dc-font-title: 'lixdu', 'Inter Variable', sans-serif;
+	--dc-font-body: 'Inter Variable', system-ui, sans-serif;
+	--dc-font-label: var(--dc-font-body);
+
+	/* Danger only: Kings, Stability loss, critical states (decision 4 keeps it) */
+	--dc-danger: #ff4d6d;
+
+	/* The reading measure: 30em holds about 65 characters of Inter at 16px and 18px */
+	--dc-measure: 30em;
+}

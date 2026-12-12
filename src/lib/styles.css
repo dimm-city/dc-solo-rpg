@@ -6,6 +6,8 @@
 /* Everything ships with the app: augmented-ui and the fonts are bundled through Vite from
    npm packages (no CDN, no Google Fonts). Inter is the variable font (100-900); Share Tech
    Mono has one weight. */
+@import '@dimm-city/ui/tokens.css';
+@import './solo-theme.css';
 @import 'augmented-ui/augmented-ui.min.css';
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/inter/wght-italic.css';
@@ -34,22 +36,22 @@
 
 :root {
 	/* === CORE BRAND COLORS === */
-	--color-brand-yellow: #ffd700;
-	--color-cyber-magenta: #d946ef;
+	--color-brand-yellow: var(--dc-palette-yellow);
+	--color-cyber-magenta: var(--dc-palette-magenta);
 	--color-cyber-magenta-alt: hsl(277, 87%, 53%);
-	--color-neon-cyan: #00ffff;
-	--color-toxic-green: #00ff00;
+	--color-neon-cyan: var(--dc-palette-cyan);
+	--color-toxic-green: var(--dc-palette-green);
 
 	/* === BACKGROUNDS === */
-	--color-bg-primary: #0a0a0a;
-	--color-bg-secondary: #1a1a1a;
-	--color-bg-tertiary: #2a2a2a;
-	--color-bg-darker: #000000;
+	--color-bg-primary: var(--dc-surface-page);
+	--color-bg-secondary: var(--dc-surface-raised);
+	--color-bg-tertiary: var(--dc-palette-grey-3);
+	--color-bg-darker: var(--dc-surface-sunken);
 
 	/* === TEXT COLORS === */
-	--color-text-primary: #ffffff;
+	--color-text-primary: var(--dc-text-body);
 	--color-text-secondary: rgba(255, 255, 255, 0.85);
-	--color-text-muted: rgba(255, 255, 255, 0.6);
+	--color-text-muted: var(--dc-text-muted);
 
 	/* === TYPOGRAPHY === */
 	/* Font roles:
@@ -60,9 +62,9 @@
 	   --font-mono (Share Tech Mono): HUD numbers and IDs (use tabular-nums).
 	   --font-led (DSEG7 Classic): the seven-segment roll readout in the HUD, digits only.
 	   --font-body (Inter): reading text. */
-	--font-display: 'lixdu', 'Inter Variable', sans-serif;
-	--font-body: 'Inter Variable', system-ui, sans-serif;
-	--font-ui: var(--font-body);
+	--font-display: var(--dc-font-title);
+	--font-body: var(--dc-font-body);
+	--font-ui: var(--dc-font-label);
 	--font-ui-weight: 600;
 	--tracking-ui: 0.08em;
 	--font-mono: 'Share Tech Mono', ui-monospace, monospace;
@@ -73,27 +75,27 @@
 	--led-lead-one: -0.52em;
 
 	/* === SHARED UI TOKENS === */
-	--color-danger: #ff4d6d; /* danger only: Kings, Stability loss, critical states */
+	--color-danger: var(--dc-danger); /* danger only: Kings, Stability loss, critical states */
 	--frame-border: linear-gradient(135deg, var(--color-neon-cyan), var(--color-cyber-magenta));
 	--content-max: 720px; /* desktop reading column */
 	/* The reading measure for running text (visual-layout-s-17): in em, not ch, because Inter's
 	   "0" is wider than its average letter (65ch rendered 85-95 characters), so it holds at 16px
 	   and 18px alike. Measured over every card story, intro paragraph and Guide line: about 65
 	   characters a line, never more than 70 (34em reached 79 on narrow-lettered lines). */
-	--measure: 30em;
+	--measure: var(--dc-measure);
 	--cta-max: 480px; /* primary button max width on desktop */
 	/* The bottom safe area (the home indicator): every bottom inset reads this, so a capture
 	   can force it (DP-1-13) */
 	--safe-bottom: env(safe-area-inset-bottom, 0px);
 
 	/* Font Sizes - 8px baseline grid */
-	--text-xs: 0.75rem;
+	--text-xs: var(--dc-size-1);
 	/* 12px */
-	--text-sm: 0.875rem;
+	--text-sm: var(--dc-size-2);
 	/* 14px */
-	--text-base: 1rem;
+	--text-base: var(--dc-size-3);
 	/* 16px */
-	--text-lg: 1.125rem;
+	--text-lg: var(--dc-size-4);
 	/* 18px */
 	--text-xl: 1.25rem;
 	/* 20px */
@@ -117,21 +119,21 @@
 	--letter-spacing-widest: 0.15em;
 
 	/* === SPACING - 8px Baseline Grid === */
-	--space-xs: 0.25rem;
+	--space-xs: var(--dc-space-xs);
 	/* 4px */
-	--space-sm: 0.5rem;
+	--space-sm: var(--dc-space-sm);
 	/* 8px */
-	--space-md: 1rem;
+	--space-md: var(--dc-space-md);
 	/* 16px */
-	--space-lg: 1.5rem;
+	--space-lg: var(--dc-space-lg);
 	/* 24px */
-	--space-xl: 2rem;
+	--space-xl: var(--dc-space-xl);
 	/* 32px */
-	--space-2xl: 3rem;
+	--space-2xl: var(--dc-space-2xl);
 	/* 48px */
-	--space-3xl: 4rem;
+	--space-3xl: var(--dc-space-3xl);
 	/* 64px */
-	--space-4xl: 6rem;
+	--space-4xl: var(--dc-space-4xl);
 	/* 96px */
 
 	/* === BORDERS === */

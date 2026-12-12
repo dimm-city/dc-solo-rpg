@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The stylesheet reads the Dimm City core.** `styles.css` imports `@dimm-city/ui/tokens.css` (a new dependency, pinned to a commit of github.com/dimm-city/ui) and then `solo-theme.css`, which sets the core roles to the values the game had: white body text, Inter for reading and the UI, lixdu for titles, `#ff4d6d` for danger and the 30em measure. The game's own tokens (`--color-*`, `--font-*`, `--space-*`, `--text-xs` to `--text-lg`) are now aliases of the core's roles and steps. Nothing changes on screen: the computed styles of 232 captured states at 375, 768 and 1440 px are the same before and after.
+- **The game's private `--dc-*` properties are now `--solo-*`** (27 names in `game.css`, `Game.svelte` and three readers), so they cannot collide with the core's `--dc-*` names.
+
+### Added
+
+- `src/lib/index.contract.test.js`: the five exports the website embeds (`AppShell`, `configureSoloRpg`, `HomePage`, `CustomGamePage`, `gameState`) stay exported.
+
 ### Fixed
 
 - **The "Dream Console" heading's lines no longer touch.** The first-run panel's heading takes the app's heading line height (1.25) instead of its own 1.1, so its two lines on a phone have clear space between them.
