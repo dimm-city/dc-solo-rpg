@@ -1,0 +1,33 @@
+name: Publish to npm
+
+# Publishes the package when a version tag (v0.3.0, v0.3.1, ...) is pushed. npm trusted
+# publishing (OIDC): npm accepts this workflow without a token, once it is added as a trusted
+# publisher in the package's settings on npmjs.com.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24' # trusted publishing needs npm 11.5.1 or later
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false # no cache in a release build
+      - name: The tag matches package.json's version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npx vitest run
+      # prepublishOnly builds dist (svelte-package) and runs publint
+      - run: npm publish

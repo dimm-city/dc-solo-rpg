@@ -204,6 +204,12 @@ When deploying to production:
 3. Ensure `AUTH_SECRET` is different from your development secret
 4. Set `trustHost: true` is configured in `src/auth.js` (already done)
 
+## Releasing
+
+Set the new version in `package.json`, add it to `CHANGELOG.md`, merge to `main`, then push a tag
+`v` + that version (for example `v0.3.0`). The [Publish to npm](.github/workflows/publish.yml)
+workflow checks, builds and publishes it, using npm trusted publishing: no npm login or token.
+
 ## Contributing
 
 We will happily except feedback and pull requests are always welcome as well!

@@ -11,6 +11,7 @@ Version 0.3.0.
 
 ### Added
 
+- **Releases are published from GitHub.** Pushing a `v*` tag runs `.github/workflows/publish.yml`, which checks, builds and publishes the package to npm with trusted publishing (no npm token). See "Releasing" in the README.
 - **npm metadata.** `package.json` gains a description, keywords, `homepage` (https://dimm.city/solo), `repository` and `bugs`, so the npm page links back to the game and its source.
 - **The whole app can be embedded in another SvelteKit site.** The package now exports the app itself, not only the game components: `AppShell` (the global stylesheet, the motion tokens, the page's scroller, the dice container and the page transitions), `HomePage` (props `games`, `signedIn`, `onsignout`, `bar`) and `CustomGamePage` (props `slug`, `player`), plus `configureSoloRpg({ basePath })` for a site that mounts the app under a path such as `/solo`. The standalone routes are thin wrappers around the same components. See "Embedding the App in Another Site" in the README.
 - `@dimm-city/dc-solo-rpg/styles.css`: the app's global stylesheet, as a package export.
