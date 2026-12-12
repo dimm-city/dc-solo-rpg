@@ -1154,7 +1154,7 @@
 		background: #08080f;
 		color: var(--color-neon-cyan, #00ffff);
 		border: 2px solid var(--color-neon-cyan, #00ffff);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-weight: 600;
 		text-decoration: none;
 		transform: translateY(calc(-100% - 1rem));
@@ -1224,7 +1224,7 @@
 
 	.static-die text {
 		fill: #fff;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 30px;
 		font-weight: 600;
 	}

@@ -386,7 +386,7 @@
 		padding: 0;
 		background: none;
 		border: none;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--color-neon-cyan, #00ffff);

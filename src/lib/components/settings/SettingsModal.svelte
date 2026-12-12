@@ -184,7 +184,7 @@
 		padding: 4px 6px;
 		margin: 0;
 		white-space: nowrap;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.06em;
@@ -272,7 +272,7 @@
 
 	/* A section heading, like .cm-section-title */
 	.advanced-title {
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;

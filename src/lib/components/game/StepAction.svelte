@@ -145,7 +145,7 @@
 		height: 20px;
 		margin: 0 0 4px;
 		padding-inline: var(--space-md, 16px);
-		font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 20px;

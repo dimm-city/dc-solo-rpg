@@ -1,8 +1,5 @@
 .dc-game-container {
-	--main-font-family:
-		'dimm-city', 'Tomorrow', 'Droid Sans Mono', 'Comfortaa', Nunito, -apple-system,
-		BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji,
-		Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+	--main-font-family: sans-serif;
 	--pink: #ef1ebf;
 	--blue: #3e6ab3;
 	--bs-body-font-family: var(--main-font-family);

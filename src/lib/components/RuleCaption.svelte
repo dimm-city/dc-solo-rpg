@@ -71,7 +71,7 @@
 		pointer-events: auto;
 		cursor: pointer;
 		color: var(--color-text, #f2f2fa);
-		font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		line-height: 1.4;
 	}

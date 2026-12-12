@@ -162,7 +162,7 @@
 	}
 
 	.drain-label {
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.12em;
@@ -205,7 +205,7 @@
 	/* The title arrives as one word: 400ms fade plus an 8px rise */
 	.game-over-title {
 		margin: 0;
-		font-family: var(--font-display, 'lixdu', 'Orbitron', sans-serif);
+		font-family: var(--font-display);
 		font-weight: normal;
 		font-size: clamp(2rem, 9vw, 4rem);
 		line-height: 1.1;
@@ -263,7 +263,7 @@
 
 	.game-over-message p {
 		margin: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1.125rem;
 		line-height: 1.55;
 		color: var(--ending-message);
@@ -286,7 +286,7 @@
 		margin: 0;
 		max-width: 34rem;
 		text-align: center;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-style: italic;
 		line-height: 1.6;

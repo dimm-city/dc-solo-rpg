@@ -34,7 +34,7 @@
 
 	.timer-text {
 		margin: 0 0 var(--space-xs, 0.25rem);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 400;
 		font-variant-numeric: tabular-nums;

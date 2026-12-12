@@ -60,12 +60,12 @@
 	   --font-mono (Share Tech Mono): HUD numbers and IDs (use tabular-nums).
 	   --font-led (DSEG7 Classic): the seven-segment roll readout in the HUD, digits only.
 	   --font-body (Inter): reading text. */
-	--font-display: 'lixdu', 'Inter Variable', 'Inter', sans-serif;
-	--font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+	--font-display: 'lixdu', 'Inter Variable', sans-serif;
+	--font-body: 'Inter Variable', system-ui, sans-serif;
 	--font-ui: var(--font-body);
 	--font-ui-weight: 600;
 	--tracking-ui: 0.08em;
-	--font-mono: 'Share Tech Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--font-mono: 'Share Tech Mono', ui-monospace, monospace;
 	--font-led: 'DSEG7 Classic', var(--font-mono);
 	/* A seven-segment "1" lights only its right-hand segments, so a number led by a 1 ("/10")
 	   leaves an unlit gap; it pulls in by this much (the HUD's .hud-max and RunRecap's .max).
@@ -597,7 +597,7 @@ a:hover {
    ============================================ */
 
 code {
-	font-family: 'Courier New', monospace;
+	font-family: monospace;
 	font-size: var(--text-sm);
 	color: var(--color-toxic-green);
 	background: var(--color-bg-darker);
