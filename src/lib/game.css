@@ -17,18 +17,18 @@
 	--fourth-accent: var(--color-brand-yellow);
 	--disabled-color: rgb(196, 192, 192);
 	--disabled-color-dark: rgb(75, 75, 75);
-	--dc-button-bg: transparent;
-	--dc-default-game-bg: transparent;
-	--dc-default-border-radius: 0.175rem;
-	--dc-default-padding: 1rem;
-	--dc-default-boxshadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-	--dc-default-container-bg: var(--translucent-dark);
-	--dc-accent-color: var(--third-accent);
-	--dc-toolbar-height: 3rem;
-	--dc-header-block-margin: 0.25rem;
-	--dc-card-border: 1px solid var(--secondary-accent-muted);
-	--dc-card-border-radius: 1rem;
-	--dc-card-back-bg: linear-gradient(
+	--solo-button-bg: transparent;
+	--solo-default-game-bg: transparent;
+	--solo-default-border-radius: 0.175rem;
+	--solo-default-padding: 1rem;
+	--solo-default-boxshadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	--solo-default-container-bg: var(--translucent-dark);
+	--solo-accent-color: var(--third-accent);
+	--solo-toolbar-height: 3rem;
+	--solo-header-block-margin: 0.25rem;
+	--solo-card-border: 1px solid var(--secondary-accent-muted);
+	--solo-card-border-radius: 1rem;
+	--solo-card-back-bg: linear-gradient(
 		33deg,
 		var(--primary-accent),
 		var(--primary-accent),
@@ -38,10 +38,10 @@
 		var(--secondary-accent-muted),
 		var(--secondary-accent-muted)
 	);
-	--dc-dice-roller-bg: var(--dc-card-back-bg);
-	--dc-card-front-bg: var(--dark);
-	--dc-card-front-color: var(--third-accent);
-	--dc-health-meter-high: var(--third-accent);
-	--dc-health-meter-med: var(--color-brand-yellow);
-	--dc-health-meter-low: var(--secondary-accent-muted);
+	--solo-dice-roller-bg: var(--solo-card-back-bg);
+	--solo-card-front-bg: var(--dark);
+	--solo-card-front-color: var(--third-accent);
+	--solo-health-meter-high: var(--third-accent);
+	--solo-health-meter-med: var(--color-brand-yellow);
+	--solo-health-meter-low: var(--secondary-accent-muted);
 }

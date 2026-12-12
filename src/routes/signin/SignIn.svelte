@@ -137,7 +137,7 @@
 		backdrop-filter: blur(16px);
 		-webkit-backdrop-filter: blur(16px);
 		border: 2px solid rgba(0, 255, 255, 0.3);
-		border-radius: var(--dc-default-border-radius);
+		border-radius: var(--solo-default-border-radius);
 		padding: var(--space-2xl);
 		box-shadow:
 			0 0 30px rgba(0, 255, 255, 0.2),
