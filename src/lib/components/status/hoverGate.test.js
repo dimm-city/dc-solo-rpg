@@ -10,10 +10,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 
-const FILES = [
-	'src/lib/components/AugmentedButton.svelte',
-	'src/lib/components/status/PlayerInfoBar.svelte'
-];
+const FILES = ['src/lib/components/status/PlayerInfoBar.svelte'];
 
 /** Every rule's selector with the at-rule conditions it sits inside */
 function rules(css) {

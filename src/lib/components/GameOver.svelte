@@ -12,7 +12,8 @@
 	 */
 	import { onMount } from 'svelte';
 	import { gameState, transitionTo } from '../stores/gameStore.svelte.js';
-	import ContinueButton from './ContinueButton.svelte';
+	import { on } from 'svelte/events';
+	import { Button } from '@dimm-city/ui';
 	import OverlayModal from './OverlayModal.svelte';
 	import RunRecap from './RunRecap.svelte';
 	import { getEndingCause, getEndingText, MAX_STABILITY } from '../utils/endingSummary.js';
@@ -92,12 +93,12 @@
 				{/if}
 
 				<div class="game-over-button">
-					<ContinueButton
-						text={gameState.config?.labels?.gameOverButtonText ?? 'Write your final log'}
-						onclick={() => transitionTo('finalLog')}
-						testid="game-over-final-log-button"
-						variant="primary"
-					/>
+					<Button
+						data-testid="game-over-final-log-button"
+						{@attach (button) => on(button, 'click', () => transitionTo('finalLog'))}
+					>
+						{gameState.config?.labels?.gameOverButtonText ?? 'Write your final log'}
+					</Button>
 				</div>
 			</div>
 		{/if}

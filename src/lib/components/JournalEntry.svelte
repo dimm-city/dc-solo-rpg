@@ -1,6 +1,7 @@
 <script>
 	import { gameState } from '../stores/gameStore.svelte.js';
-	import ContinueButton from './ContinueButton.svelte';
+	import { on } from 'svelte/events';
+	import { Button } from '@dimm-city/ui';
 	import GameTimeline from './journal/GameTimeline.svelte';
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
@@ -342,12 +343,15 @@
 	<div class="sheet-actions">
 		{#if journalSaved && isFinal}
 			<div class="final-actions">
-				<ContinueButton
-					text="Read your story"
-					variant="primary"
-					onclick={() => window.location.assign(`${resolve(appPath('/'))}?story=latest`)}
-					testid="journal-story-button"
-				/>
+				<Button
+					data-testid="journal-story-button"
+					{@attach (button) =>
+						on(button, 'click', () =>
+							window.location.assign(`${resolve(appPath('/'))}?story=latest`)
+						)}
+				>
+					Read your story
+				</Button>
 				<div class="text-actions">
 					<button
 						type="button"
@@ -383,15 +387,14 @@
 						Saved to your journal
 					</p>
 				{:else}
-					<ContinueButton
-						class="record-entry"
-						variant="primary"
-						text={isFinal
+					<Button
+						data-testid="journal-save-button"
+						{@attach (button) => on(button, 'click', recordEntry)}
+					>
+						{isFinal
 							? 'Record final log'
 							: (gameState.config?.labels?.journalEntrySaveButtonText ?? 'Record entry')}
-						onclick={recordEntry}
-						testid="journal-save-button"
-					/>
+					</Button>
 				{/if}
 			</div>
 		{/if}
@@ -852,10 +855,6 @@
 		min-height: 52px;
 	}
 
-	.save-slot :global(.aug-button-wrapper.record-entry) {
-		margin: 0;
-	}
-
 	.saved-beat {
 		display: inline-flex;
 		align-items: center;
@@ -1022,15 +1021,13 @@
 			justify-content: center;
 		}
 
-		.save-slot :global(.aug-button-wrapper.record-entry) {
-			flex: 1;
-			max-width: none;
+		/* The record button fills the slot on a phone */
+		.save-slot {
+			--dc-button-padding-inline: var(--space-sm);
 		}
 
-		.save-slot :global(.aug-button-wrapper.record-entry .aug-button) {
-			width: 100%;
-			padding-inline: var(--space-sm);
-			white-space: nowrap;
+		.save-slot :global([data-dc='button']) {
+			flex: 1;
 		}
 	}
 

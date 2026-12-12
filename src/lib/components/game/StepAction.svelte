@@ -25,8 +25,8 @@
 	 */
 
 	import { fade } from 'svelte/transition';
-	import AugmentedButton from '../AugmentedButton.svelte';
-	import ButtonBar from '../ButtonBar.svelte';
+	import { on } from 'svelte/events';
+	import { Button, ButtonRow } from '@dimm-city/ui';
 	import { ANIMATION_DURATION } from '../../constants/animations.js';
 
 	let {
@@ -95,15 +95,14 @@
 			&nbsp;
 		{/if}
 	</p>
-	<ButtonBar>
-		<AugmentedButton
-			{text}
-			{onclick}
+	<ButtonRow align="center">
+		<Button
 			{disabled}
-			{testid}
-			describedby={hint ? HINT_ID : undefined}
-			class="step-button{busy ? ' busy' : ''}"
-			hint="Space"
+			aria-label={text}
+			aria-describedby={hint ? HINT_ID : undefined}
+			data-testid={testid}
+			data-busy={busy ? 'true' : undefined}
+			{@attach (button) => on(button, 'click', (event) => onclick?.(event))}
 		>
 			<span class="label-stack" aria-hidden="true">
 				{#key text}
@@ -122,12 +121,20 @@
 					aria-hidden="true"
 				></span>
 			{/if}
-		</AugmentedButton>
-	</ButtonBar>
+			<!-- Decorative, pointer devices only: the text comes from CSS (attr), so the button's
+			     accessible name stays its label -->
+			<span class="key-hint" data-hint="Space" aria-hidden="true"></span>
+		</Button>
+	</ButtonRow>
 </div>
 
 <style>
 	.step-action {
+		/* The shared Button, sized for the step slot: one fixed 48px frame, the row with no
+		   space above it (the hint line is the space) */
+		--dc-button-height: 48px;
+		--dc-gap-actions: 0;
+
 		display: grid;
 		justify-items: center;
 		width: 100%;
@@ -173,7 +180,8 @@
 
 	/* Old and new labels share one cell, so the swap is a crossfade with no layout jump */
 	.label-stack {
-		display: grid;
+		/* Inline, so the shared Button's mark stays on the label's line */
+		display: inline-grid;
 		place-items: center;
 	}
 
@@ -188,21 +196,44 @@
 		white-space: nowrap;
 	}
 
-	/* One fixed 48px frame at every width, the label centred in it */
-	.step-action :global(.aug-button) {
-		box-sizing: border-box;
-		height: 48px;
-		padding-block: 0;
-	}
-
-	/* The button has just changed meaning: a short highlight while presses are held off
-	   (on the button itself, so the wrapper's glow filter is left alone) */
-	.step-action.changed :global(.aug-button) {
+	/* The button has just changed meaning: a short highlight while presses are held off */
+	.step-action.changed :global([data-dc='button']) {
 		filter: brightness(1.4);
 	}
 
-	.step-action :global(.step-button.busy .aug-button) {
+	.step-action :global([data-dc='button'][data-busy]) {
 		cursor: progress;
+	}
+
+	/* The key-cap: shown on pointer devices only, at the button's right edge, with room kept
+	   for it on both sides so the label stays centred */
+	.key-hint {
+		display: none;
+		position: absolute;
+		right: 16px;
+		top: 50%;
+		transform: translateY(-50%);
+		padding: 0.15em 0.45em;
+		border: 1px solid currentColor;
+		border-radius: 4px;
+		font: var(--dc-type-label);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		background: rgba(0, 0, 0, 0.18);
+	}
+
+	.key-hint::before {
+		content: attr(data-hint);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.step-action {
+			--dc-button-padding-inline: 84px;
+		}
+
+		.key-hint {
+			display: inline-block;
+		}
 	}
 
 	/* The game moves on by itself: a thin line inside the frame runs out, right to left, like the
@@ -233,9 +264,12 @@
 			gap: 4px;
 		}
 
-		.step-action :global(.aug-button) {
-			font-size: 1rem;
-			padding-inline: 16px;
+		.step-action {
+			--dc-button-padding-inline: 16px;
+		}
+
+		.key-hint {
+			display: none;
 		}
 	}
 </style>
