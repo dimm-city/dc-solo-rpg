@@ -67,7 +67,7 @@
 	}
 
 	.sort-controls select:focus-visible {
-		outline: 2px solid var(--color-neon-cyan);
+		outline: 2px solid var(--dc-focus);
 		outline-offset: 2px;
 		border-color: var(--color-neon-cyan);
 	}

@@ -251,7 +251,7 @@
 	}
 
 	.vn-btn:focus-visible {
-		outline: 2px solid var(--color-neon-cyan, #0ff);
+		outline: 2px solid var(--dc-focus);
 		outline-offset: 2px;
 	}
 
