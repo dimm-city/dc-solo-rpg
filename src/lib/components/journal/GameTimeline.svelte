@@ -51,7 +51,7 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		line-height: 1.5;
 		color: rgba(255, 255, 255, 0.88);
@@ -86,7 +86,7 @@
 
 	.tl-title {
 		margin: 0 0 var(--space-xs);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -157,7 +157,7 @@
 		text-wrap: pretty;
 	}
 	.tl-event[data-kind='end'] .tl-label {
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;

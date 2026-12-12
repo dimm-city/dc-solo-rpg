@@ -210,7 +210,7 @@
 	}
 
 	dt {
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.3;

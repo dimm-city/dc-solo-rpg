@@ -224,7 +224,7 @@
 		min-width: 44px;
 		min-height: 44px;
 		padding: 0 var(--space-md, 1rem);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -302,7 +302,7 @@
 		max-width: min(80vw, 28rem);
 		margin: 0;
 		padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.8125rem;
 		color: #ff8fa3;
 		background: rgba(40, 6, 14, 0.95);

@@ -549,7 +549,7 @@
 
 	.byte-data {
 		flex: none;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1.25rem;
 		line-height: 1.3;
 		color: #ffffff;
@@ -567,7 +567,7 @@
 		gap: var(--space-sm, 0.5rem);
 		margin: 0;
 		padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.35;
@@ -672,7 +672,7 @@
 
 	.byte-story {
 		max-width: var(--measure, 30em);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1.125rem;
 		line-height: 1.6;
 		color: var(--color-text-secondary, rgba(255, 255, 255, 0.85));
@@ -744,7 +744,7 @@
 		margin: 0;
 		padding-top: var(--space-sm, 0.5rem);
 		border-top: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.5;
@@ -828,7 +828,7 @@
 	/* "Tap to continue": in once revealed, pulses twice, then stays */
 	.tap-hint {
 		flex: 1;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: var(--text-sm, 0.875rem);
 		color: var(--color-text-secondary, rgba(255, 255, 255, 0.85));
 		opacity: 0;
@@ -884,7 +884,7 @@
 		gap: 0.5rem;
 		padding: 0.25rem 0.75rem;
 		border-radius: 0.5rem;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		text-transform: uppercase;

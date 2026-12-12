@@ -472,7 +472,7 @@
 	.sheet-label,
 	.section-label {
 		margin: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -529,7 +529,7 @@
 		flex: 1 1 0;
 		min-height: 44px;
 		padding: 0 var(--space-sm);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -725,7 +725,7 @@
 		margin: 0;
 		box-sizing: border-box;
 		resize: none;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1.125rem;
 		line-height: 1.6;
 		padding: var(--space-md) var(--space-lg);
@@ -788,7 +788,7 @@
 		margin: 0;
 		padding: var(--space-md) var(--space-lg);
 		white-space: pre-wrap;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1.25rem;
 		font-style: italic;
 		line-height: 1.7;
@@ -804,7 +804,7 @@
 	.epitaph-by {
 		margin: 0;
 		padding-left: var(--space-lg);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -862,7 +862,7 @@
 		gap: var(--space-sm);
 		margin: 0;
 		padding: 0 var(--space-md);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
@@ -896,7 +896,7 @@
 	.text-action {
 		min-height: 44px;
 		padding: 0 var(--space-md);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;

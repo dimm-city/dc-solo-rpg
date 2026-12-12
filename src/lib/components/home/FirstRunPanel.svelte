@@ -73,7 +73,6 @@
 	.first-run-title {
 		margin: 0;
 		font-size: clamp(1.75rem, 7vw, 2.25rem);
-		line-height: 1.1;
 		letter-spacing: 0.04em;
 	}
 

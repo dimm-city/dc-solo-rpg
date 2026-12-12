@@ -5,6 +5,13 @@ All notable changes to the Dream Console (DC Solo RPG) project will be documente
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **The "Dream Console" heading's lines no longer touch.** The first-run panel's heading takes the app's heading line height (1.25) instead of its own 1.1, so its two lines on a phone have clear space between them.
+- **Font stacks name only the fonts the package serves.** Each stack is lixdu, Inter Variable, Share Tech Mono or DSEG7 Classic, then a generic family; the `var(--font-body, …)` fallbacks are `var(--font-body)`. No text changes which served font draws it.
+
 ## [0.3.0] - 2026-12-12
 
 Version 0.3.0.

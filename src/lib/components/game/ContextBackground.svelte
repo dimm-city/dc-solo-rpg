@@ -187,7 +187,7 @@
 		box-sizing: border-box;
 		margin: 0;
 		background: #08080f;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-weight: 600;
 	}
 
@@ -247,7 +247,7 @@
 		width: 100%;
 		height: calc(var(--title-lines) * 1.15em);
 		margin: 0;
-		font-family: var(--font-display, 'lixdu', 'Courier New', monospace);
+		font-family: var(--font-display);
 		font-size: var(--title-size);
 		font-weight: 700;
 		line-height: 1.15;
@@ -283,7 +283,7 @@
 	.context-description {
 		max-width: 600px;
 		margin: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: var(--body-size);
 		font-weight: 400;
 		line-height: 1.5;
@@ -296,7 +296,7 @@
 	.context-result {
 		max-width: 600px;
 		margin: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-variant-numeric: tabular-nums;
 		font-size: var(--body-size);
 		font-weight: 600;

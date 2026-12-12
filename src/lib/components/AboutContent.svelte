@@ -83,7 +83,7 @@
 	/* A section heading, as in every dialog (.cm-section-title): Inter 600, 16px, sentence case */
 	.about-title {
 		margin: 0 0 12px;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;

@@ -334,7 +334,7 @@
 		border: 1px solid #6a87a3;
 		border-radius: 22px;
 		color: #fff;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		cursor: pointer;
 		transition: background-color 150ms ease-out;
@@ -360,7 +360,7 @@
 	/* A section heading, as in every dialog (.cm-section-title): Inter 600, 16px, sentence case */
 	.game-guide :global(.guide-title) {
 		margin: 0 0 12px;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;
@@ -402,7 +402,7 @@
 	.guide-table thead th {
 		/* Column heads sit on the rule beneath them, whichever of them wraps */
 		vertical-align: bottom;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;

@@ -273,7 +273,7 @@
 		flex-direction: column;
 		overflow: hidden;
 		outline: none;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 	}
 
 	/* Sticky header */
@@ -292,7 +292,7 @@
 	   stays out of dialogs (it is for 28px and up, MN-07), which also frees landscape room. */
 	.content-header h2 {
 		margin: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1.125rem;
 		font-weight: 600;
 		line-height: 1.2;
@@ -451,7 +451,7 @@
 		transition:
 			opacity 150ms ease-out,
 			transform 150ms ease-out;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 	}
 
 	.done-button:hover {
@@ -474,7 +474,7 @@
 		border: 1px solid rgba(255, 255, 255, 0.2);
 		border-radius: 4px;
 		color: rgba(255, 255, 255, 0.78);
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -628,7 +628,7 @@
 	:global(.cm-section-title) {
 		/* Overrides the global h3 / label / input rules in styles.css */
 		margin: 0;
-		font-family: var(--font-body, 'Inter', sans-serif);
+		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;
