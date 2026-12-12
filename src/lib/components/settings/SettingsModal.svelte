@@ -220,7 +220,7 @@
 	}
 
 	.segment:has(input:focus-visible) {
-		outline: 3px solid var(--color-neon-cyan, #00ffff);
+		outline: 3px solid var(--dc-focus);
 		outline-offset: -3px;
 		z-index: 1;
 	}
@@ -266,7 +266,7 @@
 	}
 
 	.settings-advanced > summary:focus-visible {
-		outline: 3px solid var(--color-neon-cyan, #00ffff);
+		outline: 3px solid var(--dc-focus);
 		outline-offset: 2px;
 	}
 

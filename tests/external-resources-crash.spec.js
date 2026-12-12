@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
  *
  * HISTORY: the app used to crash when external CDN resources (augmented-ui from unpkg.com,
  * Google Fonts) failed to load. The app now bundles augmented-ui and self-hosts its fonts
- * (Inter and Share Tech Mono from @fontsource, lixdu from src/lib/assets/fonts), so it requests
+ * (the Dimm City faces from @dimm-city/ui, bundled through Vite), so it requests
  * nothing from a CDN at all.
  *
  * EXPECTED BEHAVIOUR:

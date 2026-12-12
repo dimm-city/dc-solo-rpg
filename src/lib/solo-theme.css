@@ -1,21 +1,17 @@
-/* The Solo RPG's theme: where it still differs from the Dimm City core (@dimm-city/ui
-   tokens.css, imported just before this file). Each line is a core role set to the value the
-   Solo RPG had before it read the core, so that reading the core changed nothing on screen (S1).
-   S2 deletes the lines for the fonts, the body text colour and the measure, and the game takes
-   the brand's. */
+/* The Solo RPG's theme: where it differs from the Dimm City core (@dimm-city/ui tokens.css,
+   imported just before this file). Each line is a reviewed choice; everything else is the
+   brand's. */
 :root {
-	/* Text: white body text, and white at 60% for muted text */
-	--dc-text-body: #ffffff;
+	/* Muted text: white at 60% on the black table */
 	--dc-text-muted: rgba(255, 255, 255, 0.6);
-
-	/* Fonts: lixdu for screen titles, Inter for reading text and for the UI (buttons, labels) */
-	--dc-font-title: 'lixdu', 'Inter Variable', sans-serif;
-	--dc-font-body: 'Inter Variable', system-ui, sans-serif;
-	--dc-font-label: var(--dc-font-body);
 
 	/* Danger only: Kings, Stability loss, critical states (decision 4 keeps it) */
 	--dc-danger: #ff4d6d;
 
-	/* The reading measure: 30em holds about 65 characters of Inter at 16px and 18px */
-	--dc-measure: 30em;
+	/* A game screen is a fixed box, so the type roles the core sets fluid are fixed sizes here
+	   (decision 5): the game's 56, 28 and 20px steps */
+	--dc-type-title: 400 var(--text-4xl) / 1.05 var(--dc-font-title);
+	--dc-type-title-banner: 400 var(--text-4xl) / 1 var(--dc-font-title);
+	--dc-type-heading: 400 var(--text-2xl) / 1.15 var(--dc-font-heading);
+	--dc-type-subheading: 400 var(--text-xl) / 1.15 var(--dc-font-heading);
 }

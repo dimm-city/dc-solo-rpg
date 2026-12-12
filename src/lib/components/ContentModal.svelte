@@ -334,7 +334,7 @@
 
 	.close-button:focus-visible,
 	.done-button:focus-visible {
-		outline: 3px solid var(--color-neon-cyan, #00ffff);
+		outline: 3px solid var(--dc-focus);
 		outline-offset: 2px;
 		opacity: 1;
 	}
@@ -518,7 +518,7 @@
 	}
 
 	:global(.cm-action:focus-visible) {
-		outline: 3px solid var(--color-neon-cyan, #00ffff);
+		outline: 3px solid var(--dc-focus);
 		outline-offset: 2px;
 	}
 
@@ -747,7 +747,7 @@
 	:global(.cm-btn:focus-visible),
 	:global(.cm-advanced summary:focus-visible),
 	:global(.cm-chip:focus-visible) {
-		outline: 2px solid var(--color-neon-cyan, #00ffff);
+		outline: 2px solid var(--dc-focus);
 		outline-offset: 2px;
 	}
 

@@ -100,7 +100,7 @@
 	}
 
 	.theme-card:focus-visible {
-		outline: 3px solid var(--color-neon-cyan, #00ffff);
+		outline: 3px solid var(--dc-focus);
 		outline-offset: 2px;
 	}
 

@@ -116,7 +116,7 @@
 	}
 
 	.toast-dismiss:focus-visible {
-		outline: 3px solid var(--color-neon-cyan);
+		outline: 3px solid var(--dc-focus);
 		outline-offset: -3px;
 	}
 </style>
