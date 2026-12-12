@@ -126,7 +126,7 @@ describe('StepAction', () => {
 			props: { text: 'Roll for Tasks', testid: 'k-button' }
 		});
 		const button = getByRole('button', { name: 'Roll for Tasks' });
-		const keycap = button.querySelector('.key-hint');
+		const keycap = button.querySelector('.dc-button__hint');
 		expect(keycap.dataset.hint).toBe('Space');
 		expect(keycap.getAttribute('aria-hidden')).toBe('true');
 	});

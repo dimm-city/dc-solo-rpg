@@ -98,10 +98,11 @@
 	<ButtonRow align="center">
 		<Button
 			{disabled}
+			{busy}
+			hint="Space"
 			aria-label={text}
 			aria-describedby={hint ? HINT_ID : undefined}
 			data-testid={testid}
-			data-busy={busy ? 'true' : undefined}
 			{@attach (button) => on(button, 'click', (event) => onclick?.(event))}
 		>
 			<span class="label-stack" aria-hidden="true">
@@ -121,23 +122,24 @@
 					aria-hidden="true"
 				></span>
 			{/if}
-			<!-- Decorative, pointer devices only: the text comes from CSS (attr), so the button's
-			     accessible name stays its label -->
-			<span class="key-hint" data-hint="Space" aria-hidden="true"></span>
 		</Button>
 	</ButtonRow>
 </div>
 
 <style>
 	.step-action {
-		/* The shared Button, sized for the step slot: one fixed 48px frame, the row with no
-		   space above it (the hint line is the space) */
+		/* The shared Button, sized for the step slot: a 48px frame of one width from step to
+		   step (filling the row on a phone), the row with no space above it (the hint line is
+		   the space), and room below it for the plate and the focus ring */
 		--dc-button-height: 48px;
+		--dc-button-min-width: min(100%, 30rem);
 		--dc-gap-actions: 0;
 
 		display: grid;
-		justify-items: center;
+		justify-items: stretch;
 		width: 100%;
+		padding-block-end: var(--dc-space-md);
+		box-sizing: border-box;
 	}
 
 	/* The modifier line: its own reserved line above the button, sentence case, in the HUD's
@@ -191,55 +193,11 @@
 		justify-items: center;
 	}
 
-	/* One line, always: every step label is a verb of 20 characters or fewer */
-	.label-main {
-		white-space: nowrap;
-	}
-
-	/* The button has just changed meaning: a short highlight while presses are held off */
+	/* The button has just changed meaning: a short highlight while presses are held off. It
+	   ignores the pointer meanwhile, so a mouse's hover never hides the highlight */
 	.step-action.changed :global([data-dc='button']) {
 		filter: brightness(1.4);
-	}
-
-	/* One line, the mark included: white-space is inherited by the Button's label */
-	.step-action :global([data-dc='button']) {
-		white-space: nowrap;
-	}
-
-	.step-action :global([data-dc='button'][data-busy]) {
-		cursor: progress;
-	}
-
-	/* The key-cap: shown on pointer devices with room for it only, at the button's right edge, with room kept
-	   for it on both sides so the label stays centred */
-	.key-hint {
-		display: none;
-		position: absolute;
-		right: 16px;
-		top: 50%;
-		transform: translateY(-50%);
-		padding: 0.15em 0.45em;
-		border: 1px solid currentColor;
-		border-radius: 4px;
-		font: var(--dc-type-label);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		background: rgba(0, 0, 0, 0.18);
-	}
-
-	.key-hint::before {
-		content: attr(data-hint);
-	}
-
-	/* Only where there is room for it: a narrow window keeps the label's full width */
-	@media (hover: hover) and (pointer: fine) and (min-width: 30rem) {
-		.step-action {
-			--dc-button-padding-inline: 84px;
-		}
-
-		.key-hint {
-			display: inline-block;
-		}
+		pointer-events: none;
 	}
 
 	/* The game moves on by itself: a thin line inside the frame runs out, right to left, like the
@@ -248,7 +206,7 @@
 		position: absolute;
 		left: 18px;
 		right: 18px;
-		bottom: 5px;
+		bottom: 10px;
 		height: 2px;
 		border-radius: 1px;
 		background: currentColor;
@@ -259,7 +217,7 @@
 
 	/* Waiting for the voice: the line is full and dim, so it never reads as a countdown */
 	.advance-line.waiting {
-		opacity: 0.3;
+		opacity: 0.5;
 	}
 
 	/* Landscape phones: a 16px label in the action column, and a 12px hint that fits it */
@@ -272,10 +230,6 @@
 
 		.step-action {
 			--dc-button-padding-inline: 16px;
-		}
-
-		.key-hint {
-			display: none;
 		}
 	}
 </style>

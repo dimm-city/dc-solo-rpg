@@ -253,9 +253,7 @@
 				</p>
 			</div>
 			<div class="button-group">
-				<Button variant="secondary" {@attach (button) => on(button, 'click', handleResumeGame)}
-					>Resume Game</Button
-				>
+				<Button {@attach (button) => on(button, 'click', handleResumeGame)}>Resume Game</Button>
 				<Button variant="secondary" {@attach (button) => on(button, 'click', handleDeleteSave)}
 					>Delete Save</Button
 				>
@@ -264,9 +262,7 @@
 	{/if}
 
 	{#if !savedGameExists}
-		<Button variant="secondary" {@attach (button) => on(button, 'click', () => setConfig())}
-			>Load Game</Button
-		>
+		<Button {@attach (button) => on(button, 'click', () => setConfig())}>Load Game</Button>
 	{/if}
 
 	{#if status}
