@@ -1,5 +1,7 @@
 # Dimm City Solo RPG
 
+Play it online at [dimm.city/solo](https://dimm.city/solo). It is part of [Dimm City RPG](https://dimm.city), a Creaturepunk tabletop roleplaying game.
+
 Welcome to the Dimm City Solo RPG project! This project provides a highly interactive and immersive web component that allows users to play Dimm City Solo RPG games in their browser. The Dimm City RPG is a variation of the Wretched and Alone game system. More information about the original game see the [License Attribution](#license-attribution) below.
 
 ## Overview
@@ -40,7 +42,7 @@ Read the full guides here: [Game config format](./docs/game-config.md) and [Type
 
 ## Demo
 
-Check out our [Demo Site](https://demo.dimm.city) to see some basic examples of game play.
+Play it on [dimm.city/solo](https://dimm.city/solo) to see the game in action.
 
 ## Requirements
 

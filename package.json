@@ -1,6 +1,25 @@
 {
 	"name": "@dimm-city/dc-solo-rpg",
 	"version": "0.3.0",
+	"description": "Dimm City Solo RPG: a d20 solo journaling game for the browser, as a Svelte app and web component. Write a game as one Markdown file.",
+	"homepage": "https://dimm.city/solo",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/dimm-city/dc-solo-rpg.git"
+	},
+	"bugs": {
+		"url": "https://github.com/dimm-city/dc-solo-rpg/issues"
+	},
+	"keywords": [
+		"solo-rpg",
+		"ttrpg",
+		"journaling-game",
+		"wretched-and-alone",
+		"d20",
+		"svelte",
+		"web-component",
+		"dimm-city"
+	],
 	"license": "cc-by-4.0",
 	"publishConfig": {
 		"access": "public"
