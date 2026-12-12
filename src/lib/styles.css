@@ -736,15 +736,15 @@ article h3 {
 
 /* Global focus indicator for all interactive elements */
 *:focus-visible {
-	outline: var(--dc-focus-width) solid var(--dc-focus);
-	outline-offset: var(--dc-focus-offset);
+	outline: 3px solid var(--dc-focus);
+	outline-offset: 2px;
 }
 
-/* Buttons and links: the same ring, with no halo */
+/* Buttons and links: no halo */
 button:focus-visible,
 a:focus-visible {
-	outline: var(--dc-focus-width) solid var(--dc-focus);
-	outline-offset: var(--dc-focus-offset);
+	outline: 3px solid var(--dc-focus);
+	outline-offset: 3px;
 	box-shadow: none;
 }
 
@@ -753,8 +753,8 @@ a:focus-visible {
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-	outline: var(--dc-focus-width) solid var(--dc-focus);
-	outline-offset: var(--dc-focus-offset);
+	outline: 3px solid var(--dc-focus);
+	outline-offset: 2px;
 	box-shadow: none;
 }
 

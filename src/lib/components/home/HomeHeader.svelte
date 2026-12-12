@@ -324,8 +324,8 @@
 	.header-button:focus-visible,
 	.hamburger-button:focus-visible,
 	.mobile-menu-item:focus-visible {
-		outline: var(--dc-focus-width) solid var(--dc-focus);
-		outline-offset: var(--dc-focus-offset);
+		outline: 3px solid var(--dc-focus);
+		outline-offset: 2px;
 	}
 
 	.mobile-menu {

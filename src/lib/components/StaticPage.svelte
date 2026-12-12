@@ -81,8 +81,8 @@
 	}
 
 	.back-link:focus-visible {
-		outline: var(--dc-focus-width) solid var(--dc-focus);
-		outline-offset: var(--dc-focus-offset);
+		outline: 3px solid var(--dc-focus);
+		outline-offset: 2px;
 	}
 
 	.static-column {

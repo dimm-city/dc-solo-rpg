@@ -92,7 +92,7 @@
 	"type": "module",
 	"dependencies": {
 		"@3d-dice/dice-box-threejs": "^0.0.12",
-		"@dimm-city/ui": "github:dimm-city/ui#ea765b979ea915047ee1241dc1e8ec4e986029dd",
+		"@dimm-city/ui": "github:dimm-city/ui#e66fbc6b290a63220da15037c4d940447c0f8fad",
 		"augmented-ui": "^2.0.0",
 		"dompurify": "^3.4.17",
 		"idb": "^8.0.3",

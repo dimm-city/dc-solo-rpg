@@ -225,10 +225,14 @@
 		color: #04121a;
 	}
 
-	/* The control clips its segments, so the focus ring goes round the whole control */
-	.segmented:has(input:focus-visible) {
-		outline: var(--dc-focus-width) solid var(--dc-focus);
-		outline-offset: var(--dc-focus-offset);
+	.segment:has(input:focus-visible) {
+		outline: 3px solid var(--dc-focus);
+		outline-offset: -3px;
+		z-index: 1;
+	}
+
+	.segment.selected:has(input:focus-visible) {
+		outline-color: #fff;
 	}
 
 	/* Advanced: one disclosure for every finer control */
