@@ -4,12 +4,6 @@
  */
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('onnxruntime-web', () => ({
-	Tensor: class {},
-	InferenceSession: { create: vi.fn() },
-	env: { wasm: {} }
-}));
-
 import { SupertonicTTSProvider } from './SupertonicTTSProvider.js';
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));

@@ -1,6 +1,26 @@
 import { BaseTTSProvider } from './BaseTTSProvider.js';
 import { logger } from '../../../utils/logger.js';
-import * as ort from 'onnxruntime-web';
+
+/**
+ * ONNX Runtime Web comes from the pinned jsDelivr build at run time, not from npm, so a host
+ * that embeds the Solo RPG bundles no onnxruntime code or .wasm. This is the build that the
+ * package's own `onnxruntime-web-use-extern-wasm` condition picks: it fetches its .wasm from
+ * `env.wasm.wasmPaths`, the same CDN folder.
+ */
+export const ORT_VERSION = '1.23.2';
+export const ORT_CDN = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
+
+/** @type {any} the onnxruntime-web module, set by loadOrt() before any model is used */
+let ort = null;
+
+/** Loads onnxruntime-web once, from the CDN */
+export async function loadOrt() {
+	if (!ort) {
+		ort = await import(/* @vite-ignore */ `${ORT_CDN}ort.min.mjs`);
+		ort.env.wasm.wasmPaths = ORT_CDN;
+	}
+	return ort;
+}
 
 /**
  * Voice style presets for Supertonic TTS
@@ -360,9 +380,9 @@ export class SupertonicTTSProvider extends BaseTTSProvider {
 	}
 
 	async _loadModels() {
-		// Configure ONNX Runtime Web to fetch WASM files from CDN
-		logger.debug('[SupertonicTTS] Configuring ONNX Runtime Web...');
-		ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+		// ONNX Runtime Web, and its WASM files, from the CDN
+		logger.debug('[SupertonicTTS] Loading ONNX Runtime Web...');
+		await loadOrt();
 
 		const onnxDir = `${this.config.assetsPath}/onnx`;
 
