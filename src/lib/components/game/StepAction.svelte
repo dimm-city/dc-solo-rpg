@@ -201,11 +201,16 @@
 		filter: brightness(1.4);
 	}
 
+	/* One line, the mark included: white-space is inherited by the Button's label */
+	.step-action :global([data-dc='button']) {
+		white-space: nowrap;
+	}
+
 	.step-action :global([data-dc='button'][data-busy]) {
 		cursor: progress;
 	}
 
-	/* The key-cap: shown on pointer devices only, at the button's right edge, with room kept
+	/* The key-cap: shown on pointer devices with room for it only, at the button's right edge, with room kept
 	   for it on both sides so the label stays centred */
 	.key-hint {
 		display: none;
@@ -226,7 +231,8 @@
 		content: attr(data-hint);
 	}
 
-	@media (hover: hover) and (pointer: fine) {
+	/* Only where there is room for it: a narrow window keeps the label's full width */
+	@media (hover: hover) and (pointer: fine) and (min-width: 30rem) {
 		.step-action {
 			--dc-button-padding-inline: 84px;
 		}
