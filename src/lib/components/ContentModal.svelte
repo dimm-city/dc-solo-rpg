@@ -292,11 +292,10 @@
 	   stays out of dialogs (it is for 28px and up, MN-07), which also frees landscape room. */
 	.content-header h2 {
 		margin: 0;
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 1.125rem;
-		font-weight: 600;
 		line-height: 1.2;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		text-shadow: none;
 		text-wrap: balance;
@@ -443,15 +442,14 @@
 		color: var(--color-brand-yellow, #ffd700);
 		border: 1px solid var(--color-cyber-magenta, #d946ef);
 		border-radius: 4px;
+		font: var(--dc-type-button);
 		font-size: 1rem;
-		font-weight: 600;
-		letter-spacing: var(--letter-spacing-wider, 0.1em);
+		letter-spacing: var(--dc-button-tracking);
 		text-transform: uppercase;
 		cursor: pointer;
 		transition:
 			opacity 150ms ease-out,
 			transform 150ms ease-out;
-		font-family: var(--font-body);
 	}
 
 	.done-button:hover {

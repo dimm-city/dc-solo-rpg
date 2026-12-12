@@ -1301,7 +1301,8 @@
 	.intro-column {
 		margin-block: auto;
 		width: 100%;
-		max-width: min(var(--content-max, 720px), var(--measure, 30em));
+		/* The width of the Begin button under it */
+		max-width: 30rem;
 		margin-inline: auto;
 	}
 
@@ -1330,17 +1331,18 @@
 	}
 
 	.intro-scroll-cue:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
+		outline: var(--dc-focus-width) solid var(--dc-focus);
+		outline-offset: var(--dc-focus-offset);
 	}
 
 	.intro-story-container .content h1 {
 		font-size: var(--text-2xl);
 		margin-bottom: var(--space-md);
 		color: var(--color-neon-cyan);
-		text-shadow:
-			0 0 20px rgba(0, 255, 255, 0.6),
-			0 0 40px rgba(0, 255, 255, 0.3);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		/* The screen's one glow: a single layer */
+		text-shadow: 0 0 8px rgb(0 255 255 / 0.35);
 	}
 
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the
@@ -1350,6 +1352,7 @@
 		font-weight: var(--font-ui-weight, 600);
 		letter-spacing: var(--tracking-ui, 0.08em);
 		text-transform: uppercase;
+		text-shadow: none;
 		margin-bottom: var(--space-xs);
 	}
 
@@ -1365,7 +1368,12 @@
 
 	.intro-story-container .content :global(p) {
 		margin-bottom: var(--space-sm);
-		line-height: 1.6;
+		font: var(--dc-type-body);
+		color: var(--dc-text-body);
+	}
+
+	.intro-story-container .content :global(strong) {
+		color: var(--dc-text-strong);
 	}
 
 	/* UI Content Layer */

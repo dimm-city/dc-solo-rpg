@@ -68,10 +68,9 @@
 		min-height: 44px;
 		padding: 0 var(--space-sm) 0 0;
 		color: var(--color-neon-cyan);
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		text-decoration: none;
 		transition: color 120ms ease-out;
@@ -82,8 +81,8 @@
 	}
 
 	.back-link:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
+		outline: var(--dc-focus-width) solid var(--dc-focus);
+		outline-offset: var(--dc-focus-offset);
 	}
 
 	.static-column {
@@ -100,7 +99,9 @@
 	.static-title {
 		margin: 0 0 var(--space-lg);
 		font-size: clamp(1.75rem, 6vw, 2.75rem);
-		letter-spacing: var(--letter-spacing-wide);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-shadow: none;
 		overflow-wrap: normal;
 	}
 

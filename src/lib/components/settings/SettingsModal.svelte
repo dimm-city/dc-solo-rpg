@@ -184,10 +184,9 @@
 		padding: 4px 6px;
 		margin: 0;
 		white-space: nowrap;
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
+		letter-spacing: var(--dc-type-label-tracking);
 		line-height: 1.2;
 		text-align: center;
 		text-transform: uppercase;
@@ -196,6 +195,13 @@
 		transition:
 			background-color 120ms ease-out,
 			color 120ms ease-out;
+	}
+
+	/* Narrow: the brand's label tracking leaves no room for one line, so a label takes two */
+	@media (max-width: 30rem) {
+		.segment {
+			white-space: normal;
+		}
 	}
 
 	.segment + .segment {
@@ -219,14 +225,10 @@
 		color: #04121a;
 	}
 
-	.segment:has(input:focus-visible) {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: -3px;
-		z-index: 1;
-	}
-
-	.segment.selected:has(input:focus-visible) {
-		outline-color: #fff;
+	/* The control clips its segments, so the focus ring goes round the whole control */
+	.segmented:has(input:focus-visible) {
+		outline: var(--dc-focus-width) solid var(--dc-focus);
+		outline-offset: var(--dc-focus-offset);
 	}
 
 	/* Advanced: one disclosure for every finer control */

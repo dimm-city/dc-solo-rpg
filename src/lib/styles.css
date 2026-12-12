@@ -504,8 +504,6 @@ input:focus,
 textarea:focus,
 select:focus {
 	outline: none;
-	border-color: var(--color-neon-cyan);
-	box-shadow: var(--glow-cyan);
 	/* FIX #5 */
 	cursor: text;
 }
@@ -738,16 +736,16 @@ article h3 {
 
 /* Global focus indicator for all interactive elements */
 *:focus-visible {
-	outline: 3px solid var(--dc-focus);
-	outline-offset: 2px;
+	outline: var(--dc-focus-width) solid var(--dc-focus);
+	outline-offset: var(--dc-focus-offset);
 }
 
-/* Enhanced focus for buttons and links */
+/* Buttons and links: the same ring, with no halo */
 button:focus-visible,
 a:focus-visible {
-	outline: 3px solid var(--dc-focus);
-	outline-offset: 3px;
-	box-shadow: 0 0 0 6px rgba(0, 255, 255, 0.2);
+	outline: var(--dc-focus-width) solid var(--dc-focus);
+	outline-offset: var(--dc-focus-offset);
+	box-shadow: none;
 }
 
 /* Form input focus - already has custom focus styles,
@@ -755,12 +753,9 @@ a:focus-visible {
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-	outline: 3px solid var(--dc-focus);
-	outline-offset: 2px;
-	border-color: var(--color-neon-cyan);
-	box-shadow:
-		0 0 10px rgba(0, 255, 255, 0.4),
-		0 0 0 3px rgba(0, 255, 255, 0.2);
+	outline: var(--dc-focus-width) solid var(--dc-focus);
+	outline-offset: var(--dc-focus-offset);
+	box-shadow: none;
 }
 
 /* Remove focus outline on mouse click, keep for keyboard navigation */

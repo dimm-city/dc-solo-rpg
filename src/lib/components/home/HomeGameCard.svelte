@@ -232,11 +232,12 @@
 		font-size: 1.75rem;
 		font-weight: 700;
 		line-height: 1.15;
-		letter-spacing: 0.04em;
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
 		text-transform: uppercase;
 		text-wrap: balance;
 		color: var(--color-brand-yellow);
-		text-shadow: var(--text-glow-yellow);
+		text-shadow: none;
 	}
 
 	.game-subtitle {
@@ -300,10 +301,8 @@
 		min-height: 48px;
 		padding: 8px var(--space-lg);
 		border-radius: 4px;
-		font-family: var(--font-body);
-		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
+		font: var(--dc-type-button);
+		letter-spacing: var(--dc-button-tracking);
 		text-transform: uppercase;
 		cursor: pointer;
 		transition:

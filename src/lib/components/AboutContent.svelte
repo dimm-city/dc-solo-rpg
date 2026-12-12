@@ -55,7 +55,8 @@
 	.about-content p {
 		max-width: var(--measure, 30em);
 		margin: 0;
-		color: #e2e9f2;
+		font: var(--dc-type-body);
+		color: var(--dc-text-body);
 	}
 
 	/* A compound that must not split at its hyphen (visual-layout-s-19). Not U+2011: Inter's web
@@ -68,9 +69,8 @@
 		margin-top: 12px;
 	}
 
-	.about-lead {
+	.about-content .about-lead {
 		font-size: 1.125rem;
-		color: #d5dfeb;
 		margin-bottom: 8px;
 	}
 
@@ -80,17 +80,15 @@
 		border-top: 1px solid rgba(255, 255, 255, 0.14);
 	}
 
-	/* A section heading, as in every dialog (.cm-section-title): Inter 600, 16px, sentence case */
+	/* A section heading in a reading column: the brand's subheading role */
 	.about-title {
 		margin: 0 0 12px;
-		font-family: var(--font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.25;
-		letter-spacing: 0;
-		text-transform: none;
+		font: var(--dc-type-subheading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-transform: uppercase;
 		text-shadow: none;
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-text-heading);
 	}
 
 	.about-content a {
@@ -100,8 +98,8 @@
 	}
 
 	.about-content a:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
+		outline: var(--dc-focus-width) solid var(--dc-focus);
+		outline-offset: var(--dc-focus-offset);
 	}
 
 	.about-content .version-info {
