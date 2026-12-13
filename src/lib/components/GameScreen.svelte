@@ -385,8 +385,13 @@
 	let mainScreenEl = $state();
 	let stepAnchorEl = $state();
 	let anchorReserve = $state(0);
+	/** The step and window the reserve was measured for: within one, it only grows */
+	let reserveFor = '';
 	function measureAnchor() {
 		if (!mainScreenEl || !stepAnchorEl) return;
+		// Held at its largest for the step, so a button that loses a line mid-step ("Rolling…")
+		// never lets the panel grow down and back
+		const key = `${currentScreen}|${window.innerWidth}x${window.innerHeight}`;
 		const reserve = Math.max(
 			0,
 			Math.round(
@@ -395,7 +400,9 @@
 		);
 		// Written in the next frame, so the observer's own callback never resizes what it watches
 		requestAnimationFrame(() => {
-			if (reserve !== anchorReserve) anchorReserve = reserve;
+			const next = key === reserveFor ? Math.max(anchorReserve, reserve) : reserve;
+			reserveFor = key;
+			if (next !== anchorReserve) anchorReserve = next;
 		});
 	}
 	$effect(() => {
@@ -409,6 +416,24 @@
 		observer.observe(mainScreenEl);
 		observer.observe(stepAnchorEl);
 		return () => observer.disconnect();
+	});
+	// The reduced-motion roll's band, measured as it appears: from 12px under the readout (and
+	// its notice tab) to 12px above the step anchor as it is now. With large text the readout
+	// may reach below 44%, and the held reserve may sit above a button that lost a line
+	let rollBand = $state(null);
+	$effect(() => {
+		if (!diceState.staticRoll || !mainScreenEl || !stepAnchorEl) {
+			rollBand = null;
+			return;
+		}
+		const screen = mainScreenEl.getBoundingClientRect();
+		const ends = [...mainScreenEl.querySelectorAll('.readout, .notice-tab')].map(
+			(el) => el.getBoundingClientRect().bottom
+		);
+		rollBand = {
+			top: ends.length ? Math.round(Math.max(...ends) - screen.top + 12) : 0,
+			bottom: Math.round(screen.bottom - stepAnchorEl.getBoundingClientRect().top + 12)
+		};
 	});
 	let introInset = $state({ bottom: 0, right: 0 });
 	function measureIntroInset() {
@@ -1101,6 +1126,8 @@
 					{#if diceState.staticRoll}
 						<div
 							class="static-roll"
+							style:--roll-top={rollBand ? `${rollBand.top}px` : undefined}
+							style:--roll-bottom={rollBand ? `${rollBand.bottom}px` : undefined}
 							data-testid="static-roll"
 							aria-hidden="true"
 							out:fade={{ duration: staticRollFadeMs() }}
@@ -1220,8 +1247,8 @@
 		position: absolute;
 		left: 0;
 		right: 0;
-		top: 44%;
-		bottom: calc(var(--anchor-reserve, var(--step-anchor-h)) + 12px);
+		top: max(44%, var(--roll-top, 0px));
+		bottom: var(--roll-bottom, calc(var(--anchor-reserve, var(--step-anchor-h)) + 12px));
 		z-index: 2;
 		display: flex;
 		align-items: center;
@@ -1443,9 +1470,14 @@
 	}
 
 	/* Portrait: the readout ends at the step anchor's top, less the notice tab's 11px below its
-	   edge, and its text scrolls if it must */
+	   edge, and its text scrolls if it must. While a notice shows, that room is the tab's own
+	   (0.6875rem: 11px at the default size, more with large text, as the tab grows) */
 	.main-screen-area > :global(.context-text-background) {
 		bottom: calc(var(--anchor-reserve, 0px) + 11px);
+	}
+
+	.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
+		bottom: calc(var(--anchor-reserve, 0px) + max(11px, 0.6875rem));
 	}
 
 	.behind-intro .status-display-area :global(:is(.dock-toolbar, .dock-hud)),
@@ -1576,7 +1608,7 @@
 		   the tab's 11px below the edge; see ContextBackground) */
 		.static-roll {
 			right: var(--action-col);
-			top: calc(14px + 16px + 1.75rem * 1.15 + 17px + 3rem + 18px + 11px + 12px);
+			top: calc(14px + 16px + 1.75rem * 1.15 + 17px + 3rem + 18px + 0.6875rem + 12px);
 			bottom: 8px;
 		}
 
