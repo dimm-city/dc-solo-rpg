@@ -117,7 +117,7 @@
 	.app-title {
 		font-family: var(--font-display);
 		font-size: clamp(2rem, 4vw, 3rem);
-		font-weight: 700;
+		font-weight: 400;
 		color: var(--color-brand-yellow);
 		text-shadow: var(--text-glow-yellow);
 		text-transform: uppercase;

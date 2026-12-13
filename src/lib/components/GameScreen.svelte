@@ -1341,6 +1341,7 @@
 		color: var(--color-neon-cyan);
 		letter-spacing: var(--dc-type-heading-tracking);
 		word-spacing: var(--dc-type-heading-word-spacing);
+		text-wrap: balance;
 		/* The screen's one glow: a single layer */
 		text-shadow: 0 0 8px rgb(0 255 255 / 0.35);
 	}

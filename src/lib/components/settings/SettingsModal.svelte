@@ -201,6 +201,7 @@
 	@media (max-width: 30rem) {
 		.segment {
 			white-space: normal;
+			letter-spacing: var(--dc-button-tracking);
 		}
 	}
 

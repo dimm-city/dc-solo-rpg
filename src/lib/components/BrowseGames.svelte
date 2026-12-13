@@ -197,7 +197,7 @@
 		margin: 0;
 		font-family: var(--font-display);
 		font-size: clamp(1.75rem, 6vw, 2.5rem);
-		font-weight: 700;
+		font-weight: 400;
 		line-height: 1.15;
 		color: var(--color-cyber-magenta);
 		text-shadow: 0 0 20px rgba(217, 70, 239, 0.5);

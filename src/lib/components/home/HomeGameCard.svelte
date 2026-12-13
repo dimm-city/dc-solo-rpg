@@ -230,7 +230,7 @@
 		margin: 0;
 		font-family: var(--font-display);
 		font-size: 1.75rem;
-		font-weight: 700;
+		font-weight: 400;
 		line-height: 1.15;
 		letter-spacing: var(--dc-type-heading-tracking);
 		word-spacing: var(--dc-type-heading-word-spacing);

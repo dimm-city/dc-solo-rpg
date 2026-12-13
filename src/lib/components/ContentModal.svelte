@@ -443,7 +443,6 @@
 		border: 1px solid var(--color-cyber-magenta, #d946ef);
 		border-radius: 4px;
 		font: var(--dc-type-button);
-		font-size: 1rem;
 		letter-spacing: var(--dc-button-tracking);
 		text-transform: uppercase;
 		cursor: pointer;

@@ -377,6 +377,7 @@
 
 	.guide-section li {
 		margin-bottom: 8px;
+		color: inherit;
 	}
 
 	.guide-table {
@@ -384,6 +385,10 @@
 		margin: 0 0 16px;
 		border-collapse: collapse;
 		font-size: 1rem;
+	}
+
+	.guide-table td {
+		color: var(--dc-text-body);
 	}
 
 	.guide-table th,

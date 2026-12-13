@@ -491,11 +491,9 @@
 	}
 
 	.btn-label {
-		font-family: var(--font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
+		font: var(--dc-type-label);
 		line-height: 1;
-		letter-spacing: 0.06em;
+		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		white-space: nowrap;
 		color: #c8d6e5;

@@ -277,7 +277,7 @@
 		margin: 0;
 		font-family: var(--font-display);
 		font-size: clamp(1.75rem, 4.5vw, 2.5rem);
-		font-weight: 700;
+		font-weight: 400;
 		line-height: 1.15;
 		color: var(--color-brand-yellow);
 		text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
