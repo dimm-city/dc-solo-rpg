@@ -82,6 +82,6 @@
 	}
 
 	.stat.danger dd {
-		color: #ff8fa3;
+		color: var(--dc-danger);
 	}
 </style>

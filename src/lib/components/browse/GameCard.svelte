@@ -228,7 +228,7 @@
 		gap: 8px;
 		font-size: 1rem;
 		font-weight: 600;
-		color: #ff8fa3;
+		color: var(--dc-danger);
 	}
 
 	.story-card.won .card-outcome {
@@ -344,7 +344,7 @@
 	}
 
 	.menu-item.danger {
-		color: #ff8fa3;
+		color: var(--dc-danger);
 	}
 
 	.menu-item:hover,

@@ -362,7 +362,7 @@
 		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 400;
-		color: #ff8fa3;
+		color: var(--dc-danger);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 		cursor: pointer;
@@ -388,7 +388,7 @@
 		background: rgba(5, 7, 13, 0.82);
 		border: 1px solid color-mix(in srgb, var(--color-danger) 70%, transparent);
 		border-radius: 50%;
-		color: #ff8fa3;
+		color: var(--dc-danger);
 		cursor: pointer;
 		transition: background-color 120ms ease-out;
 	}

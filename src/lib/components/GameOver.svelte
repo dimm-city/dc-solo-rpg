@@ -109,7 +109,6 @@
 	.game-over {
 		--ending-accent: var(--dc-danger);
 		--ending-glow: var(--dc-accent-alt);
-		--ending-message: #9ff7ff;
 
 		position: relative;
 		width: 100%;
@@ -125,7 +124,6 @@
 	.game-over.victory {
 		--ending-accent: var(--dc-accent);
 		--ending-glow: color-mix(in srgb, var(--dc-success) 60%, transparent);
-		--ending-message: #7dffb3;
 	}
 
 	/* Scanlines over the backdrop (static apart from a slow 4px drift) */
@@ -267,7 +265,7 @@
 		font-family: var(--font-body);
 		font-size: 1.125rem;
 		line-height: 1.55;
-		color: var(--ending-message);
+		color: var(--dc-text-body);
 		text-wrap: balance;
 	}
 

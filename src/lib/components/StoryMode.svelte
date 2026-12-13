@@ -301,7 +301,7 @@
 
 	.outcome {
 		font-weight: 600;
-		color: #ff8fa3;
+		color: var(--dc-danger);
 	}
 
 	.outcome.won {

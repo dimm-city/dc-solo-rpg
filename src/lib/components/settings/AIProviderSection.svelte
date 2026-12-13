@@ -243,7 +243,7 @@
 	}
 
 	.test-result.failed {
-		color: #ff8fa3;
+		color: var(--dc-danger);
 	}
 
 	.result-mark {
