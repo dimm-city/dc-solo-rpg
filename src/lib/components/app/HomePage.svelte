@@ -12,7 +12,7 @@
 	 */
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { onMount, onDestroy, untrack } from 'svelte';
+	import { onMount, onDestroy, tick, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { browser } from '$app/env';
 	import ConfirmModal from '#lib/components/ConfirmModal.svelte';
@@ -98,6 +98,10 @@
 	/** 'status' (polite, a few seconds) or 'error' (an alert, at least 10s, dismissible) */
 	let toastTone = $state('status');
 	let toastTimer = null;
+	/** Where focus was when the toast appeared: it goes back there when the toast is dismissed */
+	let toastReturnFocus = null;
+	/** The games list's heading: focus lands here when nothing more specific is left */
+	let gamesHeading = $state(null);
 	const ERROR_TOAST_MS = 10000;
 
 	// Story mode state
@@ -233,17 +237,62 @@
 
 	function showToast(message, ms = 3000, tone = 'status') {
 		clearTimeout(toastTimer);
+		const active = document.activeElement;
+		if (active && active !== document.body && !active.closest('[popover]')) {
+			toastReturnFocus = active;
+		}
 		toast = message;
 		toastTone = tone;
-		toastTimer = setTimeout(() => (toast = ''), ms);
+		toastTimer = setTimeout(hideToast, ms);
 	}
 
 	/** An error stays at least 10 seconds, as an alert, until it is dismissed */
 	const showError = (message) => showToast(message, ERROR_TOAST_MS, 'error');
 
+	/** The toast goes; if focus was on it (its dismiss button), focus goes back, never to body */
+	function hideToast() {
+		const focusInToast = document.activeElement?.closest?.('[popover]');
+		toast = '';
+		if (focusInToast) returnFocusFromToast();
+	}
+
 	function dismissToast() {
 		clearTimeout(toastTimer);
+		hideToast();
+	}
+
+	/** The toast's dismiss button: the toast goes and focus returns to where it was before */
+	function onToastDismiss() {
+		clearTimeout(toastTimer);
 		toast = '';
+		returnFocusFromToast();
+	}
+
+	/** Focus where it was when the toast appeared, if that is still on the page and can take it;
+	 *  otherwise the games list's heading */
+	function returnFocusFromToast() {
+		const target = toastReturnFocus;
+		toastReturnFocus = null;
+		if (target?.isConnected && !target.closest('[inert]') && target.checkVisibility?.() !== false) {
+			target.focus({ preventScroll: true });
+			if (document.activeElement === target) return;
+		}
+		gamesHeading?.focus({ preventScroll: true });
+	}
+
+	/**
+	 * After a card's save or the card itself goes, focus moves to a sensible next control, never
+	 * body: the card's own first action (Play once its save is deleted), else the card now at its
+	 * place in the list (or the one before it, for the last card), else the list's heading.
+	 */
+	async function focusCardAfterChange(slug, index) {
+		await tick();
+		const own = document.querySelector(`[data-testid="game-card-${slug}"] button`);
+		const cards = document.querySelectorAll('[data-testid^="game-card-"]');
+		const near = cards[Math.min(index, cards.length - 1)];
+		const target = own ?? near?.querySelector('button');
+		if (target) target.focus();
+		else gamesHeading?.focus();
 	}
 
 	function openGame(game) {
@@ -275,11 +324,13 @@
 		if (!confirmation) return;
 		const { kind, game } = confirmation;
 		const slug = gameSlug(game);
+		const index = allGames.findIndex((g) => gameSlug(g) === slug);
 		confirmation = null;
 
 		if (kind === 'remove') {
 			if (removeCustomGame(game.slug)) {
 				await loadGames();
+				await focusCardAfterChange(slug, index);
 				showToast(`Removed “${game.title}”`);
 			}
 			return;
@@ -294,6 +345,7 @@
 			openGame(game);
 		} else {
 			await updateSaveData();
+			await focusCardAfterChange(slug, index);
 			showToast('Save deleted');
 		}
 	}
@@ -508,7 +560,8 @@
 			</h1>
 
 			<div class="games" data-testid="game-selector">
-				<h2 class="sr-only">Games</h2>
+				<!-- Takes focus (not by Tab) when the control that had it is gone -->
+				<h2 class="sr-only" tabindex="-1" bind:this={gamesHeading}>Games</h2>
 				<div class="game-cards-grid">
 					{#each allGames as game, index (gameSlug(game))}
 						<HomeGameCard
@@ -542,7 +595,7 @@
 	</section>
 {/if}
 
-<Toast message={toast} tone={toastTone} ondismiss={dismissToast} />
+<Toast message={toast} tone={toastTone} ondismiss={onToastDismiss} />
 
 <ConfirmModal
 	isOpen={confirmation !== null}
@@ -615,6 +668,15 @@
 	.pitch-sentence {
 		display: inline-block;
 		white-space: nowrap;
+	}
+
+	/* Large text on a phone (15em is 480px at 200%, never reached at the default size): a sentence
+	   wider than the column wraps inside itself instead of running off the screen */
+	@media (max-width: 15em) {
+		.pitch-sentence {
+			max-width: 100%;
+			white-space: normal;
+		}
 	}
 
 	@media (max-width: 600px) {
