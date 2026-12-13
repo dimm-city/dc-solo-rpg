@@ -213,9 +213,9 @@
 		/* One 20px line; with large text a long modifier wraps (and the anchor's measured
 		   reserve grows with it) rather than widening the column past the screen */
 		min-height: 20px;
-		margin: 0 0 4px;
-		padding-inline: var(--space-md, 16px);
-		font-family: var(--font-body);
+		margin: 0 0 var(--dc-space-xs);
+		padding-inline: var(--dc-space-md);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		/* 20px at the default size (14px text), in step with larger text */
@@ -359,8 +359,8 @@
 	@media (max-height: 500px) and (orientation: landscape) {
 		.step-hint {
 			font-size: 0.75rem;
-			padding-inline: 8px;
-			gap: 4px;
+			padding-inline: var(--dc-space-sm);
+			gap: var(--dc-space-xs);
 		}
 
 		.step-action {

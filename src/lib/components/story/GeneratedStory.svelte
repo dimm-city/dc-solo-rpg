@@ -67,8 +67,8 @@
 	}
 
 	.story-text {
-		max-width: var(--measure, 30em);
-		font-family: var(--font-body);
+		max-width: var(--dc-measure);
+		font-family: var(--dc-font-body);
 		font-size: 1.125rem;
 		line-height: 1.7;
 		color: #eef3f8;

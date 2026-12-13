@@ -33,8 +33,8 @@
 	}
 
 	.timer-text {
-		margin: 0 0 var(--space-xs, 0.25rem);
-		font-family: var(--font-body);
+		margin: 0 0 var(--dc-space-xs);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 400;
 		font-variant-numeric: tabular-nums;
@@ -51,7 +51,7 @@
 	/* Shrinks from the right; transform only, updated every 100ms */
 	.timer-bar {
 		height: 100%;
-		background: linear-gradient(90deg, var(--color-neon-cyan, #0ff), var(--color-neon-pink, #f0f));
+		background: linear-gradient(90deg, var(--dc-link), var(--color-neon-pink, #f0f));
 		transform-origin: left center;
 		transition: transform 100ms linear;
 	}

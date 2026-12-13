@@ -220,7 +220,7 @@
 			rgba(20, 22, 28, 0.85),
 			rgba(10, 10, 10, 0.85)
 		);
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 	}
 
 	/* Header, aligned to the reading column: title, then the outcome line and the optional
@@ -229,11 +229,11 @@
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
-		gap: 8px 16px;
+		gap: var(--dc-space-sm) var(--dc-space-md);
 		width: 100%;
 		max-width: 704px;
 		margin: 0 auto;
-		padding: 32px 32px 0;
+		padding: var(--dc-space-xl) var(--dc-space-xl) 0;
 	}
 
 	.back-button {
@@ -268,18 +268,18 @@
 
 	.back-button:hover {
 		background: rgba(138, 43, 226, 0.35);
-		border-color: var(--color-cyber-magenta);
+		border-color: var(--dc-accent-alt);
 	}
 
 	/* 28px and up: the display face (MN-07) */
 	.game-title {
 		grid-area: 1 / 2 / 2 / 4;
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-size: clamp(1.75rem, 4.5vw, 2.5rem);
 		font-weight: 400;
 		line-height: 1.15;
-		color: var(--color-brand-yellow);
+		color: var(--dc-text-title);
 		text-shadow: var(--dcg-glow-title);
 		overflow-wrap: break-word;
 	}
@@ -288,7 +288,7 @@
 		grid-area: 2 / 2;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 8px;
+		gap: var(--dc-space-xs) var(--dc-space-sm);
 		margin: 0;
 		font-size: 1rem;
 		color: #b8c5d6;
@@ -305,7 +305,7 @@
 	}
 
 	.outcome.won {
-		color: var(--color-brand-yellow);
+		color: var(--dc-text-title);
 	}
 
 	/* Wide screens: the back button hangs in the margin, left of the reading column */
@@ -345,13 +345,13 @@
 		width: 100%;
 		max-width: 704px;
 		margin: 0 auto;
-		padding: 16px 32px 48px;
+		padding: var(--dc-space-md) var(--dc-space-xl) var(--dc-space-2xl);
 	}
 
 	/* Outgoing and incoming rounds share one cell, so there is always text on screen */
 	.round-stage {
 		display: grid;
-		scroll-margin-top: 16px;
+		scroll-margin-top: var(--dc-space-md);
 	}
 
 	.round-slot {
@@ -368,7 +368,7 @@
 	@media (max-width: 640px) {
 		.story-header {
 			grid-template-columns: auto minmax(0, 1fr);
-			padding: 12px 16px 0;
+			padding: 12px var(--dc-space-md) 0;
 			gap: 12px;
 		}
 
@@ -395,7 +395,7 @@
 		}
 
 		.reader {
-			padding: 12px 16px 32px;
+			padding: 12px var(--dc-space-md) var(--dc-space-xl);
 			gap: 20px;
 		}
 	}
@@ -409,8 +409,8 @@
 		.story-header {
 			grid-template-columns: auto minmax(0, 1fr) auto;
 			align-items: center;
-			padding-top: 8px;
-			gap: 4px 16px;
+			padding-top: var(--dc-space-sm);
+			gap: var(--dc-space-xs) var(--dc-space-md);
 		}
 
 		.back-button {
@@ -439,8 +439,8 @@
 		}
 
 		.reader {
-			padding-top: 8px;
-			gap: 8px;
+			padding-top: var(--dc-space-sm);
+			gap: var(--dc-space-sm);
 		}
 	}
 

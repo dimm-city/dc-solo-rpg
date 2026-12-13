@@ -252,7 +252,7 @@
 	}
 
 	.cm-help a {
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 		text-decoration: underline;
 	}
 </style>

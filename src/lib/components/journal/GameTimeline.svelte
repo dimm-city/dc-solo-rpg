@@ -51,7 +51,7 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		line-height: 1.5;
 		color: rgba(255, 255, 255, 0.88);
@@ -61,12 +61,12 @@
 	.tl-round {
 		position: relative;
 		margin: 0;
-		padding: 0 0 var(--space-sm) var(--space-md);
+		padding: 0 0 var(--dc-space-sm) var(--dc-space-md);
 		border-left: 2px solid rgba(255, 255, 255, 0.14);
 	}
 
 	.tl-round + .tl-round {
-		padding-top: var(--space-sm);
+		padding-top: var(--dc-space-sm);
 	}
 
 	.tl-round::before {
@@ -81,12 +81,12 @@
 	}
 
 	.tl-round + .tl-round::before {
-		top: calc(var(--space-sm) + 0.45em);
+		top: calc(var(--dc-space-sm) + 0.45em);
 	}
 
 	.tl-title {
-		margin: 0 0 var(--space-xs);
-		font-family: var(--font-body);
+		margin: 0 0 var(--dc-space-xs);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -111,7 +111,7 @@
 	}
 
 	.tl-label {
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-size: 1rem;
 		color: var(--event-accent, rgba(255, 255, 255, 0.72));
 	}
@@ -139,25 +139,25 @@
 	}
 
 	.tl-event[data-kind='king'] {
-		--event-accent: var(--color-danger);
+		--event-accent: var(--dc-danger);
 	}
 	.tl-event[data-kind='ace'] {
-		--event-accent: var(--color-brand-yellow, #ffe400);
+		--event-accent: var(--dc-accent);
 	}
 	.tl-event[data-kind='check'] {
 		--event-accent: #ff8800;
 	}
 	.tl-event[data-kind='salvation'] {
-		--event-accent: var(--color-neon-cyan, #0ff);
+		--event-accent: var(--dc-link);
 	}
 	/* No lone word on the ending's last line ("…was / revealed."): VT-1-14 */
 	.tl-event[data-kind='end'] {
-		--event-accent: var(--color-danger);
-		padding-top: var(--space-xs);
+		--event-accent: var(--dc-danger);
+		padding-top: var(--dc-space-xs);
 		text-wrap: pretty;
 	}
 	.tl-event[data-kind='end'] .tl-label {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;

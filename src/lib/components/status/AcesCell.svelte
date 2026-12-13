@@ -82,7 +82,6 @@
 	data-testid="hud-aces"
 	data-need={aces.need ?? ''}
 	title={tooltip}
-	style="--hud-beat: {ANIMATION_DURATION.BEAT}ms"
 >
 	<span class="tint" aria-hidden="true"></span>
 	<span class="hud-label" aria-hidden="true">Aces</span>
@@ -132,17 +131,17 @@
 	   none: neutral; cyan from the first Ace (no tint while Salvation is locked), the tint
 	   growing with each Ace; gold for Easy's fourth (the way out). */
 	.aces {
-		--pip-color: var(--color-neon-cyan, #00ffff);
-		--pip-glow: rgba(0, 255, 255, 0.85);
-		--key-color: var(--color-brand-yellow, #ffd700);
-		--key-glow: rgba(255, 215, 0, 0.9);
-		--tint-color: #00ffff;
+		--pip-color: var(--dc-link);
+		--pip-glow: color-mix(in srgb, var(--dc-link) 85%, transparent);
+		--key-color: var(--dc-accent);
+		--key-glow: color-mix(in srgb, var(--dc-accent) 90%, transparent);
+		--tint-color: var(--dc-text-label);
 		--tint-alpha: 0;
 		--value-color: #f2f4f8;
 	}
 	.aces:not(.tier-none) {
-		--value-color: #00ffff;
-		--label-color: #00ffff;
+		--value-color: var(--dc-text-label);
+		--label-color: var(--dc-text-label);
 	}
 	.tier-one {
 		--tint-alpha: 0.04;
@@ -157,15 +156,15 @@
 		--tint-alpha: 0.12;
 	}
 	.aces.tier-final {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0.12;
-		--value-color: #ffd700;
-		--label-color: #ffd700;
+		--value-color: var(--dc-accent);
+		--label-color: var(--dc-accent);
 	}
 
 	/* The pop scales the lit digits only; the ghosts and the max hold still */
 	.gained .current {
-		animation: acePop var(--hud-beat) var(--ease-enter, ease-out);
+		animation: acePop var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 
 	/* The same footprint as the Kings' skulls (the foot row); dim until its Ace is drawn */
@@ -178,7 +177,7 @@
 	.pip.hearts {
 		--pip-color: var(--key-color);
 		--pip-glow: var(--key-glow);
-		color: rgba(255, 215, 0, 0.32);
+		color: color-mix(in srgb, var(--dc-accent) 32%, transparent);
 	}
 
 	.pip.lit {
@@ -188,7 +187,7 @@
 
 	/* A newly drawn Ace: one beat of flare */
 	.pip.lit.igniting {
-		animation: aceIgnite var(--hud-beat) var(--ease-enter, ease-out);
+		animation: aceIgnite var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 
 	@keyframes acePop {

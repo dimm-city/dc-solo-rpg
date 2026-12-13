@@ -44,15 +44,10 @@ describe('animation tokens', () => {
 
 	it('export the same numbers as CSS custom properties', () => {
 		const vars = animationCssVariables();
-		expect(vars['--dur-state']).toBe('120ms');
-		expect(vars['--dur-enter']).toBe('200ms');
-		expect(vars['--dur-overlay']).toBe('300ms');
-		expect(vars['--dur-beat']).toBe('400ms');
 		expect(vars['--rise-enter']).toBe('8px');
-		// The older CSS names no longer disagree with JS ("fast" was 150ms in JS, 300ms in CSS)
-		expect(vars['--transition-fast']).toMatch(/^120ms /);
-		expect(vars['--transition-base']).toMatch(/^200ms /);
-		expect(vars['--anim-fast']).toBe('200ms');
+		// The shared durations and easings are the library's, not defined a second time here
+		expect(vars['--dur-state']).toBeUndefined();
+		expect(vars['--ease-enter']).toBeUndefined();
 
 		const css = animationTokensCss();
 		expect(css.startsWith(':root{')).toBe(true);

@@ -57,7 +57,7 @@
 	/* Running text keeps the reading measure (visual-layout-s-17); the section rules keep the
 	   full column */
 	.about-content p {
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 		margin: 0;
 		font: var(--dc-type-body);
 		color: var(--dc-text-body);
@@ -96,7 +96,7 @@
 	}
 
 	.about-content a {
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
@@ -106,7 +106,7 @@
 		margin-top: 40px;
 		padding-top: 24px;
 		border-top: 1px solid rgba(255, 255, 255, 0.14);
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-size: 0.875rem;
 		color: #aebbcc;
 	}

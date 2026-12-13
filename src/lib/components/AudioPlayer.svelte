@@ -163,7 +163,7 @@
 	.audio-player {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
+		gap: var(--dc-space-sm);
 		padding: 12px 16px;
 		background: rgba(7, 16, 26, 0.7);
 		border: 1px solid rgba(255, 255, 255, 0.18);
@@ -173,7 +173,7 @@
 	.player-controls {
 		display: flex;
 		align-items: center;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		width: 100%;
 	}
 
@@ -190,7 +190,7 @@
 		background: rgba(0, 255, 255, 0.12);
 		border: 1px solid rgba(0, 255, 255, 0.6);
 		border-radius: 50%;
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 		cursor: pointer;
 		transition:
 			background-color 150ms ease-out,
@@ -203,7 +203,7 @@
 
 	.play-button:hover {
 		background: rgba(0, 255, 255, 0.22);
-		border-color: var(--color-neon-cyan);
+		border-color: var(--dc-link);
 	}
 
 	.play-button.playing {
@@ -216,7 +216,7 @@
 		flex: 1;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-xs);
+		gap: var(--dc-space-xs);
 	}
 
 	.progress-bar {
@@ -245,7 +245,7 @@
 		top: 0;
 		left: 0;
 		height: 100%;
-		background: linear-gradient(90deg, var(--color-cyber-magenta), var(--color-neon-cyan));
+		background: linear-gradient(90deg, var(--dc-accent-alt), var(--dc-link));
 		border-radius: 3px;
 		transition: width 0.1s linear;
 		box-shadow: 0 0 10px rgba(217, 70, 239, 0.6);
@@ -257,7 +257,7 @@
 		transform: translate(-50%, -50%);
 		width: 14px;
 		height: 14px;
-		background: var(--color-neon-cyan);
+		background: var(--dc-link);
 		border: 2px solid rgba(0, 0, 0, 0.3);
 		border-radius: 50%;
 		box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
@@ -272,8 +272,8 @@
 	.time-display {
 		display: flex;
 		align-items: center;
-		gap: var(--space-xs);
-		font-family: var(--font-body);
+		gap: var(--dc-space-xs);
+		font-family: var(--dc-font-body);
 		font-variant-numeric: tabular-nums;
 		font-size: 0.875rem;
 		color: #aebbcc;
@@ -299,7 +299,7 @@
 	.wave-bar {
 		width: 4px;
 		height: 100%;
-		background: linear-gradient(180deg, var(--color-neon-cyan), var(--color-cyber-magenta));
+		background: linear-gradient(180deg, var(--dc-link), var(--dc-accent-alt));
 		border-radius: 2px;
 		animation: wave-animation 1s ease-in-out infinite;
 	}

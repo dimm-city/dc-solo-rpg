@@ -138,8 +138,8 @@
 			rgba(26, 26, 26, 0.85),
 			rgba(10, 10, 10, 0.85)
 		);
-		padding: var(--space-xl) var(--space-xl) var(--space-2xl);
-		gap: var(--space-lg);
+		padding: var(--dc-space-xl) var(--dc-space-xl) var(--dc-space-2xl);
+		gap: var(--dc-space-lg);
 		overflow-y: auto;
 	}
 
@@ -148,7 +148,7 @@
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
-		gap: var(--space-md) var(--space-lg);
+		gap: var(--dc-space-md) var(--dc-space-lg);
 		width: 100%;
 		max-width: 1200px;
 		margin: 0 auto;
@@ -186,7 +186,7 @@
 
 	.back-button:hover {
 		background: rgba(138, 43, 226, 0.35);
-		border-color: var(--color-cyber-magenta);
+		border-color: var(--dc-accent-alt);
 	}
 
 	.title-section {
@@ -195,16 +195,16 @@
 
 	.page-title {
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-size: clamp(1.75rem, 6vw, 2.5rem);
 		font-weight: 400;
 		line-height: 1.15;
-		color: var(--color-cyber-magenta);
+		color: var(--dc-accent-alt);
 		overflow-wrap: break-word;
 	}
 
 	.subtitle {
-		margin: var(--space-xs) 0 0;
+		margin: var(--dc-space-xs) 0 0;
 		font-size: 1rem;
 		color: #b8c5d6;
 	}
@@ -239,8 +239,8 @@
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-md);
-		padding: var(--space-3xl) var(--space-lg);
+		gap: var(--dc-space-md);
+		padding: var(--dc-space-3xl) var(--dc-space-lg);
 		text-align: center;
 	}
 
@@ -248,7 +248,7 @@
 		width: 48px;
 		height: 48px;
 		border: 3px solid rgba(255, 255, 255, 0.1);
-		border-top-color: var(--color-cyber-magenta);
+		border-top-color: var(--dc-accent-alt);
 		border-radius: 50%;
 		animation: spin 1s linear infinite;
 	}
@@ -273,7 +273,7 @@
 		width: 56px;
 		height: 56px;
 		fill: none;
-		stroke: var(--color-cyber-magenta);
+		stroke: var(--dc-accent-alt);
 		stroke-width: 1.5;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -282,7 +282,7 @@
 	/* Below 28px the display face is hard to read: Inter for small headings (MN-07) */
 	.empty-state h2 {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1.25rem;
 		font-weight: 600;
 		letter-spacing: 0.02em;
@@ -293,13 +293,13 @@
 
 	.text-button {
 		min-height: 44px;
-		margin-top: var(--space-sm);
+		margin-top: var(--dc-space-sm);
 		padding: 8px 20px;
 		background: transparent;
-		border: 1px solid var(--color-neon-cyan);
+		border: 1px solid var(--dc-link);
 		border-radius: 4px;
 		color: #fff;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		cursor: pointer;
@@ -316,13 +316,13 @@
 		list-style: none;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-		gap: var(--space-lg);
+		gap: var(--dc-space-lg);
 	}
 
 	@media (max-width: 640px) {
 		.browse-games {
-			padding: var(--space-md) var(--space-md) var(--space-xl);
-			gap: var(--space-md);
+			padding: var(--dc-space-md) var(--dc-space-md) var(--dc-space-xl);
+			gap: var(--dc-space-md);
 		}
 
 		/* Back and the sort control share the top row; the title gets the full width */
@@ -351,7 +351,7 @@
 
 		.games-grid {
 			grid-template-columns: 1fr;
-			gap: var(--space-md);
+			gap: var(--dc-space-md);
 		}
 	}
 
@@ -366,15 +366,15 @@
 	@media (max-height: 500px) {
 		.browse-games {
 			--overhang: calc((44px - 1.75rem * 1.15) / 2);
-			padding: calc(var(--space-sm) + var(--overhang))
-				max(var(--space-xl), env(safe-area-inset-right, 0px)) var(--space-xl)
-				max(var(--space-xl), env(safe-area-inset-left, 0px));
-			gap: var(--space-sm);
+			padding: calc(var(--dc-space-sm) + var(--overhang))
+				max(var(--dc-space-xl), env(safe-area-inset-right, 0px)) var(--dc-space-xl)
+				max(var(--dc-space-xl), env(safe-area-inset-left, 0px));
+			gap: var(--dc-space-sm);
 		}
 
 		.browse-header {
 			grid-template-columns: auto minmax(0, 1fr) auto;
-			gap: 0 var(--space-md);
+			gap: 0 var(--dc-space-md);
 		}
 
 		.title-section {

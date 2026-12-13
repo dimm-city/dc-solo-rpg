@@ -40,23 +40,23 @@
 		flex-direction: column;
 		gap: 16px;
 		padding-top: 8px;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 	}
 
 	/* Same small label as "The end" above it (under 28px: Inter, not the display face) */
 	.final-log-title {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		text-shadow: none;
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 	}
 
 	.final-log-text {
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 		font-size: 1.125rem;
 		line-height: 1.75;
 		color: #f2f5f9;

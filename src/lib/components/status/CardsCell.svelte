@@ -39,19 +39,19 @@
 <style>
 	/* The tier ladder (DP-1-02): tint colour at its top alpha, value colour, label colour */
 	.cards {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0;
 		--value-color: #e2e9f2;
 		--bar-color: rgba(226, 233, 242, 0.85);
 		--bar-glow: rgba(226, 233, 242, 0.35);
 	}
 	.tier-low {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0.05;
 		--value-color: #ffe08a;
-		--label-color: #ffd700;
-		--bar-color: #ffd700;
-		--bar-glow: rgba(255, 215, 0, 0.4);
+		--label-color: var(--dc-accent);
+		--bar-color: var(--dc-accent);
+		--bar-glow: color-mix(in srgb, var(--dc-accent) 40%, transparent);
 	}
 	.tier-out {
 		--tint-color: #ff8a3d;

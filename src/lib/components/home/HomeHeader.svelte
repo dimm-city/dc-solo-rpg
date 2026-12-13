@@ -211,12 +211,12 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		/* Clear of the notch and rounded corners in landscape (viewport-fit=cover; visual-layout-s-14) */
-		padding: var(--space-sm)
-			max(clamp(var(--space-md), 3vw, var(--space-xl)), env(safe-area-inset-right, 0px))
-			var(--space-sm)
-			max(clamp(var(--space-md), 3vw, var(--space-xl)), env(safe-area-inset-left, 0px));
+		padding: var(--dc-space-sm)
+			max(clamp(var(--dc-space-md), 3vw, var(--dc-space-xl)), env(safe-area-inset-right, 0px))
+			var(--dc-space-sm)
+			max(clamp(var(--dc-space-md), 3vw, var(--dc-space-xl)), env(safe-area-inset-left, 0px));
 		background: rgba(5, 7, 13, 0.55);
 		backdrop-filter: blur(16px);
 		-webkit-backdrop-filter: blur(16px);
@@ -226,7 +226,7 @@
 	.header-logo {
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm);
+		gap: var(--dc-space-sm);
 		min-width: 0;
 	}
 
@@ -243,12 +243,12 @@
 	}
 
 	.version-text {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--color-brand-yellow);
+		color: var(--dc-accent);
 	}
 
 	/* The maker line: 12px, and light enough to hold 4.5:1 even over the logo's glow */
@@ -297,7 +297,7 @@
 	}
 
 	.header-button svg {
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 	}
 
 	.header-button:hover,
@@ -317,24 +317,24 @@
 		background: none;
 		border: none;
 		border-radius: 50%;
-		color: var(--color-brand-yellow);
+		color: var(--dc-accent);
 		cursor: pointer;
-		transition: transform var(--transition-fast);
+		transition: transform var(--dc-dur-state) var(--dc-ease-enter);
 	}
 
 	.hamburger-button svg {
-		filter: drop-shadow(0 0 4px var(--color-brand-yellow));
+		filter: drop-shadow(0 0 4px var(--dc-accent));
 	}
 
 	.hamburger-button:hover {
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 		transform: scale(1.1);
 	}
 
 	.mobile-menu {
 		position: absolute;
 		top: calc(100% + 4px);
-		right: max(clamp(var(--space-md), 3vw, var(--space-xl)), env(safe-area-inset-right, 0px));
+		right: max(clamp(var(--dc-space-md), 3vw, var(--dc-space-xl)), env(safe-area-inset-right, 0px));
 		z-index: 1001;
 		min-width: 220px;
 		/* 8px: the items' marks (5px out) keep 3px from the panel's border */
@@ -350,10 +350,10 @@
 	.mobile-menu-item {
 		display: flex;
 		align-items: center;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		width: 100%;
 		min-height: 48px;
-		padding: 0 var(--space-md);
+		padding: 0 var(--dc-space-md);
 		background: transparent;
 		border: none;
 		border-radius: 4px;
@@ -369,7 +369,7 @@
 
 	.mobile-menu-item svg {
 		flex-shrink: 0;
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 	}
 
 	.mobile-menu-item:hover:not(:disabled) {

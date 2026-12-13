@@ -192,7 +192,7 @@
 		background: none;
 		border: 0;
 		color: inherit;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		text-align: left;
 		cursor: pointer;
 	}
@@ -232,7 +232,7 @@
 	}
 
 	.story-card.won .card-outcome {
-		color: var(--color-brand-yellow);
+		color: var(--dc-accent);
 	}
 
 	.card-outcome svg {
@@ -261,7 +261,7 @@
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 	}
 
 	.card-read svg {
@@ -336,7 +336,7 @@
 		border: 0;
 		border-radius: 2px;
 		color: #fff;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		text-align: left;
@@ -349,9 +349,9 @@
 
 	.menu-item:hover,
 	.menu-item:focus-visible {
-		background: color-mix(in srgb, var(--color-danger) 16%, transparent);
+		background: color-mix(in srgb, var(--dc-danger) 16%, transparent);
 		outline: none;
-		box-shadow: inset 0 0 0 2px var(--color-danger);
+		box-shadow: inset 0 0 0 2px var(--dc-danger);
 	}
 
 	@media (max-width: 640px) {

@@ -71,7 +71,7 @@
 	data-level={count}
 	data-tier={tier}
 	data-testid="hud-kings"
-	style="--hud-beat: {ANIMATION_DURATION.BEAT}ms; --finale-delay: {FINALE_DELAY}ms; --finale-stagger: {FINALE_STAGGER}ms"
+	style="--finale-delay: {FINALE_DELAY}ms; --finale-stagger: {FINALE_STAGGER}ms"
 >
 	<span class="tint" aria-hidden="true"></span>
 	<span class="hud-label" aria-hidden="true">{label}</span>
@@ -104,12 +104,12 @@
 	.kings {
 		--pulse-scale: 1;
 		--pulse-time: 0s;
-		--tint-color: var(--color-danger);
+		--tint-color: var(--dc-danger);
 		--tint-alpha: 0;
 		--value-color: #f2f4f8;
 	}
 	.kings:not([data-level='0']) {
-		--label-color: var(--color-danger);
+		--label-color: var(--dc-danger);
 	}
 
 	/* Lit skulls pulse harder and faster as Kings fall */
@@ -134,7 +134,7 @@
 	   a red count: the loudest thing on the row */
 	.urgent {
 		--tint-alpha: 0.16;
-		--value-color: var(--color-danger);
+		--value-color: var(--dc-danger);
 	}
 
 	.skull {
@@ -145,30 +145,30 @@
 
 	.skull.lit {
 		opacity: 1;
-		filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-danger) 90%, transparent));
+		filter: drop-shadow(0 0 4px color-mix(in srgb, var(--dc-danger) 90%, transparent));
 		animation: kingPulse var(--pulse-time) ease-in-out infinite;
 	}
 
 	/* Newly lit skull: one beat of flare, then it joins the pulse */
 	.skull.lit.igniting {
 		animation:
-			kingIgnite var(--hud-beat) var(--ease-enter, ease-out),
-			kingPulse var(--pulse-time) ease-in-out var(--hud-beat) infinite;
+			kingIgnite var(--dc-dur-beat) var(--dc-ease-enter),
+			kingPulse var(--pulse-time) ease-in-out var(--dc-dur-beat) infinite;
 	}
 
 	/* A King back in the deck: the ignite in reverse, from lit through the flare to dark */
 	.skull.dimming {
-		animation: kingIgnite var(--hud-beat) var(--ease-enter, ease-out) reverse;
+		animation: kingIgnite var(--dc-dur-beat) var(--dc-ease-enter) reverse;
 	}
 
 	/* The fourth King: after the hold, each skull flares in turn, then they all pulse */
 	.finale .skull.lit,
 	.finale .skull.lit.igniting {
 		animation:
-			kingIgnite var(--hud-beat) var(--ease-enter, ease-out)
+			kingIgnite var(--dc-dur-beat) var(--dc-ease-enter)
 				calc(var(--finale-delay) + var(--i) * var(--finale-stagger)) backwards,
 			kingPulse var(--pulse-time) ease-in-out
-				calc(var(--finale-delay) + 3 * var(--finale-stagger) + var(--hud-beat)) infinite;
+				calc(var(--finale-delay) + 3 * var(--finale-stagger) + var(--dc-dur-beat)) infinite;
 	}
 
 	@keyframes kingPulse {
@@ -190,12 +190,12 @@
 		40% {
 			transform: scale(1.45);
 			opacity: 1;
-			filter: grayscale(0) brightness(2.2) drop-shadow(0 0 10px var(--color-danger));
+			filter: grayscale(0) brightness(2.2) drop-shadow(0 0 10px var(--dc-danger));
 		}
 		100% {
 			transform: scale(1);
 			opacity: 1;
-			filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-danger) 90%, transparent));
+			filter: drop-shadow(0 0 4px color-mix(in srgb, var(--dc-danger) 90%, transparent));
 		}
 	}
 

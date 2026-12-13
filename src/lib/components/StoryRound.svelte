@@ -173,7 +173,7 @@
 		width: 100%;
 		max-width: 640px;
 		margin: 0 auto;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 	}
 
 	.round-head {
@@ -185,12 +185,12 @@
 	/* 28px and up: the display face is legible here (MN-07) */
 	.round-title {
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-size: 1.75rem;
 		font-weight: 400;
 		line-height: 1.2;
 		letter-spacing: 0.04em;
-		color: var(--color-brand-yellow);
+		color: var(--dc-text-title);
 		text-shadow: none;
 	}
 
@@ -199,7 +199,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 4px 0;
+		gap: var(--dc-space-xs) 0;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -217,12 +217,12 @@
 		justify-content: center;
 		min-width: 52px;
 		min-height: 44px;
-		padding: 4px 12px;
+		padding: var(--dc-space-xs) 12px;
 		background: rgba(255, 255, 255, 0.04);
 		border: 1px solid rgba(255, 255, 255, 0.28);
 		border-radius: 4px;
 		color: #e6edf5;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1.125rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
@@ -237,11 +237,11 @@
 	}
 
 	.chip.king {
-		border-color: color-mix(in srgb, var(--color-danger) 75%, transparent);
+		border-color: color-mix(in srgb, var(--dc-danger) 75%, transparent);
 	}
 
 	.chip.ace {
-		border-color: rgba(255, 215, 0, 0.75);
+		border-color: color-mix(in srgb, var(--dc-accent) 75%, transparent);
 	}
 
 	.chip:hover {
@@ -249,12 +249,12 @@
 	}
 
 	.chip[aria-expanded='true'] {
-		background: rgba(0, 255, 255, 0.12);
-		border-color: var(--color-neon-cyan);
+		background: color-mix(in srgb, var(--dc-link) 12%, transparent);
+		border-color: var(--dc-link);
 	}
 
 	.chip-sep {
-		padding: 0 8px;
+		padding: 0 var(--dc-space-sm);
 		color: #6f8197;
 	}
 
@@ -264,17 +264,17 @@
 	}
 
 	.card-panel {
-		padding: 16px 20px;
+		padding: var(--dc-space-md) 20px;
 		background: rgba(7, 16, 26, 0.85);
-		border-left: 3px solid var(--color-neon-cyan);
+		border-left: 3px solid var(--dc-link);
 	}
 
 	.card-panel-title {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 4px 12px;
-		margin: 0 0 8px;
+		gap: var(--dc-space-xs) 12px;
+		margin: 0 0 var(--dc-space-sm);
 	}
 
 	.card-panel-name {
@@ -288,24 +288,24 @@
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 	}
 
 	/* The card's picture, small: a wide thumbnail framed like the card face */
 	.card-panel-art {
 		--aug-border-all: 1px;
-		--aug-border-bg: color-mix(in srgb, var(--color-neon-cyan) 45%, transparent);
-		--aug-tl: var(--aug-clip-xs, 8px);
-		--aug-tr: var(--aug-clip-xs, 8px);
-		--aug-br: var(--aug-clip-xs, 8px);
-		--aug-bl: var(--aug-clip-xs, 8px);
+		--aug-border-bg: color-mix(in srgb, var(--dc-link) 45%, transparent);
+		--aug-tl: var(--dcg-caption-corner);
+		--aug-tr: var(--dcg-caption-corner);
+		--aug-br: var(--dcg-caption-corner);
+		--aug-bl: var(--dcg-caption-corner);
 
 		position: relative;
 		width: min(100%, 20rem);
 		aspect-ratio: 2 / 1;
 		margin: 0 0 12px;
 		overflow: hidden;
-		background: color-mix(in srgb, var(--color-neon-cyan) 8%, transparent);
+		background: color-mix(in srgb, var(--dc-link) 8%, transparent);
 	}
 
 	.card-panel-art img {
@@ -316,8 +316,8 @@
 	}
 
 	.card-panel-desc {
-		margin: 0 0 8px;
-		max-width: var(--measure, 30em);
+		margin: 0 0 var(--dc-space-sm);
+		max-width: var(--dc-measure);
 		font-size: 1.125rem;
 		line-height: 1.6;
 		font-style: italic;
@@ -325,14 +325,14 @@
 	}
 
 	.card-panel-story {
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 		font-size: 1rem;
 		line-height: 1.65;
 		color: #c9d4e0;
 	}
 
 	.card-panel-note {
-		margin: 8px 0 0;
+		margin: var(--dc-space-sm) 0 0;
 		font-size: 0.875rem;
 		color: #aebbcc;
 	}
@@ -342,11 +342,11 @@
 	.journal {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: var(--dc-space-md);
 	}
 
 	.journal-text {
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 		font-size: 1.125rem;
 		line-height: 1.75;
 		color: #f2f5f9;
@@ -355,7 +355,7 @@
 	}
 
 	.voice-label {
-		margin: 0 0 8px;
+		margin: 0 0 var(--dc-space-sm);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -415,7 +415,7 @@
 
 	@media (max-width: 640px) {
 		.story-round {
-			gap: 16px;
+			gap: var(--dc-space-md);
 		}
 
 		.journal-text,
@@ -427,7 +427,7 @@
 	/* Landscape phones: tighter rhythm, so the cards and the entry's first lines fit the view */
 	@media (max-height: 500px) {
 		.story-round {
-			gap: 8px;
+			gap: var(--dc-space-sm);
 		}
 
 		.journal-text {

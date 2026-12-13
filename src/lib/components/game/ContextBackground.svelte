@@ -148,10 +148,10 @@
 	   of the action column: GameScreen sets right and the side padding) */
 	.context-text-background {
 		/* Phones: two title lines, 16px body, edge to edge with the HUD */
-		--readout-top: 16px;
+		--readout-top: var(--dc-space-md);
 		--readout-max: 100%;
 		--pad-top: 18px;
-		--pad-x: 16px;
+		--pad-x: var(--dc-space-md);
 		--pad-bottom: 20px;
 		--rule-gap: 10px;
 		--title-lines: 2;
@@ -193,10 +193,10 @@
 	}
 
 	.readout-frame {
-		--aug-border-all: 1px;
+		--aug-border-all: var(--dcg-caption-border-width);
 		--aug-border-bg: linear-gradient(135deg, rgba(0, 255, 255, 0.55), rgba(217, 70, 239, 0.55));
-		--aug-tl: 8px;
-		--aug-br: 8px;
+		--aug-tl: var(--dcg-caption-corner);
+		--aug-br: var(--dcg-caption-corner);
 		position: absolute;
 		inset: 0;
 		z-index: -1;
@@ -216,7 +216,7 @@
 		box-sizing: border-box;
 		margin: 0;
 		background: #08080f;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-weight: 600;
 	}
 
@@ -248,7 +248,7 @@
 		padding: 2px 10px;
 		font-size: 0.875rem;
 		line-height: calc(18 / 14);
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 		text-wrap: balance;
 	}
 
@@ -299,7 +299,7 @@
 		width: 100%;
 		height: calc(var(--title-lines) * 1.15em);
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-size: var(--title-size);
 		font-weight: 400;
 		line-height: 1.15;
@@ -334,7 +334,7 @@
 	.context-description {
 		max-width: 600px;
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: var(--body-size);
 		font-weight: 400;
 		line-height: 1.5;
@@ -347,7 +347,7 @@
 	.context-result {
 		max-width: 600px;
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-variant-numeric: tabular-nums;
 		font-size: var(--body-size);
 		font-weight: 600;
@@ -407,10 +407,10 @@
 		.context-text-background {
 			--readout-top: 14px;
 			--readout-max: 100%;
-			--pad-top: 16px;
-			--pad-x: 16px;
+			--pad-top: var(--dc-space-md);
+			--pad-x: var(--dc-space-md);
 			--pad-bottom: 18px;
-			--rule-gap: 8px;
+			--rule-gap: var(--dc-space-sm);
 			--title-lines: 1;
 			--title-size: min(1.75rem, 5cqi);
 			--body-size: 1rem;

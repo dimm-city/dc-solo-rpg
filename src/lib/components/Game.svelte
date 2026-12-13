@@ -55,10 +55,6 @@
 		--solo-default-text-color: inherit;
 		--solo-default-border-radius: 0.5rem;
 		--solo-default-padding: 0.25rem;
-
-		--solo-default-game-bg: rgba(145, 177, 248);
-
-		--solo-button-bg: #1387b9;
 	}
 
 	.dc-game-container {
@@ -93,7 +89,7 @@
 	/* Screen-specific styles moved to GameScreen.svelte */
 	:global(.dc-game-container select, .dc-game-container input, .dc-game-container textarea) {
 		color: var(--solo-default-text-color);
-		background: var(--solo-default-game-bg);
+		background: transparent;
 		font-family: var(--solo-default-font-family);
 	}
 	/* Never inside a dialog: the library's Dialog stays in the container (the old modals were
@@ -103,7 +99,7 @@
 		.dc-game-container button:not([data-dc='button'], dialog *):hover,
 		.dc-game-container button:not([data-dc='button'], dialog *):focus-visible
 	) {
-		background: var(--solo-button-bg);
+		background: transparent;
 		color: var(--solo-button-color);
 		text-shadow: none;
 		font-family: var(--solo-default-font-family);

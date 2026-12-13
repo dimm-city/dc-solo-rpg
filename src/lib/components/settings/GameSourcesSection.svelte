@@ -170,7 +170,7 @@
 
 	.source-name {
 		display: block;
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-size: 1rem;
 		line-height: 1.4;
 		color: #fff;
@@ -207,7 +207,7 @@
 	}
 
 	.remove-button:hover {
-		color: var(--color-danger);
+		color: var(--dc-danger);
 	}
 
 	.source-actions {
