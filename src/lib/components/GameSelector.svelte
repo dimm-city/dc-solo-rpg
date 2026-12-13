@@ -320,7 +320,6 @@
 		font-size: 1.1rem;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
 	}
 
 	.save-info {

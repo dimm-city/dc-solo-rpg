@@ -307,7 +307,6 @@
 		text-transform: uppercase;
 		text-align: center;
 		color: #19c3c6;
-		text-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
 		overflow-wrap: normal;
 		word-break: normal;
 		hyphens: none;

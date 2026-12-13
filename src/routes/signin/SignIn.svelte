@@ -119,7 +119,6 @@
 		font-size: clamp(2rem, 4vw, 3rem);
 		font-weight: 400;
 		color: var(--color-brand-yellow);
-		text-shadow: var(--text-glow-yellow);
 		text-transform: uppercase;
 		letter-spacing: var(--letter-spacing-wider);
 		margin: 0;
@@ -154,7 +153,6 @@
 		text-transform: uppercase;
 		font-size: var(--text-xl);
 		color: var(--color-neon-cyan);
-		text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
 		margin: 0 0 var(--space-md) 0;
 	}
 
