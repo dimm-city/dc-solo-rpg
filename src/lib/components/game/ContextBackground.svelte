@@ -58,9 +58,29 @@
 
 	const clauses = $derived(toClauses(resultLine));
 	const noticeClauses = $derived(toClauses(contextText?.notice));
+	/** The notice tab's height: GameScreen keeps room under the panel for the part that hangs below */
+	let noticeHeight = $state(0);
+	/** Svelte action: keeps noticeHeight to the tab's height (it wraps with large text) */
+	function measureNotice(node) {
+		const update = () => (noticeHeight = node.offsetHeight);
+		const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+		observer?.observe(node);
+		update();
+		return {
+			destroy() {
+				observer?.disconnect();
+				noticeHeight = 0;
+			}
+		};
+	}
 </script>
 
-<div class="context-text-background">
+<div
+	class="context-text-background"
+	style:--notice-hang={contextText?.notice && noticeHeight
+		? `calc(${noticeHeight}px - 0.6875rem)`
+		: null}
+>
 	{#if contextText}
 		<div class="readout" data-testid="readout" transition:fade={{ duration: STATE_MS }}>
 			<span class="readout-frame" data-augmented-ui="tl-clip br-clip border" aria-hidden="true"
@@ -111,6 +131,7 @@
 					class="readout-tab notice-tab"
 					data-augmented-ui="tl-clip br-clip border"
 					data-testid="context-notice"
+					use:measureNotice
 					transition:fade={{ duration: STATE_MS }}
 				>
 					{#each noticeClauses as clause, index (index)}{#if index > 0}{BREAK}{/if}<span
@@ -142,7 +163,10 @@
 		right: 0;
 		display: flex;
 		justify-content: center;
+		/* The readout keeps its own height; GameScreen may end this box at the step anchor */
+		align-items: flex-start;
 		padding-top: var(--readout-top);
+		box-sizing: border-box;
 		text-align: center;
 		pointer-events: none;
 		user-select: none;
@@ -161,6 +185,11 @@
 		max-width: var(--readout-max);
 		padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
 		container-type: inline-size;
+		/* With large text on a short screen it fits the box above the step anchor, and its
+		   text scrolls inside the frame (the tabs on its edges stay whole) */
+		display: flex;
+		flex-direction: column;
+		max-height: 100%;
 	}
 
 	.readout-frame {
@@ -207,22 +236,37 @@
 		color: #fff;
 	}
 
-	/* What a card modifier did: centred on the bottom edge, growing downward when it wraps */
+	/* What a card modifier did: centred on the bottom edge, growing downward when it wraps. Its
+	   sizes follow the text (22px tall, 11px below the edge, 18px lines at the default size), so
+	   the room the board keeps for it (GameScreen) grows with large text too */
 	.notice-tab {
 		top: 100%;
-		transform: translate(-50%, -11px);
+		transform: translate(-50%, -0.6875rem);
 		width: max-content;
 		max-width: calc(100% - 32px);
-		min-height: 22px;
+		min-height: 1.375rem;
 		padding: 2px 10px;
 		font-size: 0.875rem;
-		line-height: 18px;
+		line-height: calc(18 / 14);
 		color: var(--color-neon-cyan, #00ffff);
 		text-wrap: balance;
 	}
 
 	.context-stack {
 		display: grid;
+		min-height: 0;
+		overflow-y: auto;
+		/* The panel lets clicks through to the table; its text takes them, to scroll */
+		pointer-events: auto;
+		/* While text is hidden below, a faint cyan glow on the bottom edge says so; scrolled to
+		   the end (or with nothing hidden) the cover, which scrolls with the text, hides it. The
+		   cover's solid part is 8px deeper than the glow, so a last line's empty half-leading
+		   (up to 8px past the edge, all its ink in view) shows no glow */
+		background:
+			linear-gradient(to top, rgb(12 12 22) 22px, rgb(12 12 22 / 0) 32px) bottom / 100% 32px
+				no-repeat local,
+			linear-gradient(to top, rgb(0 255 255 / 0.45), rgb(0 255 255 / 0)) bottom / 100% 14px
+				no-repeat scroll;
 	}
 
 	.context-block {
@@ -307,6 +351,19 @@
 
 	.clause {
 		white-space: nowrap;
+	}
+
+	/* A notice clause wider than the tab (large text on a narrow phone) wraps inside itself
+	   rather than being cut; clauses that fit still break only between each other */
+	.notice-tab .clause {
+		display: inline-block;
+		max-width: 100%;
+		white-space: normal;
+	}
+
+	/* The tab's top 0.6875rem lies inside the panel: the panel's last line ends above it */
+	.readout:has(> .notice-tab) {
+		padding-bottom: max(var(--pad-bottom), calc(0.6875rem + 6px));
 	}
 
 	/* The modifier the roll earned, in its HUD colour (the rule is on the hint line) */

@@ -25,8 +25,8 @@
 	 */
 
 	import { fade } from 'svelte/transition';
-	import AugmentedButton from '../AugmentedButton.svelte';
-	import ButtonBar from '../ButtonBar.svelte';
+	import { on } from 'svelte/events';
+	import { Button, ButtonRow } from '@dimm-city/ui';
 	import { ANIMATION_DURATION } from '../../constants/animations.js';
 
 	let {
@@ -95,15 +95,15 @@
 			&nbsp;
 		{/if}
 	</p>
-	<ButtonBar>
-		<AugmentedButton
-			{text}
-			{onclick}
+	<ButtonRow align="center">
+		<Button
 			{disabled}
-			{testid}
-			describedby={hint ? HINT_ID : undefined}
-			class="step-button{busy ? ' busy' : ''}"
+			{busy}
 			hint="Space"
+			aria-label={text}
+			aria-describedby={hint ? HINT_ID : undefined}
+			data-testid={testid}
+			{@attach (button) => on(button, 'click', (event) => onclick?.(event))}
 		>
 			<span class="label-stack" aria-hidden="true">
 				{#key text}
@@ -122,15 +122,32 @@
 					aria-hidden="true"
 				></span>
 			{/if}
-		</AugmentedButton>
-	</ButtonBar>
+		</Button>
+	</ButtonRow>
 </div>
 
 <style>
 	.step-action {
+		/* The shared Button, sized for the step slot: a 48px frame of one width from step to
+		   step (filling the row on a phone), the row with no space above it (the hint line is
+		   the space), and room below it for the plate and the focus ring */
+		--dc-button-height: 48px;
+		--dc-button-min-width: min(100%, 30rem);
+		--dc-gap-actions: 0;
+
 		display: grid;
-		justify-items: center;
+		justify-items: stretch;
 		width: 100%;
+		padding-block-end: var(--dc-space-md);
+		box-sizing: border-box;
+	}
+
+	/* Narrow rows, and large text (30rem is 960px at 200%): smaller side padding, so a long
+	   label fits the row instead of pushing the face past the screen's edge */
+	@media (max-width: 30rem) {
+		.step-action {
+			--dc-button-padding-inline: var(--dc-space-sm);
+		}
 	}
 
 	/* The modifier line: its own reserved line above the button, sentence case, in the HUD's
@@ -173,7 +190,8 @@
 
 	/* Old and new labels share one cell, so the swap is a crossfade with no layout jump */
 	.label-stack {
-		display: grid;
+		/* Inline, so the shared Button's mark stays on the label's line */
+		display: inline-grid;
 		place-items: center;
 	}
 
@@ -183,26 +201,11 @@
 		justify-items: center;
 	}
 
-	/* One line, always: every step label is a verb of 20 characters or fewer */
-	.label-main {
-		white-space: nowrap;
-	}
-
-	/* One fixed 48px frame at every width, the label centred in it */
-	.step-action :global(.aug-button) {
-		box-sizing: border-box;
-		height: 48px;
-		padding-block: 0;
-	}
-
-	/* The button has just changed meaning: a short highlight while presses are held off
-	   (on the button itself, so the wrapper's glow filter is left alone) */
-	.step-action.changed :global(.aug-button) {
+	/* The button has just changed meaning: a short highlight while presses are held off. It
+	   ignores the pointer meanwhile, so a mouse's hover never hides the highlight */
+	.step-action.changed :global([data-dc='button']) {
 		filter: brightness(1.4);
-	}
-
-	.step-action :global(.step-button.busy .aug-button) {
-		cursor: progress;
+		pointer-events: none;
 	}
 
 	/* The game moves on by itself: a thin line inside the frame runs out, right to left, like the
@@ -211,7 +214,7 @@
 		position: absolute;
 		left: 18px;
 		right: 18px;
-		bottom: 5px;
+		bottom: 10px;
 		height: 2px;
 		border-radius: 1px;
 		background: currentColor;
@@ -222,10 +225,10 @@
 
 	/* Waiting for the voice: the line is full and dim, so it never reads as a countdown */
 	.advance-line.waiting {
-		opacity: 0.3;
+		opacity: 0.5;
 	}
 
-	/* Landscape phones: a 16px label in the action column, and a 12px hint that fits it */
+	/* Landscape phones: the 14px label in the action column, and a 12px hint that fits it */
 	@media (max-height: 500px) and (orientation: landscape) {
 		.step-hint {
 			font-size: 0.75rem;
@@ -233,9 +236,8 @@
 			gap: 4px;
 		}
 
-		.step-action :global(.aug-button) {
-			font-size: 1rem;
-			padding-inline: 16px;
+		.step-action {
+			--dc-button-padding-inline: 16px;
 		}
 	}
 </style>

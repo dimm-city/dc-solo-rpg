@@ -120,4 +120,14 @@ describe('StepAction', () => {
 		await rerender({ text: 'Go to Salvation', advancing: false, testid: 'c-button' });
 		expect(queryByTestId('step-advance')).toBeNull();
 	});
+
+	it('shows Space as a decorative key-cap, keeping the label as the name', () => {
+		const { getByRole } = render(StepAction, {
+			props: { text: 'Roll for Tasks', testid: 'k-button' }
+		});
+		const button = getByRole('button', { name: 'Roll for Tasks' });
+		const keycap = button.querySelector('.dc-button__hint');
+		expect(keycap.dataset.hint).toBe('Space');
+		expect(keycap.getAttribute('aria-hidden')).toBe('true');
+	});
 });

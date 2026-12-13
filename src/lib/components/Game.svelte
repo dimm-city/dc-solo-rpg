@@ -126,9 +126,9 @@
 		font-family: var(--solo-default-font-family);
 	}
 	:global(
-		.dc-game-container button:not(.aug-button),
-		.dc-game-container button:not(.aug-button):hover,
-		.dc-game-container button:not(.aug-button):focus-visible
+		.dc-game-container button:not([data-dc='button']),
+		.dc-game-container button:not([data-dc='button']):hover,
+		.dc-game-container button:not([data-dc='button']):focus-visible
 	) {
 		background: var(--solo-button-bg);
 		color: var(--solo-button-color);

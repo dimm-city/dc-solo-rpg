@@ -379,6 +379,62 @@
 	const ACTION_COLUMN_QUERY = '(max-height: 500px) and (orientation: landscape)';
 	let gameScreenEl = $state();
 	let stepSlotEl = $state();
+
+	// The readout ends where the step anchor starts, so with large text the button never
+	// covers its last line (the readout's text scrolls instead)
+	let mainScreenEl = $state();
+	let stepAnchorEl = $state();
+	let anchorReserve = $state(0);
+	/** The step and window the reserve was measured for: within one, it only grows */
+	let reserveFor = '';
+	function measureAnchor() {
+		if (!mainScreenEl || !stepAnchorEl) return;
+		// Held at its largest for the step, so a button that loses a line mid-step ("Rolling…")
+		// never lets the panel grow down and back
+		const key = `${currentScreen}|${window.innerWidth}x${window.innerHeight}`;
+		const reserve = Math.max(
+			0,
+			Math.round(
+				mainScreenEl.getBoundingClientRect().bottom - stepAnchorEl.getBoundingClientRect().top
+			)
+		);
+		// Written in the next frame, so the observer's own callback never resizes what it watches
+		requestAnimationFrame(() => {
+			const next = key === reserveFor ? Math.max(anchorReserve, reserve) : reserve;
+			reserveFor = key;
+			if (next !== anchorReserve) anchorReserve = next;
+		});
+	}
+	$effect(() => {
+		if (!mainScreenEl || !stepAnchorEl) {
+			anchorReserve = 0;
+			return;
+		}
+		measureAnchor();
+		if (typeof ResizeObserver === 'undefined') return;
+		const observer = new ResizeObserver(measureAnchor);
+		observer.observe(mainScreenEl);
+		observer.observe(stepAnchorEl);
+		return () => observer.disconnect();
+	});
+	// The reduced-motion roll's band, measured as it appears: from 12px under the readout (and
+	// its notice tab) to 12px above the step anchor as it is now. With large text the readout
+	// may reach below 44%, and the held reserve may sit above a button that lost a line
+	let rollBand = $state(null);
+	$effect(() => {
+		if (!diceState.staticRoll || !mainScreenEl || !stepAnchorEl) {
+			rollBand = null;
+			return;
+		}
+		const screen = mainScreenEl.getBoundingClientRect();
+		const ends = [...mainScreenEl.querySelectorAll('.readout, .notice-tab')].map(
+			(el) => el.getBoundingClientRect().bottom
+		);
+		rollBand = {
+			top: ends.length ? Math.round(Math.max(...ends) - screen.top + 12) : 0,
+			bottom: Math.round(screen.bottom - stepAnchorEl.getBoundingClientRect().top + 12)
+		};
+	});
 	let introInset = $state({ bottom: 0, right: 0 });
 	function measureIntroInset() {
 		if (!gameScreenEl || !stepSlotEl) return;
@@ -997,7 +1053,12 @@
 				{/if}
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div class="main-screen-area dc-table-bg" onclick={handleScreenClick}>
+				<div
+					class="main-screen-area dc-table-bg"
+					bind:this={mainScreenEl}
+					style:--anchor-reserve="{anchorReserve}px"
+					onclick={handleScreenClick}
+				>
 					<!-- The readout: card tab, title, stakes or result, notice tab, every slot reserved (OWN-4) -->
 					<ContextBackground {contextText} {resultLine} />
 
@@ -1039,7 +1100,7 @@
 						>
 							<!-- The step anchor: the hint line and the button. A rule caption docks above
 						     it, beside the action it explains (DP-1-09). -->
-							<div class="step-anchor">
+							<div class="step-anchor" bind:this={stepAnchorEl}>
 								<RuleCaption {captions} />
 								<StepAction
 									id="step-action"
@@ -1065,6 +1126,8 @@
 					{#if diceState.staticRoll}
 						<div
 							class="static-roll"
+							style:--roll-top={rollBand ? `${rollBand.top}px` : undefined}
+							style:--roll-bottom={rollBand ? `${rollBand.bottom}px` : undefined}
 							data-testid="static-roll"
 							aria-hidden="true"
 							out:fade={{ duration: staticRollFadeMs() }}
@@ -1184,8 +1247,8 @@
 		position: absolute;
 		left: 0;
 		right: 0;
-		top: 44%;
-		bottom: calc(var(--step-anchor-h) + 12px);
+		top: max(44%, var(--roll-top, 0px));
+		bottom: var(--roll-bottom, calc(var(--anchor-reserve, var(--step-anchor-h)) + 12px));
 		z-index: 2;
 		display: flex;
 		align-items: center;
@@ -1406,6 +1469,18 @@
 		transition: opacity 300ms ease-out 300ms;
 	}
 
+	/* Portrait: the readout ends at the step anchor's top, less the notice tab's 11px below its
+	   edge, and its text scrolls if it must. While a notice shows, that room is the part of the
+	   tab that hangs below the panel, as measured (ContextBackground sets --notice-hang): more
+	   with large text, and more again when the notice wraps */
+	.main-screen-area > :global(.context-text-background) {
+		bottom: calc(var(--anchor-reserve, 0px) + 11px);
+	}
+
+	.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
+		bottom: calc(var(--anchor-reserve, 0px) + max(11px, var(--notice-hang, 0.6875rem)));
+	}
+
 	.behind-intro .status-display-area :global(:is(.dock-toolbar, .dock-hud)),
 	.behind-intro .main-screen-area > :global(.context-text-background) {
 		opacity: 0;
@@ -1425,9 +1500,9 @@
 	}
 
 	.main-screen-area {
-		/* The step anchor's height: the hint line (20px + 4px), the 48px button and the
-		   button bar's padding. The reduced-motion roll stops 12px above it. */
-		--step-anchor-h: calc(24px + 48px + 2 * var(--space-md, 1rem));
+		/* The step anchor's height: the hint line (20px + 4px), the 48px button and the room
+		   under it. The reduced-motion roll stops 12px above it. */
+		--step-anchor-h: calc(24px + 48px + var(--space-md, 1rem));
 		grid-area: main-screen-area;
 		cursor: pointer;
 		width: 100%;
@@ -1521,6 +1596,8 @@
 		/* The readout takes the table left of the button column: its left edge on the HUD's,
 		   8px clear of the column */
 		.main-screen-area :global(.context-text-background) {
+			/* Beside the action column, not above it */
+			bottom: auto;
 			right: var(--action-col);
 			width: auto;
 			padding-inline: 0 0.5rem;
@@ -1532,7 +1609,7 @@
 		   the tab's 11px below the edge; see ContextBackground) */
 		.static-roll {
 			right: var(--action-col);
-			top: calc(14px + 16px + 1.75rem * 1.15 + 17px + 3rem + 18px + 11px + 12px);
+			top: calc(14px + 16px + 1.75rem * 1.15 + 17px + 3rem + 18px + 0.6875rem + 12px);
 			bottom: 8px;
 		}
 

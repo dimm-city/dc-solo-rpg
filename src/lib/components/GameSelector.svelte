@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
-	import AugmentedButton from './AugmentedButton.svelte';
+	import { on } from 'svelte/events';
+	import { Button } from '@dimm-city/ui';
 	import { hasSavedGame, getSaveMetadata } from '../stores/indexedDBStorage.js';
 	import { resumeGame, deleteSavedGame } from '../stores/gameActions.svelte.js';
 	import { getCustomGames, addCustomGame, removeCustomGame } from '../stores/customGames.js';
@@ -213,19 +214,25 @@
 
 	<!-- Upload custom game button -->
 	<div class="upload-section">
-		<AugmentedButton
-			text={uploading ? 'Uploading...' : 'Upload Custom Game'}
-			onclick={handleUploadClick}
+		<Button
+			variant="secondary"
 			disabled={uploading}
-		/>
+			{@attach (button) => on(button, 'click', handleUploadClick)}
+		>
+			{uploading ? 'Uploading...' : 'Upload Custom Game'}
+		</Button>
 		{#if selectedGame?.isCustom}
-			<AugmentedButton text="Remove Custom Game" onclick={handleRemoveCustomGame} />
+			<Button variant="secondary" {@attach (button) => on(button, 'click', handleRemoveCustomGame)}
+				>Remove Custom Game</Button
+			>
 		{/if}
 	</div>
 
 	<!-- Browse Completed Games -->
 	<div class="browse-section">
-		<AugmentedButton text="Browse Story Library" onclick={onbrowsestories} style="secondary" />
+		<Button variant="secondary" {@attach (button) => on(button, 'click', onbrowsestories)}
+			>Browse Story Library</Button
+		>
 	</div>
 
 	{#if savedGameExists && saveMetadata}
@@ -246,14 +253,16 @@
 				</p>
 			</div>
 			<div class="button-group">
-				<AugmentedButton text="Resume Game" onclick={handleResumeGame} />
-				<AugmentedButton text="Delete Save" onclick={handleDeleteSave} />
+				<Button {@attach (button) => on(button, 'click', handleResumeGame)}>Resume Game</Button>
+				<Button variant="secondary" {@attach (button) => on(button, 'click', handleDeleteSave)}
+					>Delete Save</Button
+				>
 			</div>
 		</div>
 	{/if}
 
 	{#if !savedGameExists}
-		<AugmentedButton text="Load Game" onclick={() => setConfig()} />
+		<Button {@attach (button) => on(button, 'click', () => setConfig())}>Load Game</Button>
 	{/if}
 
 	{#if status}
