@@ -48,7 +48,7 @@
 		font-size: 1.5rem;
 		font-weight: 600;
 		line-height: 1.3;
-		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
+		color: var(--dc-danger);
 	}
 
 	.ending.won .ending-outcome {
@@ -61,6 +61,6 @@
 		font-size: 1.125rem;
 		line-height: 1.7;
 		font-style: italic;
-		color: #d5dfeb;
+		color: var(--dc-text-body);
 	}
 </style>

@@ -384,7 +384,7 @@
 	}
 
 	.signout-menu-item svg {
-		color: #ff8fa3;
+		color: var(--dc-link);
 	}
 
 	@media (min-width: 900px) {

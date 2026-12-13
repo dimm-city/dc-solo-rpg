@@ -304,7 +304,7 @@ select.cm-control option {
 	background: color-mix(in srgb, var(--color-danger) 12%, transparent);
 	border: 1px solid var(--color-danger);
 	border-radius: 4px;
-	color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
+	color: var(--dc-danger);
 	font-size: 0.875rem;
 	line-height: 1.5;
 }

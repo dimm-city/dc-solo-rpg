@@ -228,7 +228,7 @@
 		gap: 8px;
 		font-size: 1rem;
 		font-weight: 600;
-		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
+		color: var(--dc-danger);
 	}
 
 	.story-card.won .card-outcome {
@@ -344,7 +344,7 @@
 	}
 
 	.menu-item.danger {
-		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
+		color: var(--dc-danger);
 	}
 
 	.menu-item:hover,
