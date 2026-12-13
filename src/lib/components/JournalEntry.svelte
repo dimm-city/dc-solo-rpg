@@ -640,7 +640,7 @@
 		--round-accent: var(--color-brand-yellow, #ffe400);
 	}
 	.round-list li[data-type='failure-counter'] {
-		--round-accent: var(--color-danger, #ff4d6d);
+		--round-accent: var(--color-danger);
 	}
 
 	.round-card {

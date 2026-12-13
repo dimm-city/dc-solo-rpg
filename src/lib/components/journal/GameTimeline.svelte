@@ -139,7 +139,7 @@
 	}
 
 	.tl-event[data-kind='king'] {
-		--event-accent: var(--color-danger, #ff4d6d);
+		--event-accent: var(--color-danger);
 	}
 	.tl-event[data-kind='ace'] {
 		--event-accent: var(--color-brand-yellow, #ffe400);
@@ -152,7 +152,7 @@
 	}
 	/* No lone word on the ending's last line ("…was / revealed."): VT-1-14 */
 	.tl-event[data-kind='end'] {
-		--event-accent: var(--color-danger, #ff4d6d);
+		--event-accent: var(--color-danger);
 		padding-top: var(--space-xs);
 		text-wrap: pretty;
 	}

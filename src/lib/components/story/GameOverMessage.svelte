@@ -25,7 +25,7 @@
 <style>
 	.ending {
 		padding: 24px 0 8px;
-		border-top: 1px solid rgba(255, 77, 109, 0.45);
+		border-top: 1px solid color-mix(in srgb, var(--color-danger) 45%, transparent);
 	}
 
 	.ending.won {

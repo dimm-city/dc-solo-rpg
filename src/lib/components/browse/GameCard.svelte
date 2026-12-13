@@ -349,9 +349,9 @@
 
 	.menu-item:hover,
 	.menu-item:focus-visible {
-		background: rgba(255, 77, 109, 0.16);
+		background: color-mix(in srgb, var(--color-danger) 16%, transparent);
 		outline: none;
-		box-shadow: inset 0 0 0 2px var(--color-danger, #ff4d6d);
+		box-shadow: inset 0 0 0 2px var(--color-danger);
 	}
 
 	@media (max-width: 640px) {

@@ -159,7 +159,7 @@
 		gap: var(--space-sm, 0.5rem);
 		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
 		font-variant-numeric: tabular-nums;
-		color: var(--color-danger, #ff4d6d);
+		color: var(--color-danger);
 	}
 
 	.drain-label {
@@ -185,7 +185,7 @@
 	.drain-fill {
 		display: block;
 		height: 100%;
-		background: var(--color-danger, #ff4d6d);
+		background: var(--color-danger);
 		transform-origin: left;
 	}
 
@@ -275,7 +275,7 @@
 		margin-top: var(--space-sm, 0.5rem);
 		font-size: 1rem;
 		font-weight: 600;
-		color: var(--color-danger, #ff4d6d);
+		color: var(--color-danger);
 	}
 
 	/* A win has a cause line too (the fourth Ace, the last Token): the victory accent, not red */
