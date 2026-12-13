@@ -242,7 +242,7 @@ test.describe('Game start, saves and confirmations', () => {
 		await modal.getByRole('button', { name: 'Delete save', exact: true }).click();
 
 		await expect(page.getByRole('dialog')).toHaveCount(0);
-		const toast = page.locator('.home-toast');
+		const toast = page.locator('.dcg-toast');
 		await expect(toast).toHaveText('Save deleted');
 		await expect(page.getByRole('status')).toContainText('Save deleted');
 
@@ -250,7 +250,7 @@ test.describe('Game start, saves and confirmations', () => {
 		expect(await toast.evaluate((el) => getComputedStyle(el.parentElement!).position)).toBe(
 			'fixed'
 		);
-		await expect(page.getByTestId('home-page').locator('.home-toast')).toHaveCount(0);
+		await expect(page.getByTestId('home-page').locator('.dcg-toast')).toHaveCount(0);
 
 		await expect(card(page).getByRole('button', { name: 'Play' })).toBeVisible();
 		await expect(card(page).getByRole('button', { name: /^Continue/ })).toHaveCount(0);

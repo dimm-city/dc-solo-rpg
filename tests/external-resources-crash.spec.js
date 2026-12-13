@@ -117,7 +117,7 @@ test.describe('External Resource Loading Issues', () => {
 		// ...and the game can still be reached and started with no CDN at all
 		await page.getByRole('button', { name: /^Play/ }).click();
 		await expect(page.getByTestId('home-page')).toBeVisible();
-		await page.locator('.start-btn').first().click();
+		await page.getByTestId('start-btn').first().click();
 		await expect(page).toHaveURL(/\/game\/[a-z0-9-]+$/);
 		await expect(page.getByTestId('screen-showIntro')).toBeVisible();
 	});

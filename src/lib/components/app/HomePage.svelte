@@ -27,7 +27,7 @@
 	import HomeHeader from '#lib/components/home/HomeHeader.svelte';
 	import HomeGameCard from '#lib/components/home/HomeGameCard.svelte';
 	import FirstRunPanel from '#lib/components/home/FirstRunPanel.svelte';
-	import Toast from '#lib/components/home/Toast.svelte';
+	import { Toast } from '@dimm-city/ui/game';
 	import {
 		hasSeenInstructions,
 		markInstructionsAsSeen,

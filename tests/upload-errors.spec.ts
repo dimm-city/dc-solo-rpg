@@ -21,7 +21,7 @@ async function upload(page: Page, name: string, text: string) {
 		mimeType: 'text/markdown',
 		buffer: Buffer.from(text)
 	});
-	const toast = page.getByRole('alert').locator('.home-toast');
+	const toast = page.getByRole('alert').locator('.dcg-toast');
 	await expect(toast).toBeVisible();
 	return toast;
 }
@@ -74,7 +74,7 @@ test.describe('Upload errors', () => {
 			mimeType: 'text/markdown',
 			buffer: Buffer.from(GAME.replace(/^title: .*$/m, 'title: The Night Archive'))
 		});
-		await expect(page.getByRole('status').locator('.home-toast')).toHaveText(
+		await expect(page.getByRole('status').locator('.dcg-toast')).toHaveText(
 			'Added “The Night Archive”'
 		);
 		await expect(page.getByTestId('game-card-night-archive')).toBeVisible();

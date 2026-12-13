@@ -54,7 +54,7 @@ test.describe('Infinite Loop Regression Tests', () => {
 		const tracker = trackErrors(page);
 
 		await openHomePage(page);
-		const startButton = page.locator('.start-btn').first();
+		const startButton = page.getByTestId('start-btn').first();
 		await expect(startButton).toBeVisible();
 		await startButton.click();
 

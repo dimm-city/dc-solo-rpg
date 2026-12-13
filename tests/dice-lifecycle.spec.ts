@@ -103,11 +103,11 @@ async function settled(page: Page, name: string) {
 async function startGame(page: Page) {
 	const card = page.getByTestId('game-card-ghost-in-the-machine');
 	await expect(card).toBeVisible();
-	const play = card.locator('.start-btn');
+	const play = card.getByTestId('start-btn');
 	if (await play.isVisible()) {
 		await play.click();
 	} else {
-		await card.locator('.new-game-btn').click();
+		await card.getByTestId('new-game-btn').click();
 		const dialog = await settled(page, 'New game');
 		await dialog.getByRole('button', { name: 'Start new game' }).click();
 	}

@@ -205,7 +205,7 @@ test.describe('Game Selection Screen', () => {
 		await page.keyboard.press('Tab');
 
 		const focused = page.locator(':focus');
-		await expect(focused).toHaveClass(/start-btn/);
+		await expect(focused).toHaveAttribute('data-testid', 'start-btn');
 		await expect(focused).toHaveAccessibleName('Play');
 
 		// Enter starts the game
