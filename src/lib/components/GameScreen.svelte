@@ -1235,6 +1235,9 @@
 	.skip-link:focus-visible {
 		transform: none;
 		outline: none;
+		/* It floats over the HUD, and no spot on a phone is clear of a border: a dark halo wider
+		   than its marks (5px out), so they stand on its own plate, never on the HUD's edge */
+		box-shadow: 0 0 0 calc(var(--dc-focus-room) + 4px) #08080f;
 	}
 
 	/* The step button sits at the bottom of the table, above the dice */

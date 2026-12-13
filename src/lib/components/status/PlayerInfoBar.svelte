@@ -772,6 +772,12 @@
 			pointer-events: none;
 		}
 
+		/* Focused, the brackets stand 3px outside the ring (they end 3px inside the button) */
+		.player-round-bar .more-button.active:focus-visible::after {
+			left: calc(50% - 20px);
+			width: 40px;
+		}
+
 		/* The round's label may be a little wider than its track; it stays centred on it */
 		.round-segment {
 			justify-self: center;
@@ -813,6 +819,12 @@
 
 		.player-round-bar .toggle-button.active:focus-visible::after,
 		.player-round-bar .more-button.active:focus-visible::after {
+			border-color: HighlightText;
+		}
+
+		/* The lit ⋯ ring, on the Highlight fill */
+		.player-round-bar .more-button.active::before {
+			forced-color-adjust: none;
 			border-color: HighlightText;
 		}
 	}

@@ -329,14 +329,10 @@
 			border-color 150ms ease-out;
 	}
 
-	/* On a phone the full-screen dialog's edge is the screen's: the X steps in 2px from the text
-	   edge, so its marks stand 3px inside the screen. A compact dialog, which has 8px beside it,
-	   steps in further so its marks stay inside the panel's clip */
+	/* On a phone the full-screen dialog's edge is the screen's: the X lines up with the text
+	   (the base margin) and its marks stand 3px inside the screen. A compact dialog, which has
+	   8px beside it, steps in so its marks stay inside the panel's clip */
 	@media (max-width: 640px) {
-		.close-button {
-			margin-right: -6px;
-		}
-
 		.compact .close-button {
 			margin-right: var(--dc-focus-room);
 		}
@@ -362,6 +358,14 @@
 		/* The body's focus marks (Firefox) stand 3px inside it: on a phone the dialog is the
 		   screen's width, and outside it they would be off the screen */
 		--dc-focus-host-edge: calc(-1 * (var(--dc-focus-offset) + var(--dc-focus-width) + 3px));
+	}
+
+	/* Not full-screen, the body's sides are the panel's 1px border: 2px more, so the marks
+	   stand 3px clear of it */
+	@media (min-width: 641px) {
+		.content-body-frame {
+			--dc-focus-host-edge: calc(-1 * (var(--dc-focus-offset) + var(--dc-focus-width) + 5px));
+		}
 	}
 
 	.content-body-wrapper {
