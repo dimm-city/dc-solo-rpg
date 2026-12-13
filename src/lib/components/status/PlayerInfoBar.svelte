@@ -811,9 +811,12 @@
 			grid-area: 1 / 3;
 		}
 
+		/* One line, so the taller bar still leaves the panel room for its text */
 		.game-title {
 			grid-area: 2 / 1 / 3 / -1;
 			padding-block-end: 4px;
+			-webkit-line-clamp: 1;
+			line-clamp: 1;
 		}
 	}
 
