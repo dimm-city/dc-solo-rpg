@@ -1,0 +1,376 @@
+/*
+ * Settings rows: the shared "cm-*" building blocks for dialog content (Settings, Help, About,
+ * the AI summary). One type scale, spacing grid and control set for every dialog's body. The
+ * dialog itself is the library's Dialog (@dimm-city/ui/game); these rules only style what goes
+ * inside it. Imported once by each component that uses the classes (Vite loads it once).
+ */
+
+/* ------------------------------------------------------------------
+   Type scale: section title 16px / label 16px / body 16px / helper 14px; Inter 400 and 600.
+   Spacing: 8px grid.
+   ------------------------------------------------------------------ */
+.cm-section + .cm-section {
+	margin-top: 24px;
+	padding-top: 32px;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cm-section-title {
+	/* Overrides the global h3 / label / input rules in styles.css */
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--color-neon-cyan, #00ffff);
+}
+
+.cm-section-desc {
+	margin: 8px 0 0;
+	max-width: var(--measure, 30em);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: #b8c5d6;
+}
+
+.cm-rows {
+	margin-top: 8px;
+}
+
+/* A setting: label + helper left, control right (stacked on phones) */
+.cm-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
+	align-items: center;
+	gap: 8px 24px;
+	padding: 16px 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cm-row:last-child {
+	border-bottom: 0;
+}
+
+.cm-row-toggle {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cm-label {
+	display: block;
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0;
+	text-transform: none;
+	color: #fff;
+}
+
+/* Helper and section text keep the reading measure, about 65 characters a line at any size
+   (visual-layout-s-18; 65ch and no cap ran 84-85) */
+.cm-help {
+	margin: 4px 0 0;
+	max-width: var(--measure, 30em);
+	font-size: 0.875rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: #aebbcc; /* 8.9:1 on the panel */
+}
+
+.cm-value {
+	display: block;
+	margin-bottom: 4px;
+	font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+	font-variant-numeric: tabular-nums;
+	font-size: 1rem;
+	color: var(--color-brand-yellow, #ffd700);
+	text-align: right;
+}
+
+/* Selects and text inputs: 44px tall, 16px text (no iOS zoom) */
+.cm-control.cm-control {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	background-color: #07101a;
+	border: 1px solid #6a87a3;
+	margin: 0;
+	border-radius: 4px;
+	box-shadow: none;
+	color: #fff;
+	font-family: inherit;
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.cm-control.cm-control:hover,
+.cm-switch:hover {
+	border-color: #9ab4cc;
+	box-shadow: none;
+}
+
+.cm-control.cm-control::placeholder {
+	color: #8296ab;
+}
+
+select.cm-control.cm-control {
+	appearance: none;
+	padding-right: 40px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	background-size: 14px;
+	cursor: pointer;
+}
+
+select.cm-control option {
+	background: #07101a;
+	color: #fff;
+}
+
+.cm-control.cm-control:focus-visible {
+	border-color: var(--color-neon-cyan, #00ffff);
+	box-shadow: none;
+}
+
+/* Range slider */
+.cm-range {
+	display: block;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	accent-color: var(--color-neon-cyan, #00ffff);
+	cursor: pointer;
+}
+
+.cm-range-ends {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.875rem;
+	color: #aebbcc;
+}
+
+/* Toggle switch: 44px-tall hit area, 52x30 track drawn with pseudo-elements */
+.cm-switch {
+	appearance: none;
+	position: relative;
+	width: 56px;
+	height: 44px;
+	margin: 0;
+	background: none;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.cm-switch::before {
+	content: '';
+	position: absolute;
+	left: 2px;
+	top: 7px;
+	width: 52px;
+	height: 30px;
+	box-sizing: border-box;
+	border: 2px solid #6a87a3;
+	border-radius: 15px;
+	background: #07101a;
+	transition: background-color 150ms ease-out;
+}
+
+.cm-switch::after {
+	content: '';
+	position: absolute;
+	left: 8px;
+	top: 13px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #c7d3e0;
+	transition:
+		transform 150ms ease-out,
+		background-color 150ms ease-out;
+}
+
+.cm-switch:checked::before {
+	background: #0e7490;
+	border-color: var(--color-neon-cyan, #00ffff);
+}
+
+.cm-switch:checked::after {
+	transform: translateX(22px);
+	background: #fff;
+}
+
+/* Buttons */
+.cm-btn-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.cm-btn {
+	/* Its border counts: the focus marks stand 3px off it */
+	--dc-focus-host-edge: 1px;
+	flex: 1 1 160px;
+	min-height: 44px;
+	padding: 8px 16px;
+	background: transparent;
+	border: 1px solid var(--color-neon-cyan, #00ffff);
+	border-radius: 4px;
+	color: #fff;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 150ms ease-out,
+		transform 150ms ease-out;
+}
+
+.cm-btn:hover {
+	background: rgba(0, 255, 255, 0.14);
+}
+
+.cm-btn:active {
+	transform: translateY(1px);
+}
+
+/* Collapsed-by-default advanced options */
+.cm-advanced {
+	margin-top: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.cm-advanced summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 48px;
+	padding: 8px 16px;
+	cursor: pointer;
+	font-size: 1rem;
+	font-weight: 600;
+	list-style: none;
+}
+
+.cm-advanced summary::-webkit-details-marker {
+	display: none;
+}
+
+.cm-advanced summary::after {
+	content: '';
+	flex-shrink: 0;
+	width: 10px;
+	height: 10px;
+	border-right: 2px solid #fff;
+	border-bottom: 2px solid #fff;
+	transform: rotate(45deg);
+	transition: transform 150ms ease-out;
+}
+
+.cm-advanced[open] summary::after {
+	transform: rotate(-135deg);
+}
+
+.cm-advanced-status {
+	margin-left: auto;
+	font-size: 0.875rem;
+	font-weight: 400;
+	white-space: nowrap;
+	color: #aebbcc;
+}
+
+.cm-advanced > .cm-rows {
+	margin: 0;
+	padding: 0 16px;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Messages */
+.cm-error {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 8px;
+	padding: 12px 16px;
+	background: rgba(255, 77, 109, 0.12);
+	border: 1px solid var(--color-danger, #ff4d6d);
+	border-radius: 4px;
+	color: #ff8fa3;
+	font-size: 0.875rem;
+	line-height: 1.5;
+}
+
+.cm-note {
+	margin: 16px 0 0;
+	padding: 12px 16px;
+	border-left: 3px solid var(--color-neon-cyan, #00ffff);
+	background: rgba(0, 255, 255, 0.06);
+	font-size: 0.875rem;
+	line-height: 1.5;
+	color: #d5dfeb;
+}
+
+/* Phones: stack label above control */
+@media (max-width: 640px) {
+	.cm-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cm-row-toggle {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.cm-section + .cm-section {
+		margin-top: 16px;
+		padding-top: 24px;
+	}
+
+	.cm-value {
+		text-align: left;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cm-switch::before,
+	.cm-switch::after,
+	.cm-btn,
+	.cm-advanced summary::after {
+		transition: none;
+	}
+}
+
+/* Forced colours drop the knob (a background) and the on fill: both drawn in system
+   colours, so off and on read apart */
+@media (forced-colors: active) {
+	.cm-switch::before,
+	.cm-switch::after {
+		forced-color-adjust: none;
+	}
+
+	.cm-switch::before {
+		background: Canvas;
+		border-color: ButtonText;
+	}
+
+	.cm-switch::after {
+		background: ButtonText;
+	}
+
+	.cm-switch:checked::before {
+		background: Highlight;
+		border-color: Highlight;
+	}
+
+	.cm-switch:checked::after {
+		background: HighlightText;
+	}
+}

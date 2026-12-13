@@ -22,7 +22,7 @@
 
 /** Elements that use the arrow keys or Escape themselves */
 const KEY_OWNERS =
-	'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="menu"], [role="menuitem"], [role="dialog"], [aria-modal="true"]';
+	'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="menu"], [role="menuitem"], [role="dialog"], dialog, [aria-modal="true"]';
 
 /**
  * Whether story mode should leave a key press alone.
@@ -33,8 +33,8 @@ const KEY_OWNERS =
 export function shouldIgnoreStoryKey(event, doc = globalThis.document) {
 	if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return true;
 	if (event.target?.closest?.(KEY_OWNERS)) return true;
-	// A dialog anywhere on the page (dialogs are portalled to <body>) owns the keyboard
-	return !!doc?.querySelector?.('[aria-modal="true"]');
+	// An open dialog anywhere on the page (a native one, or an overlay) owns the keyboard
+	return !!doc?.querySelector?.('dialog[open], [aria-modal="true"]');
 }
 
 export function useStoryNavigation(totalRounds, onExit) {

@@ -1,11 +1,8 @@
 /**
  * Unit tests for HelpModal component
- * Tests the game guide modal (a ContentModal that lists every help section)
- *
- * ContentModal renders into a portal appended to document.body, so queries
- * go through `screen` / `document.body` rather than the render container.
+ * Tests the game guide modal (the library's Dialog, listing every help section)
  */
-import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import HelpModal from './HelpModal.svelte';
@@ -22,25 +19,18 @@ const SECTION_TITLES = [
 ];
 
 async function renderModal(props = {}) {
-	const result = render(HelpModal, { props: { isOpen: true, onClose: vi.fn(), ...props } });
-	// ContentModal moves its element into a body-level portal inside an effect
+	const result = render(HelpModal, { props: { isOpen: true, onclose: vi.fn(), ...props } });
 	await tick();
 	return result;
 }
 
 describe('HelpModal', () => {
-	// Outro transitions can leave portal nodes behind after unmount; clear them between tests
 	beforeEach(() => localStorage.clear());
-	afterEach(() => {
-		document.body.querySelectorAll('.content-modal-portal').forEach((node) => node.remove());
-	});
 
 	it('should render the modal with the "Game Guide" title', async () => {
 		await renderModal();
 
-		expect(
-			document.body.querySelector('.content-modal-portal .content-modal-backdrop')
-		).toBeTruthy();
+		expect(document.body.querySelector('dialog[open]')).toBeTruthy();
 		expect(screen.getByRole('heading', { name: 'Game Guide' })).toBeInTheDocument();
 	});
 
@@ -156,25 +146,25 @@ describe('HelpModal', () => {
 	it('should not render when isOpen is false', async () => {
 		await renderModal({ isOpen: false });
 
-		expect(document.body.querySelector('.content-modal-backdrop')).toBeNull();
+		expect(document.body.querySelector('dialog[open]')).toBeNull();
 		expect(document.body.textContent).not.toContain('Game Guide');
 	});
 
-	it('should call onClose when the footer button is clicked', async () => {
-		const onClose = vi.fn();
-		await renderModal({ onClose });
+	it('should call onclose when the footer button is clicked', async () => {
+		const onclose = vi.fn();
+		await renderModal({ onclose });
 
 		screen.getByRole('button', { name: 'Done' }).click();
 
-		expect(onClose).toHaveBeenCalled();
+		await vi.waitFor(() => expect(onclose).toHaveBeenCalled());
 	});
 
-	it('should call onClose when the close button is clicked', async () => {
-		const onClose = vi.fn();
-		await renderModal({ onClose });
+	it('should call onclose when the close button is clicked', async () => {
+		const onclose = vi.fn();
+		await renderModal({ onclose });
 
 		screen.getByRole('button', { name: 'Close Game Guide' }).click();
 
-		expect(onClose).toHaveBeenCalled();
+		await vi.waitFor(() => expect(onclose).toHaveBeenCalled());
 	});
 });

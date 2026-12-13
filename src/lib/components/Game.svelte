@@ -45,15 +45,13 @@
 	class="dc-game-container dc-game-bg"
 	class:modal-active={showHelpModal}
 	data-testid="game-container"
-	inert={showHelpModal ? true : undefined}
-	aria-hidden={showHelpModal ? 'true' : undefined}
 >
 	<NeuralBackground />
 	<GameScreen {systemSettings} {onfailurecheckcompleted} {onjournalsaved} bind:showHelpModal />
 </div>
 
 <!-- Help Modal rendered at game container level -->
-<HelpModal isOpen={showHelpModal} onClose={handleHelpClose} />
+<HelpModal isOpen={showHelpModal} onclose={handleHelpClose} />
 
 <style>
 	:root {
@@ -125,10 +123,12 @@
 		background: var(--solo-default-game-bg);
 		font-family: var(--solo-default-font-family);
 	}
+	/* Never inside a dialog: the library's Dialog stays in the container (the old modals were
+	   moved to <body>), and its buttons and the settings rows keep their own look */
 	:global(
-		.dc-game-container button:not([data-dc='button']),
-		.dc-game-container button:not([data-dc='button']):hover,
-		.dc-game-container button:not([data-dc='button']):focus-visible
+		.dc-game-container button:not([data-dc='button'], dialog *),
+		.dc-game-container button:not([data-dc='button'], dialog *):hover,
+		.dc-game-container button:not([data-dc='button'], dialog *):focus-visible
 	) {
 		background: var(--solo-button-bg);
 		color: var(--solo-button-color);

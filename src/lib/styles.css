@@ -279,7 +279,6 @@ h1 {
 
 h2 {
 	font-size: var(--text-3xl);
-	text-shadow: var(--text-glow-yellow);
 	margin-top: var(--space-2xl);
 	/* FIX #2 */
 	margin-bottom: var(--space-md);

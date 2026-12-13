@@ -42,9 +42,6 @@ async function leaveGameInProgress(page: Page) {
 
 const card = (page: Page) => page.getByTestId(`game-card-${SLUG}`);
 
-/** Confirmations are built on the shared dialog: its scrim is the content-modal backdrop */
-const scrim = (page: Page) => page.locator('.content-modal-backdrop');
-
 /** Find a confirmation by its title and wait for its entrance, so a click lands where it rests */
 async function confirmation(page: Page, title: string) {
 	const modal = page.getByRole('dialog', { name: title });
@@ -54,7 +51,7 @@ async function confirmation(page: Page, title: string) {
 			const target = (animation.effect as KeyframeEffect | null)?.target;
 			const endless = animation.effect?.getComputedTiming().endTime === Infinity;
 			return (
-				!(target instanceof Element && target.closest('.content-modal-backdrop')) ||
+				!(target instanceof Element && target.closest('dialog')) ||
 				endless ||
 				animation.playState !== 'running'
 			);
@@ -114,7 +111,7 @@ test.describe('Game start, saves and confirmations', () => {
 
 		await card(page).getByRole('button', { name: 'New game' }).click();
 		const modal = await confirmation(page, 'New game');
-		await expect(modal.getByTestId('confirm-message')).toHaveText(
+		await expect(modal.locator('.dcg-confirm__message')).toHaveText(
 			"Start Locked in the Tech District from the beginning? Your Round 3 save will be replaced. This can't be undone."
 		);
 
@@ -147,11 +144,11 @@ test.describe('Game start, saves and confirmations', () => {
 		const modal = await openDeleteConfirmation(page);
 
 		// Proper dialog semantics: a modal dialog named by its title, holding focus
-		await expect(modal).toHaveAttribute('aria-modal', 'true');
+		expect(await modal.evaluate((el) => el.matches('dialog:modal'))).toBe(true);
 		await expect(modal.getByRole('heading', { name: 'Delete save' })).toBeVisible();
 		await expect(modal).toBeFocused();
 
-		await expect(modal.getByTestId('confirm-message')).toHaveText(
+		await expect(modal.locator('.dcg-confirm__message')).toHaveText(
 			"Delete your Locked in the Tech District save (Round 3)? This can't be undone."
 		);
 		// exact: the close button is named "Close Delete save"
@@ -167,21 +164,25 @@ test.describe('Game start, saves and confirmations', () => {
 		expect(close?.height).toBeGreaterThanOrEqual(44);
 	});
 
-	test('should style Delete save as an outlined destructive action, not a filled CTA', async ({
+	test('should style Delete save in the danger fill, never the yellow primary', async ({
 		page
 	}) => {
 		const modal = await openDeleteConfirmation(page);
 
-		const style = await modal
+		// The library's ConfirmDialog: the confirming answer takes the danger fill tokens
+		const fills = await modal
 			.getByRole('button', { name: 'Delete save', exact: true })
 			.evaluate((el) => {
-				const cs = window.getComputedStyle(el);
-				return { bg: cs.backgroundImage + cs.backgroundColor, border: cs.borderTopColor };
+				const face = el.querySelector('.dc-button__face')!;
+				const probe = document.createElement('span');
+				probe.style.backgroundColor = 'var(--dcg-button-danger-fill)';
+				el.append(probe);
+				const danger = getComputedStyle(probe).backgroundColor;
+				probe.remove();
+				return { face: getComputedStyle(face).backgroundColor, danger };
 			});
-		// Transparent fill with a red border
-		expect(style.bg).toContain('rgba(0, 0, 0, 0)');
-		expect(style.bg).not.toContain('gradient');
-		expect(style.border).toBe('rgb(255, 77, 109)');
+		expect(fills.face).toBe(fills.danger);
+		expect(fills.face).not.toBe('rgb(255, 215, 0)');
 	});
 
 	test('should keep the save when choosing Keep save', async ({ page }) => {
@@ -196,8 +197,8 @@ test.describe('Game start, saves and confirmations', () => {
 	test('should close modal when clicking backdrop', async ({ page }) => {
 		await openDeleteConfirmation(page);
 
-		// Click the scrim, not the dialog
-		await scrim(page).click({ position: { x: 5, y: 5 } });
+		// Click the scrim (the dialog's ::backdrop, at the viewport's corner), not the panel
+		await page.mouse.click(5, 5);
 
 		await expect(page.getByRole('dialog')).toHaveCount(0);
 		await expect(card(page).getByRole('button', { name: /^Continue/ })).toBeVisible();
@@ -218,7 +219,7 @@ test.describe('Game start, saves and confirmations', () => {
 		// The topmost element at the dialog's centre belongs to the dialog
 		const box = await modal.boundingBox();
 		const onTop = await page.evaluate(
-			({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[role="dialog"]'),
+			({ x, y }) => !!document.elementFromPoint(x, y)?.closest('dialog[open]'),
 			{ x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 }
 		);
 		expect(onTop).toBe(true);
@@ -229,7 +230,7 @@ test.describe('Game start, saves and confirmations', () => {
 
 		// A corner of the viewport hits the scrim, not the page beneath
 		const hit = await page.evaluate(
-			() => !!document.elementFromPoint(5, 5)?.closest('.content-modal-backdrop')
+			() => !!document.elementFromPoint(5, 5)?.closest('dialog[open]')
 		);
 		expect(hit).toBe(true);
 	});

@@ -10,8 +10,8 @@
 
 	/* A game screen is a fixed box, so the type roles the core sets fluid are fixed sizes here
 	   (decision 5): the game's 56, 28 and 20px steps */
-	--dc-type-title: 400 var(--text-4xl) / 1.05 var(--dc-font-title);
-	--dc-type-title-banner: 400 var(--text-4xl) / 1 var(--dc-font-title);
+	--dc-type-title: 400 var(--text-4xl) / 1.2 var(--dc-font-title);
+	--dc-type-title-banner: 400 var(--text-4xl) / 1.2 var(--dc-font-title);
 	--dc-type-heading: 400 var(--text-2xl) / 1.15 var(--dc-font-heading);
 	--dc-type-subheading: 400 var(--text-xl) / 1.15 var(--dc-font-heading);
 }

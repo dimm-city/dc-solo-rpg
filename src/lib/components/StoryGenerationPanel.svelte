@@ -4,11 +4,12 @@
 	 *
 	 * Renders a small "Summarise with AI" button (it sits in the story mode header) and one
 	 * dialog behind it with two views: the summary, and the AI settings. Closing the settings
-	 * (Done, Escape or ×) saves them and goes back to the summary; one dialog means focus never
-	 * leaves it while the view changes.
+	 * (Done, Escape or ×) saves them and goes back to the summary: the library's Dialog closes
+	 * itself, so it opens again on the summary.
 	 */
 	import { tick } from 'svelte';
-	import ContentModal from './ContentModal.svelte';
+	import { Dialog } from '@dimm-city/ui/game';
+	import '../settings-rows.css';
 	import GeneratedStory from './story/GeneratedStory.svelte';
 	import AISettingsForm from './story/AISettingsForm.svelte';
 	import { useStoryGeneration } from '#lib/composables/useStoryGeneration.svelte.js';
@@ -35,13 +36,11 @@
 	}
 
 	async function handleClose() {
-		if (view === 'settings') {
-			await form?.save();
-			await storyGen.closeSettings(); // re-checks whether a provider is set up
-			showView('summary');
-			return;
-		}
-		open = false;
+		if (view !== 'settings') return;
+		await form?.save();
+		await storyGen.closeSettings(); // re-checks whether a provider is set up
+		view = 'summary';
+		open = true;
 	}
 
 	function openDialog() {
@@ -75,11 +74,7 @@
 	<span>{buttonLabel}</span>
 </button>
 
-<ContentModal
-	isOpen={open}
-	title={view === 'settings' ? 'AI settings' : 'AI summary'}
-	onClose={handleClose}
->
+<Dialog bind:open title={view === 'settings' ? 'AI settings' : 'AI summary'} onclose={handleClose}>
 	<div bind:this={body}>
 		{#if view === 'settings'}
 			<AISettingsForm bind:this={form} />
@@ -144,7 +139,7 @@
 			{/if}
 		{/if}
 	</div>
-</ContentModal>
+</Dialog>
 
 <style>
 	.summary-trigger {

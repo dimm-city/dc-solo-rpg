@@ -74,7 +74,7 @@ test.describe('Settings Modal', () => {
 	test('should show every Gameplay control without scrolling', async ({ page }) => {
 		const dialog = await openContentModal(page, 'Settings');
 
-		const body = await dialog.locator('.content-body-wrapper').boundingBox();
+		const body = await dialog.locator('.dcg-dialog__body').boundingBox();
 		const tips = await dialog.getByRole('switch', { name: 'Rule tips' }).boundingBox();
 		expect(tips!.y + tips!.height).toBeLessThanOrEqual(body!.y + body!.height);
 	});
@@ -184,22 +184,21 @@ test.describe('Settings Modal', () => {
 	test('should have the same modal styling as the About modal', async ({ page }) => {
 		await openContentModal(page, 'Settings');
 
-		// Same shared ContentModal shell: scrim above the header, framed with augmented-ui
-		const zIndex = await page
-			.locator('.content-modal-backdrop')
-			.evaluate((el) => window.getComputedStyle(el).zIndex);
-		const headerZ = await page
-			.locator('.page-header')
-			.evaluate((el) => window.getComputedStyle(el).zIndex);
-		expect(parseInt(zIndex)).toBeGreaterThan(parseInt(headerZ));
+		// The same library Dialog: a modal <dialog> in the top layer, above the header, framed
+		// with augmented-ui
+		expect(
+			await page.evaluate(
+				() => !!document.elementFromPoint(2, 2)?.closest('dialog')?.matches(':modal')
+			)
+		).toBe(true);
 
 		const augmentedAttr = await page
-			.locator('.content-modal-wrapper')
+			.locator('.dcg-dialog__frame')
 			.getAttribute('data-augmented-ui');
 		expect(augmentedAttr).toContain('border');
 
 		const viewport = page.viewportSize()!;
-		const wrapper = await page.locator('.content-modal-wrapper').boundingBox();
+		const wrapper = await page.locator('.dcg-dialog__frame').boundingBox();
 		if (viewport.width <= 640) {
 			expect(wrapper!.height).toBeCloseTo(viewport.height, 0);
 		} else {
@@ -208,7 +207,7 @@ test.describe('Settings Modal', () => {
 
 		// Long content scrolls inside the body, not the page
 		const overflowY = await page
-			.locator('.content-body-wrapper')
+			.locator('.dcg-dialog__body')
 			.evaluate((el) => window.getComputedStyle(el).overflowY);
 		expect(overflowY).toBe('auto');
 	});

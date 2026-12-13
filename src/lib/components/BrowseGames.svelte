@@ -6,7 +6,7 @@
 
 	import SortControls from './browse/SortControls.svelte';
 	import GameCard from './browse/GameCard.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
+	import { ConfirmDialog } from '@dimm-city/ui/game';
 	import { useSavedGames } from '#lib/composables/useSavedGames.svelte.js';
 	import { getStoryOutcome } from '#lib/utils/storyOutcome.js';
 	import { fade, fly } from 'svelte/transition';
@@ -112,14 +112,14 @@
 	</div>
 </div>
 
-<ConfirmModal
-	isOpen={!!pendingDelete}
+<ConfirmDialog
+	open={!!pendingDelete}
 	title="Delete story"
 	message={deleteMessage}
-	confirmText="Delete story"
-	cancelText="Keep story"
-	onConfirm={confirmDelete}
-	onCancel={() => (pendingDelete = null)}
+	confirmLabel="Delete story"
+	cancelLabel="Keep story"
+	onconfirm={confirmDelete}
+	oncancel={() => (pendingDelete = null)}
 />
 
 <style>

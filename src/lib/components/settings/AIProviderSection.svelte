@@ -3,7 +3,7 @@
  *
  * Provider, API key, model (one current default per provider) and a "Test key" button that
  * makes one tiny call and says in plain words whether the key works. Uses the shared cm-*
- * form styles from ContentModal.
+ * form styles from settings-rows.css.
  *
  * @component
  * @example
@@ -16,6 +16,7 @@
  -->
 
 <script>
+	import '../../settings-rows.css';
 	import {
 		CLAUDE_MODELS,
 		DEFAULT_MODELS,

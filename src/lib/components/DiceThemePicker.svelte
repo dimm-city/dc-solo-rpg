@@ -1,11 +1,11 @@
 <script>
 	/**
 	 * DiceThemePicker - "Dice": pick how the dice look, from a small render of a d20 per theme.
-	 * Built on ContentModal like every other dialog. Choosing a theme applies it at once.
+	 * Built on the library's Dialog like every other dialog. Choosing a theme applies it at once.
 	 * The previews (configuration/dicePreviews.js) were rendered once with the app's own dice-box.
 	 */
 	import { untrack } from 'svelte';
-	import ContentModal from './ContentModal.svelte';
+	import { Dialog } from '@dimm-city/ui/game';
 	import { getAllDiceThemes } from '../configuration/DiceThemes.js';
 	import { gameState } from '../stores/gameStore.svelte.js';
 	import {
@@ -43,7 +43,7 @@
 	}
 </script>
 
-<ContentModal {isOpen} title="Dice theme" onClose={() => (isOpen = false)}>
+<Dialog bind:open={isOpen} title="Dice theme">
 	<div class="themes-grid" role="radiogroup" aria-label="Dice theme">
 		{#each themes as theme (theme.key)}
 			<button
@@ -67,7 +67,7 @@
 			</button>
 		{/each}
 	</div>
-</ContentModal>
+</Dialog>
 
 <style>
 	.themes-grid {

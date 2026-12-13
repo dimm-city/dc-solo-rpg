@@ -17,6 +17,16 @@ global.matchMedia =
 		};
 	};
 
+// jsdom has no modal dialogs: the library's Dialog opens as a plain one
+if (typeof HTMLDialogElement !== 'undefined') {
+	HTMLDialogElement.prototype.showModal ??= function () {
+		this.setAttribute('open', '');
+	};
+	HTMLDialogElement.prototype.close ??= function () {
+		this.removeAttribute('open');
+	};
+}
+
 // Mock requestAnimationFrame and cancelAnimationFrame
 global.requestAnimationFrame =
 	global.requestAnimationFrame ||

@@ -90,7 +90,7 @@ async function settled(page: Page, name: string) {
 			const target = (animation.effect as KeyframeEffect | null)?.target;
 			const endless = animation.effect?.getComputedTiming().endTime === Infinity;
 			return (
-				!(target instanceof Element && target.closest('.content-modal-backdrop')) ||
+				!(target instanceof Element && target.closest('dialog')) ||
 				endless ||
 				animation.playState !== 'running'
 			);

@@ -70,7 +70,7 @@ export async function clickMenuItem(page: Page, name: string) {
 }
 
 /**
- * Open a ContentModal (About, Settings, Help) from the header and return its dialog.
+ * Open a dialog (About, Settings, Help) from the header and return it.
  */
 export async function openContentModal(page: Page, menuItem: string) {
 	await clickMenuItem(page, menuItem);

@@ -558,7 +558,7 @@ test.describe('Rule tips', () => {
 		await dismissCard(page);
 
 		// The caption starts as the Stability check opens, docked above the step button
-		const caption = page.getByTestId('rule-caption');
+		const caption = page.locator('.dcg-caption');
 		await expect(caption).toContainText('Odd cards call for a Stability check.');
 
 		await setRuleTips(page, false);

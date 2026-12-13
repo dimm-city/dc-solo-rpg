@@ -76,7 +76,7 @@ test.describe('Responsive Design', () => {
 		const dialog = await openContentModal(page, 'About');
 
 		// It is a full-screen sheet with a readable title, body and a Done button
-		const wrapper = await page.locator('.content-modal-wrapper').boundingBox();
+		const wrapper = await page.locator('.dcg-dialog__frame').boundingBox();
 		expect(wrapper!.width).toBeCloseTo(375, 0);
 		expect(wrapper!.height).toBeCloseTo(667, 0);
 		await expect(dialog.getByRole('heading', { level: 2, name: 'About' })).toBeVisible();

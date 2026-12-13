@@ -12,6 +12,7 @@
  -->
 
 <script>
+	import '../../settings-rows.css';
 	import {
 		getAudioSettings,
 		updateAudioSettings,

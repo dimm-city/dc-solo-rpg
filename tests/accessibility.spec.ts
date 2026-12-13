@@ -41,9 +41,10 @@ test.describe('Accessibility', () => {
 	test('should have proper modal ARIA attributes', async ({ page }) => {
 		const dialog = await openContentModal(page, 'About');
 
-		// Check role and aria-modal
-		await expect(dialog).toHaveAttribute('role', 'dialog');
-		await expect(dialog).toHaveAttribute('aria-modal', 'true');
+		// A native <dialog> opened as a modal: its role and modality come from the element
+		expect(await dialog.evaluate((el) => el.tagName === 'DIALOG' && el.matches(':modal'))).toBe(
+			true
+		);
 
 		// aria-labelledby points at the visible title
 		const labelledBy = await dialog.getAttribute('aria-labelledby');

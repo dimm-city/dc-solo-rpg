@@ -3,7 +3,8 @@
 	 * NeuralBackground - A static scan grid with a slow drift of glowing motes
 	 *
 	 * The motes are the screen's one ambient loop: each lives one 8s cycle, fading in and
-	 * out. The loop pauses while a dialog or overlay covers the page ([aria-modal="true"]),
+	 * out. The loop pauses while a dialog or overlay covers the page (an open
+	 * <dialog> or [aria-modal="true"]),
 	 * while the tab is hidden and under reduced motion (then only the grid shows).
 	 * Motes are drawn from two pre-rendered glow sprites (no per-frame shadowBlur) and live
 	 * in a plain array: nothing reactive changes per frame.
@@ -92,7 +93,7 @@
 			const run = shouldAnimate({
 				hidden: document.hidden,
 				reducedMotion: reduce.matches,
-				covered: document.querySelector('[aria-modal="true"]') !== null
+				covered: document.querySelector('dialog[open], [aria-modal="true"]') !== null
 			});
 			if (run && !running) {
 				running = true;
@@ -119,7 +120,7 @@
 			childList: true,
 			subtree: true,
 			attributes: true,
-			attributeFilter: ['aria-modal']
+			attributeFilter: ['aria-modal', 'open']
 		});
 
 		const resizer = new ResizeObserver(() => {
@@ -185,6 +186,14 @@
 	@media (max-width: 450px) {
 		.scan-grid {
 			background-size: 25px 25px;
+		}
+	}
+
+	/* Decorative art behind text is hidden in forced colours, so text sits on Canvas and the
+	   browser draws no backplates over the motes */
+	@media (forced-colors: active) {
+		.neural-background {
+			display: none;
 		}
 	}
 </style>

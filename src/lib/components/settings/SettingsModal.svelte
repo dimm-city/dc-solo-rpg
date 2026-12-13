@@ -4,7 +4,8 @@
 	 * then the GitHub repositories games are loaded from; every finer control (voice, read-aloud
 	 * switches, auto-play timing) sits under Advanced.
 	 */
-	import ContentModal from '../ContentModal.svelte';
+	import { Dialog } from '@dimm-city/ui/game';
+	import '../../settings-rows.css';
 	import AudioSettings from './AudioSettings.svelte';
 	import GameSourcesSection from './GameSourcesSection.svelte';
 	import { getSettings, updateSettings } from '../../stores/settingsStore.svelte.js';
@@ -18,7 +19,7 @@
 	import { areRuleTipsEnabled, setRuleTipsEnabled } from '../../utils/instructionsStorage.js';
 	import { DIFFICULTY } from '../../constants/difficulty.js';
 
-	let { isOpen = $bindable(false), onClose } = $props();
+	let { isOpen = $bindable(false), onclose } = $props();
 
 	// Select values are strings; settings store null (game default) or a difficulty level
 	const DIFFICULTY_VALUES = {
@@ -78,7 +79,7 @@
 	}
 </script>
 
-<ContentModal {isOpen} title="Settings" {onClose}>
+<Dialog open={isOpen} title="Settings" {onclose}>
 	<section class="cm-section" aria-labelledby="gameplay-heading">
 		<h3 class="cm-section-title" id="gameplay-heading">Gameplay</h3>
 		<div class="cm-rows">
@@ -162,7 +163,7 @@
 		</summary>
 		<AudioSettings />
 	</details>
-</ContentModal>
+</Dialog>
 
 <style>
 	/* The play mode row stacks: label and help, then the control across the full width */
