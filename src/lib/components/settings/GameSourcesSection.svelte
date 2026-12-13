@@ -189,7 +189,7 @@
 	}
 
 	.source-status.failed {
-		color: #ff8fa3;
+		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
 	}
 
 	.remove-button {
@@ -200,7 +200,7 @@
 		border: none;
 		font-family: inherit;
 		font-size: 0.875rem;
-		color: #ff8fa3;
+		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
 		text-decoration: underline;
 		text-underline-offset: 3px;
 		cursor: pointer;

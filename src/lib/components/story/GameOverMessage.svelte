@@ -48,7 +48,7 @@
 		font-size: 1.5rem;
 		font-weight: 600;
 		line-height: 1.3;
-		color: #ff8fa3;
+		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
 	}
 
 	.ending.won .ending-outcome {

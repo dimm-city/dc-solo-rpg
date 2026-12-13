@@ -267,7 +267,7 @@
 
 	.vn-btn.recording,
 	.vn-btn.recording:hover {
-		color: #ff8fa3;
+		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
 		border-color: var(--color-danger);
 	}
 
@@ -304,7 +304,7 @@
 		padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
 		font-family: var(--font-body);
 		font-size: 0.8125rem;
-		color: #ff8fa3;
+		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
 		background: rgba(40, 6, 14, 0.95);
 		border: 1px solid var(--color-danger);
 	}

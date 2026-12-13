@@ -82,6 +82,6 @@
 	}
 
 	.stat.danger dd {
-		color: #ff8fa3;
+		color: color-mix(in srgb, var(--dc-danger) 70%, var(--dc-text-body));
 	}
 </style>
