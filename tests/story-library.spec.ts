@@ -221,7 +221,7 @@ test.describe('Story Library', () => {
 		await page.getByRole('menuitem', { name: /Delete story/ }).click();
 		const dialog = page.getByRole('dialog');
 		await expect(dialog).toHaveAccessibleName('Delete story');
-		await expect(dialog.getByTestId('confirm-message')).toHaveText(
+		await expect(dialog.locator('.dcg-confirm__message')).toHaveText(
 			/^“Locked in the Tech District” \(Taken by the fourth King, .+\) and its journal will be deleted\. This can't be undone\.$/
 		);
 		await expect(dialog).not.toContainText('for good');

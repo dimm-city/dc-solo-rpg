@@ -1,14 +1,14 @@
 <script>
 	/**
 	 * AboutModal - About information for the application
-	 * Uses ContentModal as base; the text lives in AboutContent.svelte (also the body of /about)
+	 * The library's Dialog; the text lives in AboutContent.svelte (also the body of /about)
 	 */
-	import ContentModal from './ContentModal.svelte';
+	import { Dialog } from '@dimm-city/ui/game';
 	import AboutContent from './AboutContent.svelte';
 
-	let { isOpen = false, onClose, appVersion = '0.3.0' } = $props();
+	let { isOpen = false, onclose, appVersion = '0.3.0' } = $props();
 </script>
 
-<ContentModal {isOpen} title="About" {onClose}>
+<Dialog open={isOpen} title="About" {onclose}>
 	<AboutContent {appVersion} />
-</ContentModal>
+</Dialog>

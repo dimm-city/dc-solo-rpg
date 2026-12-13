@@ -105,7 +105,7 @@ test.describe('Integration and Edge Cases', () => {
 		// Modal should still be visible and functional, now as a full-screen sheet
 		await expect(dialog).toBeVisible();
 		await expect(dialog.getByRole('button', { name: 'Done' })).toBeVisible();
-		const wrapper = await page.locator('.content-modal-wrapper').boundingBox();
+		const wrapper = await page.locator('.dcg-dialog__frame').boundingBox();
 		expect(wrapper!.width).toBeCloseTo(375, 0);
 		expect(wrapper!.height).toBeCloseTo(667, 0);
 

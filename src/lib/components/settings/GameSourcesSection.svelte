@@ -2,8 +2,9 @@
 	/**
 	 * GameSourcesSection - the public GitHub repositories games are loaded from: add one by
 	 * owner/repo (a folder and @branch are optional), see what each holds and when it was last
-	 * checked, refresh them all, or remove one. Uses the shared cm-* styles from ContentModal.
+	 * checked, refresh them all, or remove one. Uses the shared cm-* styles (settings-rows.css).
 	 */
+	import '../../settings-rows.css';
 	import {
 		getGameSources,
 		addGameSource,

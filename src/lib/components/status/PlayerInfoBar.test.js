@@ -164,12 +164,12 @@ describe('PlayerInfoBar, the ⋯ menu (visual-layout-s-03)', () => {
 		document.activeElement.click();
 		await tick();
 		await tick();
-		const dialog = document.querySelector('[role="dialog"]');
+		const dialog = document.querySelector('dialog[open]');
 		expect(dialog).not.toBeNull();
 		expect(dialog.contains(document.activeElement)).toBe(true);
-		await fireEvent.keyDown(document.activeElement, { key: 'Escape' });
-		await tick();
-		await tick();
+		// Escape on a native dialog: the browser's cancel event (the library's Dialog closes on it)
+		await fireEvent(dialog, new Event('cancel', { cancelable: true }));
+		await vi.waitFor(() => expect(dialog.hasAttribute('open')).toBe(false));
 		expect(document.activeElement).toBe(more);
 	});
 });

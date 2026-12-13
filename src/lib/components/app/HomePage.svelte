@@ -15,7 +15,7 @@
 	import { onMount, onDestroy, tick, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { browser } from '$app/env';
-	import ConfirmModal from '#lib/components/ConfirmModal.svelte';
+	import { ConfirmDialog } from '@dimm-city/ui/game';
 	import AboutModal from '#lib/components/AboutModal.svelte';
 	import SettingsModal from '#lib/components/settings/SettingsModal.svelte';
 	import HelpModal from '#lib/components/HelpModal.svelte';
@@ -109,7 +109,7 @@
 	let showStoryMode = $state(false);
 	let selectedStoryGame = $state(null);
 
-	// True when any modal is open (for accessibility and click blocking)
+	// True when any dialog is open (blocks clicks to the page and dismisses the toast)
 	const anyModalOpen = $derived(
 		showAboutModal ||
 			showSettingsModal ||
@@ -485,23 +485,11 @@
 		showStoryMode = false;
 		showBrowseGames = true;
 	}
-
-	// Escape closes the top modal (ContentModal stops its own Escape; this covers the rest)
-	function handleKeydown(event) {
-		if (event.key !== 'Escape') return;
-		if (showAboutModal) showAboutModal = false;
-		else if (showSettingsModal) showSettingsModal = false;
-		else if (showHelpModal) closeHelp();
-		else if (showDiceThemePicker) showDiceThemePicker = false;
-		else if (confirmation) confirmation = null;
-	}
 </script>
 
 <svelte:head>
 	<title>{docTitle}</title>
 </svelte:head>
-
-<svelte:window onkeydown={handleKeydown} />
 
 <!-- Behind the page: the motes show in the gaps, never over a button, card or prose (visual-layout-s-08) -->
 <NeuralBackground --neural-z="-1" />
@@ -516,12 +504,7 @@
 {:else if showBrowseGames}
 	<BrowseGames onSelectGame={handleSelectStoryGame} onBack={handleExitBrowseGames} />
 {:else if view === 'first-run'}
-	<div
-		class="home-view"
-		in:fade={swapIn()}
-		inert={anyModalOpen ? true : undefined}
-		aria-hidden={anyModalOpen ? 'true' : undefined}
-	>
+	<div class="home-view" in:fade={swapIn()}>
 		<FirstRunPanel
 			onplay={() => startPlaying({ tips: true })}
 			onreadrules={readRulesFirst}
@@ -534,8 +517,6 @@
 		class:modal-active={anyModalOpen}
 		data-testid="home-page"
 		in:fade={swapIn()}
-		inert={anyModalOpen ? true : undefined}
-		aria-hidden={anyModalOpen ? 'true' : undefined}
 	>
 		<!-- Inside the view, so the view's full height includes it; the Story Library and story
 		     mode cover the whole page and would lie over anything placed outside -->
@@ -607,25 +588,25 @@
 
 <Toast message={toast} tone={toastTone} ondismiss={onToastDismiss} />
 
-<ConfirmModal
-	isOpen={confirmation !== null}
+<ConfirmDialog
+	open={confirmation !== null}
 	title={confirmCopy?.title ?? ''}
 	message={confirmCopy?.message ?? ''}
-	confirmText={confirmCopy?.confirmText}
-	cancelText={confirmCopy?.cancelText}
-	onConfirm={confirmAction}
-	onCancel={() => (confirmation = null)}
+	confirmLabel={confirmCopy?.confirmText}
+	cancelLabel={confirmCopy?.cancelText}
+	onconfirm={confirmAction}
+	oncancel={() => (confirmation = null)}
 />
 
 <AboutModal
 	isOpen={showAboutModal}
-	onClose={() => (showAboutModal = false)}
+	onclose={() => (showAboutModal = false)}
 	appVersion={APP_VERSION}
 />
 
-<SettingsModal isOpen={showSettingsModal} onClose={() => (showSettingsModal = false)} />
+<SettingsModal isOpen={showSettingsModal} onclose={() => (showSettingsModal = false)} />
 
-<HelpModal isOpen={showHelpModal} onClose={closeHelp} />
+<HelpModal isOpen={showHelpModal} onclose={closeHelp} />
 
 <DiceThemePicker bind:isOpen={showDiceThemePicker} />
 

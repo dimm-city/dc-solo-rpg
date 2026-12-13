@@ -633,32 +633,31 @@ sink is a plain 350ms fade (`DICE_SINK_REDUCED`, `--dur-dice-sink-reduced`).
 
 - Dice (`src/lib/components/app/AppShell.svelte`, `diceStore.rollDice`)
 
-### OverlayModal Reusable Pattern
+### Dialogs and overlays come from the library
 
-**File:** `src/lib/components/OverlayModal.svelte`
-
-Standard 200ms modal with fog overlay, used project-wide:
+`Dialog`, `ConfirmDialog` and `Overlay` come from `@dimm-city/ui/game`:
 
 ```svelte
 <script>
-	import OverlayModal from '#lib/components/OverlayModal.svelte';
-	let showModal = false;
+	import { Dialog, ConfirmDialog } from '@dimm-city/ui/game';
+	let open = $state(false);
+	let confirming = $state(false);
 </script>
 
-<OverlayModal isOpen={showModal} onClose={() => (showModal = false)}>
-	<div>Modal content here</div>
-</OverlayModal>
+<Dialog {open} title="About" onclose={() => (open = false)}>
+	<p>Dialog content here</p>
+</Dialog>
+
+<ConfirmDialog
+	open={confirming}
+	title="Exit the game?"
+	message="Your progress is saved."
+	onconfirm={handleConfirm}
+	oncancel={() => (confirming = false)}
+/>
 ```
 
-**Features:**
-
-- 200ms entrance/exit (7x faster than original 1400ms)
-- Fog overlay + modal scale simultaneously
-- `inert` + `aria-hidden` coordination
-- Escape key support
-- Click-outside-to-close
-
-**Performance:** Modal opening went from feeling sluggish to instant (4.83/5 → 5.0/5 rating)
+Do not add a local modal component; extend the library instead.
 
 ### Directional Slide Pattern
 

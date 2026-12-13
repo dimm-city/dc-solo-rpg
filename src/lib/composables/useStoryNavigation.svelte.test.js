@@ -83,6 +83,22 @@ describe('useStoryNavigation', () => {
 		expect(nav.currentRoundIndex).toBe(0);
 	});
 
+	it('leaves Escape and the arrows alone while a native dialog is open', () => {
+		// The library's Dialog: a <dialog> opened with showModal(), with no aria-modal attribute
+		const dialog = document.createElement('dialog');
+		dialog.setAttribute('open', '');
+		const button = document.createElement('button');
+		dialog.append(button);
+		document.body.append(dialog);
+
+		press('Escape', button);
+		press('ArrowRight');
+
+		expect(onExit).not.toHaveBeenCalled();
+		expect(nav.currentRoundIndex).toBe(0);
+		dialog.remove();
+	});
+
 	it('leaves the keys alone inside a text field', () => {
 		const input = document.createElement('input');
 		document.body.append(input);

@@ -13,7 +13,7 @@ import { areRuleTipsEnabled, markInstructionsAsSeen } from '../../utils/instruct
 import { logger } from '../../utils/logger.js';
 
 async function openSettings() {
-	render(SettingsModal, { props: { isOpen: true, onClose: vi.fn() } });
+	render(SettingsModal, { props: { isOpen: true, onclose: vi.fn() } });
 	await tick();
 }
 
@@ -27,7 +27,6 @@ describe('SettingsModal', () => {
 	});
 	afterEach(() => {
 		vi.restoreAllMocks();
-		document.body.querySelectorAll('.content-modal-portal').forEach((node) => node.remove());
 	});
 
 	it('updates the difficulty setting from the select', async () => {

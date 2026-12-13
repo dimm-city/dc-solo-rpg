@@ -1,4 +1,5 @@
 <script>
+	import '../../settings-rows.css';
 	import {
 		getAudioSettings,
 		getGameplaySettings,

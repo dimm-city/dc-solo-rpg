@@ -14,7 +14,7 @@
 	import { gameState, transitionTo } from '../stores/gameStore.svelte.js';
 	import { on } from 'svelte/events';
 	import { Button } from '@dimm-city/ui';
-	import OverlayModal from './OverlayModal.svelte';
+	import { Overlay } from '@dimm-city/ui/game';
 	import RunRecap from './RunRecap.svelte';
 	import { getEndingCause, getEndingText, MAX_STABILITY } from '../utils/endingSummary.js';
 
@@ -63,7 +63,7 @@
 	});
 </script>
 
-<OverlayModal label={title} tone={isVictory ? 'victory' : 'loss'} zIndex={4900} isVisible={true}>
+<Overlay label={title} tone={isVictory ? 'victory' : 'loss'} zIndex={4900}>
 	<div class="game-over" class:victory={isVictory} data-testid="game-over">
 		{#if !beatDone}
 			<div class="drain" data-testid="game-over-beat" aria-hidden="true">
@@ -103,7 +103,7 @@
 			</div>
 		{/if}
 	</div>
-</OverlayModal>
+</Overlay>
 
 <style>
 	.game-over {
@@ -198,7 +198,7 @@
 		width: 100%;
 		max-width: 880px;
 		box-sizing: border-box;
-		/* No safe-area term: OverlayModal's stage already pads by the insets, so with a landscape
+		/* No safe-area term: the library Overlay already pads by the insets, so with a landscape
 		   notch this sits 16px inside it (visual-layout-s-14) */
 		padding: var(--space-xl, 2rem) var(--space-md, 1rem);
 	}

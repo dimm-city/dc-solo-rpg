@@ -9,6 +9,7 @@
  -->
 
 <script>
+	import '../../settings-rows.css';
 	import AudioPlayer from '../AudioPlayer.svelte';
 	import { CLAUDE_MODELS } from '../../services/storyGeneration.js';
 

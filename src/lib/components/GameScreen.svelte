@@ -28,9 +28,7 @@
 	import { getUpcomingArt } from './card/cardInfo.js';
 	import { preloadImages } from '../utils/preloadImages.js';
 	import StatusDisplay from './StatusDisplay.svelte';
-	import ConfirmModal from './ConfirmModal.svelte';
-	import RuleCaption from './RuleCaption.svelte';
-	import OverlayModal from './OverlayModal.svelte';
+	import { Caption, ConfirmDialog, Overlay } from '@dimm-city/ui/game';
 	import SettingsModal from './settings/SettingsModal.svelte';
 	import { onMount, untrack } from 'svelte';
 
@@ -1073,12 +1071,11 @@
 
 					{#key currentScreen}
 						{#if currentScreen == 'drawCard'}
-							<OverlayModal isVisible={true} label="Card drawn">
+							<Overlay label="Card drawn">
 								<DrawCard bind:this={drawCardRef} />
-							</OverlayModal>
+							</Overlay>
 						{:else if currentScreen == 'finalLog' || currentScreen == 'log'}
-							<OverlayModal
-								isVisible={true}
+							<Overlay
 								label={gameState.gameOver ? 'Final log' : 'Journal entry'}
 								tone={gameState.gameOver ? (gameState.win ? 'victory' : 'loss') : 'default'}
 							>
@@ -1090,7 +1087,7 @@
 									onRestart={handleJournalRestart}
 									onExit={handleJournalExit}
 								/>
-							</OverlayModal>
+							</Overlay>
 						{:else if !step && currentScreen != 'showIntro'}
 							<div transition:fade={{ duration: TRANSITION_DURATION }}>error: {currentScreen}</div>
 						{/if}
@@ -1110,7 +1107,14 @@
 							<!-- The step anchor: the hint line and the button. A rule caption docks above
 						     it, beside the action it explains (DP-1-09). -->
 							<div class="step-anchor" bind:this={stepAnchorEl}>
-								<RuleCaption {captions} />
+								{#key captions.current?.id}
+									<Caption
+										open={!!captions.current && !captions.paused}
+										ondismiss={() => captions.dismiss()}
+									>
+										{captions.current?.text}
+									</Caption>
+								{/key}
 								<StepAction
 									id="step-action"
 									text={step.text}
@@ -1167,18 +1171,19 @@
 </div>
 
 <!-- Modal rendered at root level, outside game-screen container -->
-<ConfirmModal
-	isOpen={showExitModal}
+<ConfirmDialog
+	open={showExitModal}
 	title="Exit the game?"
 	message="Your progress is saved. Pick it up from home."
-	confirmText="Exit game"
-	cancelText="Keep playing"
-	onConfirm={handleExitConfirm}
-	onCancel={handleExitCancel}
+	confirmLabel="Exit game"
+	cancelLabel="Keep playing"
+	destructive={false}
+	onconfirm={handleExitConfirm}
+	oncancel={handleExitCancel}
 />
 
 <!-- Settings Modal -->
-<SettingsModal isOpen={showSettingsModal} onClose={handleSettingsClose} />
+<SettingsModal isOpen={showSettingsModal} onclose={handleSettingsClose} />
 
 <style>
 	/* One grid cell for every screen block (LR-1-02): during a 200ms swap the old and new
@@ -1248,7 +1253,7 @@
 		z-index: 1;
 	}
 
-	/* The hint line and the button; a rule caption docks above it (RuleCaption) */
+	/* The hint line and the button; a rule caption docks above it (the library's Caption) */
 	.step-anchor {
 		position: relative;
 	}

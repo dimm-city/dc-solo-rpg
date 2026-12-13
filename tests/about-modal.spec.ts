@@ -67,7 +67,8 @@ test.describe('About Modal', () => {
 		const viewport = page.viewportSize()!;
 		if (viewport.width > 640) {
 			await openContentModal(page, 'About');
-			await page.locator('.content-modal-backdrop').click({ position: { x: 5, y: 5 } });
+			// The dialog's own ::backdrop: a click there lands on the dialog element, outside its panel
+			await page.mouse.click(5, 5);
 			await expect(page.getByRole('dialog')).toHaveCount(0);
 		}
 	});
@@ -75,35 +76,36 @@ test.describe('About Modal', () => {
 	test('should stack above the page header', async ({ page }) => {
 		await openContentModal(page, 'About');
 
-		const backdrop = page.locator('.content-modal-backdrop');
-		const zIndex = await backdrop.evaluate((el) => window.getComputedStyle(el).zIndex);
-		const headerZ = await page
-			.locator('.page-header')
-			.evaluate((el) => window.getComputedStyle(el).zIndex);
-		expect(parseInt(zIndex)).toBeGreaterThan(parseInt(headerZ));
-
-		// The scrim, not the sticky header, receives clicks at the top-left corner
-		const topLeftIsScrim = await page.evaluate(() => {
+		// A modal <dialog> sits in the top layer, above the sticky header whatever its z-index:
+		// the dialog (its scrim or its panel), not the header, receives clicks at the top-left
+		const topLeftIsDialog = await page.evaluate(() => {
 			const el = document.elementFromPoint(2, 2);
-			return !!el?.closest('.content-modal-backdrop');
+			return !!el?.closest('dialog')?.matches(':modal');
 		});
-		expect(topLeftIsScrim).toBe(true);
+		expect(topLeftIsDialog).toBe(true);
 	});
 
 	test('should dim the whole viewport behind the modal', async ({ page }) => {
 		await openContentModal(page, 'About');
 
-		const backdrop = page.locator('.content-modal-backdrop');
-		const box = await backdrop.boundingBox();
+		// Every corner of the viewport lands on the dialog (its ::backdrop covers the viewport)
 		const viewport = page.viewportSize()!;
-		expect(box!.width).toBeCloseTo(viewport.width, 0);
-		expect(box!.height).toBeCloseTo(viewport.height, 0);
+		const corners = await page.evaluate(
+			([w, h]) =>
+				[
+					[1, 1],
+					[w - 2, 1],
+					[1, h - 2],
+					[w - 2, h - 2]
+				].every(([x, y]) => !!document.elementFromPoint(x, y)?.closest('dialog[open]')),
+			[viewport.width, viewport.height]
+		);
+		expect(corners).toBe(true);
 
-		// The scrim is a near-opaque dark layer (rgba(3, 7, 14, 0.88)); the blur was dropped
-		// when the modals moved to ContentModal.
-		const alpha = await backdrop.evaluate((el) => {
+		// The scrim is a near-opaque dark layer (rgba(3, 7, 14, 0.88))
+		const alpha = await page.locator('dialog[open]').evaluate((el) => {
 			const match = window
-				.getComputedStyle(el)
+				.getComputedStyle(el, '::backdrop')
 				.backgroundColor.match(/rgba?\(\s*[\d.]+,\s*[\d.]+,\s*[\d.]+(?:,\s*([\d.]+))?\)/);
 			return match?.[1] === undefined ? 1 : parseFloat(match[1]);
 		});
@@ -114,19 +116,19 @@ test.describe('About Modal', () => {
 		const dialog = await openContentModal(page, 'About');
 
 		const overflowY = await dialog
-			.locator('.content-body-wrapper')
+			.locator('.dcg-dialog__body')
 			.evaluate((el) => window.getComputedStyle(el).overflowY);
 		expect(overflowY).toBe('auto');
 
-		await expect(dialog.locator('.content-header')).toBeVisible();
-		await expect(dialog.locator('.content-footer')).toBeVisible();
+		await expect(dialog.locator('.dcg-dialog__header')).toBeVisible();
+		await expect(dialog.locator('.dcg-dialog__footer')).toBeVisible();
 	});
 
 	test('should fit the viewport', async ({ page }) => {
 		await openContentModal(page, 'About');
 
 		const viewport = page.viewportSize()!;
-		const wrapper = await page.locator('.content-modal-wrapper').boundingBox();
+		const wrapper = await page.locator('.dcg-dialog__frame').boundingBox();
 
 		if (viewport.width <= 640) {
 			// Phones get a full-screen sheet
@@ -143,7 +145,7 @@ test.describe('About Modal', () => {
 		await openContentModal(page, 'About');
 
 		const augmentedAttr = await page
-			.locator('.content-modal-wrapper')
+			.locator('.dcg-dialog__frame')
 			.getAttribute('data-augmented-ui');
 
 		expect(augmentedAttr).toContain('tl-clip');
@@ -178,7 +180,7 @@ test.describe('About Modal', () => {
 			const inside = await page.evaluate(() => {
 				const active = document.activeElement;
 				return {
-					inside: !!active?.closest('[role="dialog"]'),
+					inside: !!active?.closest('dialog[open]'),
 					label: active?.getAttribute('aria-label') || active?.textContent?.trim() || ''
 				};
 			});
