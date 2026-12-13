@@ -263,6 +263,8 @@
 
 	.game-meta {
 		display: flex;
+		/* With large text the tag drops to its own line, inside the card's inset */
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-sm);
 		margin: 0;
