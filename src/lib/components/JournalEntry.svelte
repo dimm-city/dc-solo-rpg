@@ -1141,4 +1141,17 @@
 			padding-left: var(--space-md);
 		}
 	}
+
+	/* Forced colours drop the tint: the pressed view takes the system highlight */
+	@media (forced-colors: active) {
+		.view-tab[aria-pressed='true'] {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+		}
+
+		.view-tab[aria-pressed='true']:focus-visible {
+			outline-color: HighlightText;
+		}
+	}
 </style>

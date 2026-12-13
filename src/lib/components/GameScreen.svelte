@@ -1478,6 +1478,8 @@
 		height: 100%;
 		width: 100%;
 		min-width: 0; /* CRITICAL: Allow grid to shrink */
+		/* One column the screen's width: no row (the header with large text, say) can widen it */
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: min-content 1fr min-content;
 		row-gap: 0.5rem;
 		/* DP-1-13: the bottom clears the home indicator (--safe-bottom, styles.css) */

@@ -159,16 +159,20 @@
 		gap: 6px;
 		box-sizing: border-box;
 		width: 100%;
-		height: 20px;
+		/* One 20px line; with large text a long modifier wraps (and the anchor's measured
+		   reserve grows with it) rather than widening the column past the screen */
+		min-height: 20px;
 		margin: 0 0 4px;
 		padding-inline: var(--space-md, 16px);
 		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
-		line-height: 20px;
+		/* 20px at the default size (14px text), in step with larger text */
+		line-height: calc(20 / 14);
 		letter-spacing: 0.02em;
 		text-transform: none;
-		white-space: nowrap;
+		text-align: center;
+		text-wrap: balance;
 		color: #00ffaa;
 		text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 		pointer-events: none;
@@ -188,17 +192,22 @@
 		height: 12px;
 	}
 
-	/* Old and new labels share one cell, so the swap is a crossfade with no layout jump */
+	/* The label is inline text, so with large text it wraps with the shared Button's mark and
+	   the » never takes a line of its own. During the swap the outgoing label (Svelte marks it
+	   inert) lies over the new one, so the crossfade has no layout jump */
 	.label-stack {
-		/* Inline, so the shared Button's mark stays on the label's line */
-		display: inline-grid;
-		place-items: center;
+		display: inline;
+		position: relative;
 	}
 
 	.label {
-		grid-area: 1 / 1;
-		display: grid;
-		justify-items: center;
+		display: inline;
+	}
+
+	/* Global: Svelte sets inert at run time, so the compiler would drop a scoped selector */
+	.label-stack > :global([inert]) {
+		position: absolute;
+		inset-inline-start: 0;
 	}
 
 	/* The button has just changed meaning: a short highlight while presses are held off. It

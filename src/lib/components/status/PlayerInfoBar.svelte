@@ -386,8 +386,12 @@
 <DiceThemePicker bind:isOpen={showDiceThemePicker} />
 
 <style>
+	/* The bar's layouts follow its own width in rem (the screen less the 0.5rem layer padding
+	   either side), so with large text it changes layout before its controls overflow; at the
+	   default text size the steps are those of the 1023px, 720px and 600px screens */
 	.player-bar-wrap {
 		position: relative;
+		container: bar / inline-size;
 	}
 
 	/* One 200ms fade as the table appears (no slide-down) */
@@ -704,7 +708,7 @@
 	}
 
 	/* Tablets and landscape phones: the sides at the end group's own width */
-	@media (max-width: 1023px) {
+	@container bar (max-width: 62.9375rem) {
 		.player-round-bar {
 			--hdr-inset: var(--space-sm);
 			--hdr-side: 17.25rem;
@@ -712,7 +716,7 @@
 	}
 
 	/* Phones: Exit and Help | the title | the round and one menu for the rest */
-	@media (max-width: 720px) {
+	@container bar (max-width: 44rem) {
 		.player-round-bar {
 			--hdr-inset: var(--space-sm);
 			--hdr-side: calc(2 * 44px + 2px);
@@ -784,9 +788,32 @@
 		}
 	}
 
-	@media (max-width: 600px) {
+	@container bar (max-width: 36.5rem) {
 		.game-title {
 			font-size: 0.875rem;
+		}
+	}
+
+	/* Large text on a phone (the bar under 18rem, which it never is at the default size: 304px
+	   is 19rem): the controls on one line, each side as wide as its own, and the title on a
+	   line of its own under them, so the round's label never runs under it */
+	@container bar (max-width: 18rem) {
+		.player-round-bar {
+			grid-template-columns: max-content minmax(0, 1fr) max-content;
+			row-gap: 0;
+		}
+
+		.bar-start {
+			grid-area: 1 / 1;
+		}
+
+		.bar-end {
+			grid-area: 1 / 3;
+		}
+
+		.game-title {
+			grid-area: 2 / 1 / 3 / -1;
+			padding-block-end: 4px;
 		}
 	}
 

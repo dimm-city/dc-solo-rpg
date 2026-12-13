@@ -39,6 +39,12 @@
 		overflow: visible;
 	}
 
+	/* The HUD's sizes follow this row's width in rem (StatusHUD), so they step down with large
+	   text too */
+	.dock-hud {
+		container: hud / inline-size;
+	}
+
 	/* OWN-3: phones in portrait. The same query as GameScreen's .status-display-area. */
 	@media (max-width: 600px) and (orientation: portrait) {
 		.status-display-container {

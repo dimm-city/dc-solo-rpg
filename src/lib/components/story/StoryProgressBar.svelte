@@ -130,4 +130,38 @@
 			transition: none;
 		}
 	}
+
+	/* Forced colours drop backgrounds: the track gets an outline and the fill, the current
+	   round and the journal dot take system colours */
+	@media (forced-colors: active) {
+		.progress-track,
+		.progress-fill,
+		.progress-marker.active,
+		.progress-marker.written::after {
+			forced-color-adjust: none;
+		}
+
+		.progress-track {
+			background: Canvas;
+			outline: 1px solid CanvasText;
+		}
+
+		.progress-fill {
+			background: Highlight;
+		}
+
+		.progress-marker.active {
+			background: Highlight;
+			border-color: Highlight;
+			color: HighlightText;
+		}
+
+		.progress-marker.written::after {
+			background: CanvasText;
+		}
+
+		.progress-marker.active.written::after {
+			background: HighlightText;
+		}
+	}
 </style>

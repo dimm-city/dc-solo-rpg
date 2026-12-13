@@ -152,4 +152,20 @@
 			transition: none;
 		}
 	}
+
+	/* Forced colours turn the gold frame into a plain line: the chosen theme's frame, check and
+	   name take the system highlight, the frame a step heavier */
+	@media (forced-colors: active) {
+		.theme-card[aria-checked='true'] {
+			border: 3px solid Highlight;
+		}
+
+		.theme-card[aria-checked='true']::after {
+			border-color: Highlight;
+		}
+
+		.theme-card[aria-checked='true'] .theme-name {
+			color: Highlight;
+		}
+	}
 </style>
