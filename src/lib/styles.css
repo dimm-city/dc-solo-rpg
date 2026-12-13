@@ -258,7 +258,7 @@ h4,
 h5,
 h6 {
 	font-family: var(--font-display);
-	font-weight: 900;
+	font-weight: 400;
 	color: var(--color-brand-yellow);
 	text-transform: uppercase;
 	letter-spacing: var(--letter-spacing-wider);
@@ -504,8 +504,6 @@ input:focus,
 textarea:focus,
 select:focus {
 	outline: none;
-	border-color: var(--color-neon-cyan);
-	box-shadow: var(--glow-cyan);
 	/* FIX #5 */
 	cursor: text;
 }
@@ -742,12 +740,12 @@ article h3 {
 	outline-offset: 2px;
 }
 
-/* Enhanced focus for buttons and links */
+/* Buttons and links: no halo */
 button:focus-visible,
 a:focus-visible {
 	outline: 3px solid var(--dc-focus);
 	outline-offset: 3px;
-	box-shadow: 0 0 0 6px rgba(0, 255, 255, 0.2);
+	box-shadow: none;
 }
 
 /* Form input focus - already has custom focus styles,
@@ -757,10 +755,7 @@ textarea:focus-visible,
 select:focus-visible {
 	outline: 3px solid var(--dc-focus);
 	outline-offset: 2px;
-	border-color: var(--color-neon-cyan);
-	box-shadow:
-		0 0 10px rgba(0, 255, 255, 0.4),
-		0 0 0 3px rgba(0, 255, 255, 0.2);
+	box-shadow: none;
 }
 
 /* Remove focus outline on mouse click, keep for keyboard navigation */

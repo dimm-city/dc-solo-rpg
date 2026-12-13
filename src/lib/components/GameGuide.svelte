@@ -305,7 +305,9 @@
 	.game-guide p,
 	.game-guide ul {
 		margin: 0 0 16px;
-		color: #e2e9f2;
+		font-family: var(--dc-font-body);
+		line-height: 1.65;
+		color: var(--dc-text-body);
 	}
 
 	.game-guide strong {
@@ -315,7 +317,6 @@
 
 	.guide-intro {
 		font-size: 1.125rem;
-		color: #d5dfeb;
 	}
 
 	.guide-nav ul {
@@ -357,17 +358,15 @@
 		border-top: 1px solid rgba(255, 255, 255, 0.14);
 	}
 
-	/* A section heading, as in every dialog (.cm-section-title): Inter 600, 16px, sentence case */
+	/* A section heading in a reading column: the brand's subheading role */
 	.game-guide :global(.guide-title) {
 		margin: 0 0 12px;
-		font-family: var(--font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.25;
-		letter-spacing: 0;
-		text-transform: none;
+		font: var(--dc-type-subheading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-transform: uppercase;
 		text-shadow: none;
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-text-heading);
 		scroll-margin-top: 8px;
 		outline: none;
 	}
@@ -378,6 +377,7 @@
 
 	.guide-section li {
 		margin-bottom: 8px;
+		color: inherit;
 	}
 
 	.guide-table {
@@ -385,6 +385,10 @@
 		margin: 0 0 16px;
 		border-collapse: collapse;
 		font-size: 1rem;
+	}
+
+	.guide-table td {
+		color: var(--dc-text-body);
 	}
 
 	.guide-table th,

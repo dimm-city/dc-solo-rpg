@@ -246,10 +246,9 @@
 
 	/* The maker line: 12px, and light enough to hold 4.5:1 even over the logo's glow */
 	.maker {
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.16em;
+		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		color: #b4c4d6;
 	}
@@ -276,10 +275,9 @@
 		border: 1px solid transparent;
 		border-radius: 4px;
 		color: #e2e9f2;
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		cursor: pointer;
 		transition:
@@ -356,10 +354,9 @@
 		border: none;
 		border-radius: 4px;
 		color: #e2e9f2;
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		text-align: left;
 		cursor: pointer;

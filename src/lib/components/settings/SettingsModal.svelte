@@ -184,10 +184,9 @@
 		padding: 4px 6px;
 		margin: 0;
 		white-space: nowrap;
-		font-family: var(--font-body);
+		font: var(--dc-type-label);
 		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
+		letter-spacing: var(--dc-type-label-tracking);
 		line-height: 1.2;
 		text-align: center;
 		text-transform: uppercase;
@@ -196,6 +195,13 @@
 		transition:
 			background-color 120ms ease-out,
 			color 120ms ease-out;
+	}
+
+	/* Narrow: the brand's label tracking leaves no room for one line, so a label takes two */
+	@media (max-width: 30rem) {
+		.segment {
+			white-space: normal;
+		}
 	}
 
 	.segment + .segment {
