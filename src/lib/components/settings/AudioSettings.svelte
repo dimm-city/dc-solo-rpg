@@ -29,15 +29,17 @@
 				<label class="cm-label" for="auto-read-cards">Read cards</label>
 				<p class="cm-help" id="auto-read-cards-help">Read each card aloud when it is revealed.</p>
 			</div>
-			<input
-				id="auto-read-cards"
-				class="cm-switch"
-				type="checkbox"
-				role="switch"
-				aria-describedby="auto-read-cards-help"
-				checked={getAudioSettings().autoReadCards}
-				onchange={(e) => handleAudioSettingChange('autoReadCards', e.target.checked)}
-			/>
+			<span class="dc-focus-switch" data-dc-focus="within"
+				><input
+					id="auto-read-cards"
+					class="cm-switch"
+					type="checkbox"
+					role="switch"
+					aria-describedby="auto-read-cards-help"
+					checked={getAudioSettings().autoReadCards}
+					onchange={(e) => handleAudioSettingChange('autoReadCards', e.target.checked)}
+				/></span
+			>
 		</div>
 
 		<div class="cm-row cm-row-toggle">
@@ -45,15 +47,17 @@
 				<label class="cm-label" for="auto-read-prompts">Read instructions</label>
 				<p class="cm-help" id="auto-read-prompts-help">Read each step's instructions aloud.</p>
 			</div>
-			<input
-				id="auto-read-prompts"
-				class="cm-switch"
-				type="checkbox"
-				role="switch"
-				aria-describedby="auto-read-prompts-help"
-				checked={getAudioSettings().autoReadPrompts}
-				onchange={(e) => handleAudioSettingChange('autoReadPrompts', e.target.checked)}
-			/>
+			<span class="dc-focus-switch" data-dc-focus="within"
+				><input
+					id="auto-read-prompts"
+					class="cm-switch"
+					type="checkbox"
+					role="switch"
+					aria-describedby="auto-read-prompts-help"
+					checked={getAudioSettings().autoReadPrompts}
+					onchange={(e) => handleAudioSettingChange('autoReadPrompts', e.target.checked)}
+				/></span
+			>
 		</div>
 
 		<div class="cm-row cm-row-toggle">
@@ -61,29 +65,33 @@
 				<label class="cm-label" for="auto-announce-rolls">Announce dice rolls</label>
 				<p class="cm-help" id="auto-announce-rolls-help">Say each roll result out loud.</p>
 			</div>
-			<input
-				id="auto-announce-rolls"
-				class="cm-switch"
-				type="checkbox"
-				role="switch"
-				aria-describedby="auto-announce-rolls-help"
-				checked={getAudioSettings().autoAnnounceRolls}
-				onchange={(e) => handleAudioSettingChange('autoAnnounceRolls', e.target.checked)}
-			/>
+			<span class="dc-focus-switch" data-dc-focus="within"
+				><input
+					id="auto-announce-rolls"
+					class="cm-switch"
+					type="checkbox"
+					role="switch"
+					aria-describedby="auto-announce-rolls-help"
+					checked={getAudioSettings().autoAnnounceRolls}
+					onchange={(e) => handleAudioSettingChange('autoAnnounceRolls', e.target.checked)}
+				/></span
+			>
 		</div>
 
 		<div class="cm-row">
 			<label class="cm-label" for="reading-speed">Reading speed</label>
-			<select
-				id="reading-speed"
-				class="cm-control"
-				value={getAudioSettings().readingSpeed}
-				onchange={(e) => handleAudioSettingChange('readingSpeed', e.target.value)}
+			<span class="dc-focus-field" data-dc-focus="within"
+				><select
+					id="reading-speed"
+					class="cm-control"
+					value={getAudioSettings().readingSpeed}
+					onchange={(e) => handleAudioSettingChange('readingSpeed', e.target.value)}
+				>
+					<option value="slow">Slow</option>
+					<option value="normal">Normal</option>
+					<option value="fast">Fast</option>
+				</select></span
 			>
-				<option value="slow">Slow</option>
-				<option value="normal">Normal</option>
-				<option value="fast">Fast</option>
-			</select>
 		</div>
 	</div>
 </section>
@@ -97,15 +105,17 @@
 				<label class="cm-label" for="auto-roll-dice">Auto-roll dice</label>
 				<p class="cm-help" id="auto-roll-dice-help">Roll for you when a roll is due.</p>
 			</div>
-			<input
-				id="auto-roll-dice"
-				class="cm-switch"
-				type="checkbox"
-				role="switch"
-				aria-describedby="auto-roll-dice-help"
-				checked={getGameplaySettings().autoRollDice}
-				onchange={(e) => handleGameplaySettingChange('autoRollDice', e.target.checked)}
-			/>
+			<span class="dc-focus-switch" data-dc-focus="within"
+				><input
+					id="auto-roll-dice"
+					class="cm-switch"
+					type="checkbox"
+					role="switch"
+					aria-describedby="auto-roll-dice-help"
+					checked={getGameplaySettings().autoRollDice}
+					onchange={(e) => handleGameplaySettingChange('autoRollDice', e.target.checked)}
+				/></span
+			>
 		</div>
 
 		<div class="cm-row cm-row-toggle">
@@ -113,15 +123,18 @@
 				<label class="cm-label" for="auto-continue">Continue after reading</label>
 				<p class="cm-help" id="auto-continue-help">Move on when the narration finishes.</p>
 			</div>
-			<input
-				id="auto-continue"
-				class="cm-switch"
-				type="checkbox"
-				role="switch"
-				aria-describedby="auto-continue-help"
-				checked={getGameplaySettings().autoContinueAfterReading}
-				onchange={(e) => handleGameplaySettingChange('autoContinueAfterReading', e.target.checked)}
-			/>
+			<span class="dc-focus-switch" data-dc-focus="within"
+				><input
+					id="auto-continue"
+					class="cm-switch"
+					type="checkbox"
+					role="switch"
+					aria-describedby="auto-continue-help"
+					checked={getGameplaySettings().autoContinueAfterReading}
+					onchange={(e) =>
+						handleGameplaySettingChange('autoContinueAfterReading', e.target.checked)}
+				/></span
+			>
 		</div>
 
 		<div class="cm-row">
@@ -133,17 +146,20 @@
 				<output class="cm-value" for="auto-advance-delay">
 					{seconds(getGameplaySettings().autoAdvanceDelay)}
 				</output>
-				<input
-					type="range"
-					id="auto-advance-delay"
-					class="cm-range"
-					aria-describedby="auto-advance-delay-help"
-					min="500"
-					max="10000"
-					step="500"
-					value={getGameplaySettings().autoAdvanceDelay}
-					oninput={(e) => handleGameplaySettingChange('autoAdvanceDelay', parseInt(e.target.value))}
-				/>
+				<span class="dc-focus-field" data-dc-focus="within"
+					><input
+						type="range"
+						id="auto-advance-delay"
+						class="cm-range"
+						aria-describedby="auto-advance-delay-help"
+						min="500"
+						max="10000"
+						step="500"
+						value={getGameplaySettings().autoAdvanceDelay}
+						oninput={(e) =>
+							handleGameplaySettingChange('autoAdvanceDelay', parseInt(e.target.value))}
+					/></span
+				>
 				<div class="cm-range-ends"><span>0.5s</span><span>10s</span></div>
 			</div>
 		</div>
@@ -153,17 +169,19 @@
 				<label class="cm-label" for="journal-handling">Journal</label>
 				<p class="cm-help" id="journal-handling-help">What happens when the journal opens.</p>
 			</div>
-			<select
-				id="journal-handling"
-				class="cm-control"
-				aria-describedby="journal-handling-help"
-				value={getGameplaySettings().autoHandleJournaling}
-				onchange={(e) => handleGameplaySettingChange('autoHandleJournaling', e.target.value)}
+			<span class="dc-focus-field" data-dc-focus="within"
+				><select
+					id="journal-handling"
+					class="cm-control"
+					aria-describedby="journal-handling-help"
+					value={getGameplaySettings().autoHandleJournaling}
+					onchange={(e) => handleGameplaySettingChange('autoHandleJournaling', e.target.value)}
+				>
+					<option value="manual">Wait for me</option>
+					<option value="skip">Skip the journal</option>
+					<option value="timed">Count down, then move on</option>
+				</select></span
 			>
-				<option value="manual">Wait for me</option>
-				<option value="skip">Skip the journal</option>
-				<option value="timed">Count down, then move on</option>
-			</select>
 		</div>
 
 		{#if getGameplaySettings().autoHandleJournaling === 'timed'}
@@ -176,18 +194,20 @@
 					<output class="cm-value" for="journal-pause-time">
 						{seconds(getGameplaySettings().journalPauseTime)}
 					</output>
-					<input
-						type="range"
-						id="journal-pause-time"
-						class="cm-range"
-						aria-describedby="journal-pause-time-help"
-						min="3000"
-						max="30000"
-						step="1000"
-						value={getGameplaySettings().journalPauseTime}
-						oninput={(e) =>
-							handleGameplaySettingChange('journalPauseTime', parseInt(e.target.value))}
-					/>
+					<span class="dc-focus-field" data-dc-focus="within"
+						><input
+							type="range"
+							id="journal-pause-time"
+							class="cm-range"
+							aria-describedby="journal-pause-time-help"
+							min="3000"
+							max="30000"
+							step="1000"
+							value={getGameplaySettings().journalPauseTime}
+							oninput={(e) =>
+								handleGameplaySettingChange('journalPauseTime', parseInt(e.target.value))}
+						/></span
+					>
 					<div class="cm-range-ends"><span>3s</span><span>30s</span></div>
 				</div>
 			</div>

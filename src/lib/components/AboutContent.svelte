@@ -35,10 +35,14 @@
 		<p>Dream Console is made by Dimm&nbsp;City.</p>
 		<p class="about-credit">
 			This work is based on
-			<a href="https://loottheroom.itch.io/wretched" target="_blank" rel="noopener noreferrer"
-				>The&nbsp;Wretched</a
+			<a
+				data-dc-focus="text"
+				href="https://loottheroom.itch.io/wretched"
+				target="_blank"
+				rel="noopener noreferrer">The&nbsp;Wretched</a
 			>, product of Chris Bissette and Loot The Room, and licensed under
 			<a
+				data-dc-focus="text"
 				href="https://creativecommons.org/licenses/by/3.0/"
 				target="_blank"
 				rel="noopener noreferrer">CC&nbsp;Attribution&nbsp;3.0&nbsp;Unported</a
@@ -95,11 +99,6 @@
 		color: var(--color-neon-cyan, #00ffff);
 		text-decoration: underline;
 		text-underline-offset: 3px;
-	}
-
-	.about-content a:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	.about-content .version-info {

@@ -80,11 +80,6 @@
 		color: #fff;
 	}
 
-	.back-link:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
-	}
-
 	.static-column {
 		margin-top: var(--space-lg);
 		padding: clamp(var(--space-lg), 4vw, var(--space-2xl));

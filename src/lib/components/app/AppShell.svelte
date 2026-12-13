@@ -79,24 +79,38 @@
 </svelte:head>
 <!-- The page's scroller (html and body never scroll: see styles.css). It is rendered here, not
      in app.html, so the app is the same in any site's document. -->
-<main>
-	<!-- Persistent DiceBox container that never unmounts, but can be hidden. While a roll is up
+<!-- The page scroller's focus host (Firefox makes a scroll container a Tab stop): its marks stand
+     3px inside the screen's edge, since nothing shows outside it -->
+<div class="page-frame" data-dc-focus="scroll">
+	<main>
+		<!-- Persistent DiceBox container that never unmounts, but can be hidden. While a roll is up
 	     it is on top of everything; then it sinks beneath the board (see the styles below). -->
-	<div
-		bind:this={diceContainer}
-		id="dice-roller-container"
-		class="dice-container"
-		class:hidden={!showDice}
-		class:rolling={diceRolling}
-		style:transform-origin={diceState.sinkOrigin}
-	></div>
+		<div
+			bind:this={diceContainer}
+			id="dice-roller-container"
+			class="dice-container"
+			class:hidden={!showDice}
+			class:rolling={diceRolling}
+			style:transform-origin={diceState.sinkOrigin}
+		></div>
 
-	<div class="page-content">
-		{@render children()}
-	</div>
-</main>
+		<div class="page-content">
+			{@render children()}
+		</div>
+	</main>
+</div>
 
 <style>
+	/* The page scroller's frame: the screen's size, so main (100dvh) fills it as before. Its
+	   marks stand 3px inside the screen: a negative edge pulls them in past the focus offset */
+	.page-frame {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		height: 100dvh;
+		--dc-focus-host-edge: calc(-1 * (var(--dc-focus-offset) + var(--dc-focus-width) + 3px));
+	}
+
 	/* Persistent DiceBox container: the whole screen is the throw area.
 	   - Rolling (.rolling): on top of every part of the game, header and HUD included (1000:
 	     over the page content at 1, under the menu at 1500 and the dialogs at 5000 and up,

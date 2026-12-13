@@ -348,13 +348,18 @@
 			style:right="{menuPosition.right}px"
 			transition:fade={menuFade()}
 		>
-			<button class="game-menu-item" onclick={fromMenu(onSettingsClick)}>
+			<button data-dc-focus class="game-menu-item" onclick={fromMenu(onSettingsClick)}>
 				{@render icon('settings')}<span>Settings</span>
 			</button>
-			<button class="game-menu-item" onclick={fromMenu(() => (showDiceThemePicker = true))}>
+			<button
+				data-dc-focus
+				class="game-menu-item"
+				onclick={fromMenu(() => (showDiceThemePicker = true))}
+			>
 				{@render icon('dice')}<span>Dice theme</span>
 			</button>
 			<button
+				data-dc-focus
 				class="game-menu-item toggle-item"
 				class:active={autoPlayEnabled}
 				onclick={toggleAutoPlay}
@@ -364,6 +369,7 @@
 				<span class="state" aria-hidden="true">{autoPlayEnabled ? 'On' : 'Off'}</span>
 			</button>
 			<button
+				data-dc-focus
 				class="game-menu-item toggle-item"
 				class:active={audioEnabled}
 				onclick={toggleAudio}
@@ -445,9 +451,9 @@
 		);
 		/* No backdrop-filter: Chromium paints it outside the clip-path (filled corners), and the
 		   blur re-ran every frame over a near-black table anyway */
-		box-shadow:
-			0 0 30px rgba(0, 238, 255, 0.5),
-			inset 0 0 30px rgba(255, 0, 255, 0.2);
+		/* Inner glow only: the clip-path hides an outer glow but for a cyan sliver along the
+		   straight edges, outside the border */
+		box-shadow: inset 0 0 30px rgba(255, 0, 255, 0.2);
 	}
 
 	/* Each side is one row of controls: the start group from the left, the end group from the
@@ -486,6 +492,12 @@
 			border-color 120ms ease-out;
 	}
 
+	/* Scoped so Game.svelte's button reset (.dc-game-container button: grey) does not win: the
+	   icons are the bar's cyan */
+	.player-round-bar .status-bar-button {
+		color: #00eeff;
+	}
+
 	.status-bar-button svg {
 		filter: drop-shadow(0 0 4px currentColor);
 	}
@@ -514,12 +526,6 @@
 		}
 	}
 
-	.status-bar-button:focus-visible,
-	.game-menu-item:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 1px;
-	}
-
 	/* On: filled, and the label says so in cyan (scoped like the light above, so a stuck touch
 	   :hover cannot clear the fill) */
 	.player-round-bar .toggle-button.active {
@@ -541,6 +547,42 @@
 
 	.toggle-button.active .btn-label {
 		color: #04121a;
+	}
+
+	/* Focus ("Brackets", the owner's choice for this bar): a lock-on [ ] either side of the
+	   icon, 10px tall, inside the button and clear of the label and of the frame's steps and
+	   bevels. The icon and label do not change. On an on toggle the brackets take its dark ink
+	   (14.8:1 on the cyan). These buttons are not focus.css hosts: no corner marks, no outline. */
+	.player-round-bar .status-bar-button:focus-visible {
+		position: relative;
+		outline: none;
+		/* The icon keeps the bar's cyan (Game.svelte's reset would turn it grey on focus) */
+		color: #00eeff;
+	}
+
+	.player-round-bar .toggle-button.active:focus-visible {
+		color: #04121a;
+	}
+
+	.player-round-bar .status-bar-button:focus-visible::after {
+		content: '';
+		position: absolute;
+		/* centred on the 20px icon (4px down the padding box): 6px out at each side */
+		top: 9px;
+		left: calc(50% - 16px);
+		width: 32px;
+		height: 10px;
+		box-sizing: border-box;
+		border: var(--dc-focus-width) solid var(--dc-focus);
+		/* keep the two ends: a 2px upright with 3px arms */
+		mask:
+			linear-gradient(#000 0 0) left / 5px 100% no-repeat,
+			linear-gradient(#000 0 0) right / 5px 100% no-repeat;
+		pointer-events: none;
+	}
+
+	.player-round-bar .toggle-button.active:focus-visible::after {
+		border-color: #04121a;
 	}
 
 	.info-segment {
@@ -606,7 +648,8 @@
 		position: fixed;
 		z-index: 1500;
 		min-width: 220px;
-		padding: 4px;
+		/* 8px: the items' focus marks (5px out) keep 3px from the panel's border */
+		padding: calc(var(--dc-focus-room) + 3px);
 		/* Opaque: nothing on the board (the step button's glow) shows through */
 		background: rgb(8, 12, 22);
 		border: 1px solid rgba(0, 255, 255, 0.5);
@@ -702,10 +745,37 @@
 			height: 22px;
 		}
 
+		/* Phones: the focus brackets centred on the 22px icon alone, 12px tall */
+		.player-round-bar .status-bar-button:focus-visible::after {
+			top: 15px;
+			left: calc(50% - 17px);
+			width: 34px;
+			height: 12px;
+		}
+
 		/* Scoped so a stuck touch :hover (Game.svelte's reset) cannot turn it back to white */
+		/* Lit: a ring round the icon, held inside the button so it clears the frame's step and
+		   bevel at the bar's end (the button's own border would cross them), and the focus
+		   brackets either side */
 		.player-round-bar .more-button.active {
+			position: relative;
 			color: var(--color-neon-cyan);
-			border-color: rgba(0, 255, 255, 0.5);
+		}
+
+		.player-round-bar .more-button.active::before {
+			content: '';
+			position: absolute;
+			inset: 12px 9px;
+			border: 1px solid rgba(0, 255, 255, 0.5);
+			/* Square, like the bar's other edges */
+			border-radius: 0;
+			pointer-events: none;
+		}
+
+		/* Focused, the brackets stand 3px outside the ring (they end 3px inside the button) */
+		.player-round-bar .more-button.active:focus-visible::after {
+			left: calc(50% - 20px);
+			width: 40px;
 		}
 
 		/* The round's label may be a little wider than its track; it stays centred on it */
@@ -717,6 +787,45 @@
 	@media (max-width: 600px) {
 		.game-title {
 			font-size: 0.875rem;
+		}
+	}
+
+	/* The visitor's own colours (Windows high contrast): the brackets paint in Highlight. An on
+	   toggle loses its cyan fill, so it (and the lit ⋯ on phones) fills with Highlight instead,
+	   and its brackets take HighlightText */
+	@media (forced-colors: active) {
+		.player-round-bar .status-bar-button:focus-visible::after {
+			forced-color-adjust: none;
+			border-color: Highlight;
+		}
+
+		.player-round-bar .toggle-button.active,
+		.player-round-bar .toggle-button.active .btn-label,
+		.player-round-bar .more-button.active {
+			forced-color-adjust: none;
+			background: Highlight;
+			border-color: Highlight;
+			color: HighlightText;
+		}
+
+		.player-round-bar .toggle-button.active .btn-label {
+			background: transparent;
+		}
+
+		.player-round-bar .toggle-button.active:focus-visible,
+		.player-round-bar .more-button.active:focus-visible {
+			color: HighlightText;
+		}
+
+		.player-round-bar .toggle-button.active:focus-visible::after,
+		.player-round-bar .more-button.active:focus-visible::after {
+			border-color: HighlightText;
+		}
+
+		/* The lit ⋯ ring, on the Highlight fill */
+		.player-round-bar .more-button.active::before {
+			forced-color-adjust: none;
+			border-color: HighlightText;
 		}
 	}
 
