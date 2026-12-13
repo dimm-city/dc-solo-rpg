@@ -32,13 +32,7 @@
 	$effect(() => () => clearTimeout(hitTimer));
 </script>
 
-<div
-	class="hud-cell stability tier-{tier}"
-	class:hit
-	data-tier={tier}
-	data-testid="hud-stability"
-	style="--hud-beat: {ANIMATION_DURATION.BEAT}ms"
->
+<div class="hud-cell stability tier-{tier}" class:hit data-tier={tier} data-testid="hud-stability">
 	<span class="tint" aria-hidden="true"></span>
 	<span class="flash" aria-hidden="true"></span>
 	<span class="hud-label" aria-hidden="true">Stability</span>
@@ -69,11 +63,11 @@
 		--bar-glow: rgba(0, 255, 136, 0.45);
 	}
 	.tier-caution {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0.06;
-		--value-color: #ffd700;
-		--label-color: #ffd700;
-		--bar-glow: rgba(255, 215, 0, 0.45);
+		--value-color: var(--dc-accent);
+		--label-color: var(--dc-accent);
+		--bar-glow: color-mix(in srgb, var(--dc-accent) 45%, transparent);
 	}
 	.tier-danger {
 		--tint-color: #ff8a3d;
@@ -83,11 +77,11 @@
 		--bar-glow: rgba(255, 138, 61, 0.5);
 	}
 	.tier-critical {
-		--tint-color: var(--color-danger);
+		--tint-color: var(--dc-danger);
 		--tint-alpha: 0.14;
-		--value-color: var(--color-danger);
-		--label-color: var(--color-danger);
-		--bar-glow: color-mix(in srgb, var(--color-danger) 60%, transparent);
+		--value-color: var(--dc-danger);
+		--label-color: var(--dc-danger);
+		--bar-glow: color-mix(in srgb, var(--dc-danger) 60%, transparent);
 	}
 
 	/* Critical: the tint breathes between .14 and .07 and the bar pulses (an alert loop, not
@@ -104,15 +98,15 @@
 		position: absolute;
 		inset: 0;
 		z-index: 0;
-		background: var(--color-danger);
+		background: var(--dc-danger);
 		opacity: 0;
 		pointer-events: none;
 	}
 	.hit .flash {
-		animation: stabilityFlash var(--hud-beat) var(--ease-enter, ease-out);
+		animation: stabilityFlash var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 	.hit .hud-readout {
-		animation: stabilityShake var(--hud-beat) var(--ease-enter, ease-out);
+		animation: stabilityShake var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 
 	@keyframes stabilityFlash {

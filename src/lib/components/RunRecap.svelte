@@ -62,7 +62,7 @@
 
 <style>
 	.run-recap {
-		--gap: var(--space-sm, 0.5rem);
+		--gap: var(--dc-space-sm);
 		width: 100%;
 		max-width: 880px;
 	}
@@ -87,7 +87,7 @@
 		flex-direction: column;
 		justify-content: space-between;
 		gap: 0.25rem;
-		padding: var(--space-sm, 0.5rem) var(--space-sm, 0.5rem);
+		padding: var(--dc-space-sm) var(--dc-space-sm);
 		border: 1px solid rgba(0, 255, 255, 0.25);
 		background: rgba(0, 0, 0, 0.35);
 		text-align: center;
@@ -99,10 +99,10 @@
 		--value-color: #00ff88;
 	}
 	.stat[data-key='stability'][data-tier='caution'] {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0.06;
-		--value-color: #ffd700;
-		--label-color: #ffd700;
+		--value-color: var(--dc-accent);
+		--label-color: var(--dc-accent);
 	}
 	.stat[data-key='stability'][data-tier='danger'] {
 		--tint-color: #ff8a3d;
@@ -111,15 +111,15 @@
 		--label-color: #ff8a3d;
 	}
 	.stat[data-key='stability'][data-tier='critical'] {
-		--tint-color: var(--color-danger);
+		--tint-color: var(--dc-danger);
 		--tint-alpha: 0.14;
-		--value-color: var(--color-danger);
-		--label-color: var(--color-danger);
+		--value-color: var(--dc-danger);
+		--label-color: var(--dc-danger);
 	}
 	.stat[data-key='kings'] {
-		--tint-color: var(--color-danger);
+		--tint-color: var(--dc-danger);
 		--value-color: #f2f4f8;
-		--label-color: var(--color-danger);
+		--label-color: var(--dc-danger);
 	}
 	/* As in the HUD, the label turns red with the first King */
 	.stat[data-key='kings'][data-count='0'] {
@@ -127,12 +127,12 @@
 	}
 	.stat[data-key='kings'][data-tier='urgent'] {
 		--tint-alpha: 0.16;
-		--value-color: var(--color-danger);
+		--value-color: var(--dc-danger);
 	}
 	.stat[data-key='aces'] {
-		--tint-color: #00ffff;
-		--value-color: #00ffff;
-		--label-color: #00ffff;
+		--tint-color: var(--dc-text-label);
+		--value-color: var(--dc-text-label);
+		--label-color: var(--dc-text-label);
 	}
 	.stat[data-key='aces'][data-tier='none'] {
 		--value-color: #f2f4f8;
@@ -151,15 +151,15 @@
 		--tint-alpha: 0.12;
 	}
 	.stat[data-key='aces'][data-tier='final'] {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0.12;
-		--value-color: #ffd700;
-		--label-color: #ffd700;
+		--value-color: var(--dc-accent);
+		--label-color: var(--dc-accent);
 	}
 	.stat[data-key='tokens'] {
-		--tint-color: #ffd700;
-		--value-color: #ffd700;
-		--label-color: #ffd700;
+		--tint-color: var(--dc-accent);
+		--value-color: var(--dc-accent);
+		--label-color: var(--dc-accent);
 	}
 	.stat[data-key='tokens'][data-tier='half'] {
 		--tint-alpha: 0.06;
@@ -179,7 +179,7 @@
 	/* Never unlocked: the HUD's locked look, dimmed, no tint or glow, a padlock beside it */
 	.stat[data-key='tokens'][data-tier='locked'] {
 		--tint-alpha: 0;
-		--value-color: rgba(255, 255, 255, 0.6);
+		--value-color: var(--dc-text-muted);
 		--label-color: rgba(255, 255, 255, 0.72);
 		--max-color: rgba(255, 255, 255, 0.5);
 	}
@@ -207,7 +207,7 @@
 	}
 
 	dt {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.3;
@@ -235,7 +235,7 @@
 	.led-field {
 		position: relative;
 		display: inline-block;
-		font-family: var(--font-led, var(--font-mono, monospace));
+		font-family: var(--dcg-font-led);
 		font-weight: 700;
 		line-height: 1;
 	}
@@ -254,11 +254,11 @@
 
 	/* The max: 0.6 of the value (never under 12px), without the glow */
 	.max {
-		font-family: var(--font-led, var(--font-mono, monospace));
+		font-family: var(--dcg-font-led);
 		font-weight: 700;
 		font-size: max(12px, 0.6em);
 		line-height: 1;
-		color: var(--max-color, rgba(255, 255, 255, 0.6));
+		color: var(--max-color, var(--dc-text-muted));
 	}
 
 	/* The padlock hangs right of the count, so the count stays centred with the other tiles' */
@@ -269,7 +269,7 @@
 		width: max(12px, 0.6em);
 		height: max(12px, 0.6em);
 		transform: translateY(-50%);
-		color: rgba(255, 255, 255, 0.6);
+		color: var(--dc-text-muted);
 	}
 
 	/* A max led by a 1 closes up to its slash, as in the HUD (the shared --led-lead-one) */
@@ -279,10 +279,10 @@
 
 	.slash {
 		margin-inline: 1px;
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-size: calc(max(12px, 0.6em) * 1.25);
 		line-height: 0;
-		color: var(--max-color, rgba(255, 255, 255, 0.6));
+		color: var(--max-color, var(--dc-text-muted));
 	}
 
 	.sr-only {

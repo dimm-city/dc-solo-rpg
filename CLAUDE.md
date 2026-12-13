@@ -535,18 +535,18 @@ describe('My Feature', () => {
 `animationTokensCss()` renders the same values as custom properties on `:root` (from
 `src/lib/components/app/AppShell.svelte`); `styles.css` defines no motion numbers of its own.
 
-| JS (`ANIMATION_DURATION`) | CSS                    | Value   | Use                                 |
-| ------------------------- | ---------------------- | ------- | ----------------------------------- |
-| `STATE` (= `FAST`)        | `--dur-state`          | 120ms   | Hover, press, chip or label change  |
-| `ENTER` (= `NORMAL`)      | `--dur-enter`          | 200ms   | Enter/exit, screen and page swaps   |
-| `OVERLAY` (= `SLOW`)      | `--dur-overlay`        | 300ms   | A dialog or overlay opening         |
-| `BEAT`                    | `--dur-beat`           | 400ms   | A held moment (King ignite, unlock) |
-| `SEQUENCE_MAX`            | `--dur-sequence-max`   | 1.5s    | Longest staged sequence             |
-| `AMBIENT`, `AMBIENT_SLOW` | `--dur-ambient(-slow)` | 4s / 8s | The only ambient loop periods       |
-| `RESULT_HOLD`             | (none)                 | 2s      | A result holds, then moves on       |
-| `DEAL_HOLD`, `DEAL_BEAT`  | (none)                 | 3s / 1s | Task roll result to the first card  |
-| `DICE_SINK`               | `--dur-dice-sink`      | 800ms   | Landed dice sink and fade (in-out)  |
-| `DRAW_PAUSE`              | (none)                 | 100ms   | Gap before the next card is drawn   |
+| JS (`ANIMATION_DURATION`) | CSS                  | Value   | Use                                 |
+| ------------------------- | -------------------- | ------- | ----------------------------------- |
+| `STATE` (= `FAST`)        | `--dc-dur-state`     | 120ms   | Hover, press, chip or label change  |
+| `ENTER` (= `NORMAL`)      | `--dc-dur-enter`     | 200ms   | Enter/exit, screen and page swaps   |
+| `OVERLAY` (= `SLOW`)      | `--dc-dur-overlay`   | 300ms   | A dialog or overlay opening         |
+| `BEAT`                    | `--dc-dur-beat`      | 400ms   | A held moment (King ignite, unlock) |
+| `SEQUENCE_MAX`            | `--dur-sequence-max` | 1.5s    | Longest staged sequence             |
+| `AMBIENT`, `AMBIENT_SLOW` | `--dur-ambient`      | 4s / 8s | The only ambient loop periods       |
+| `RESULT_HOLD`             | (none)               | 2s      | A result holds, then moves on       |
+| `DEAL_HOLD`, `DEAL_BEAT`  | (none)               | 3s / 1s | Task roll result to the first card  |
+| `DICE_SINK`               | `--dur-dice-sink`    | 800ms   | Landed dice sink and fade (in-out)  |
+| `DRAW_PAUSE`              | (none)               | 100ms   | Gap before the next card is drawn   |
 
 ```javascript
 import { ANIMATION_DURATION, ANIMATION_EASING, Z_INDEX } from '#lib/constants/animations.js';
@@ -555,10 +555,10 @@ in:fade={{ duration: ANIMATION_DURATION.ENTER }} // 200ms
 ```
 
 ```css
-transition: transform var(--dur-state) var(--ease-enter); /* 120ms state change */
+transition: transform var(--dc-dur-state) var(--dc-ease-enter); /* 120ms state change */
 ```
 
-- **Easing**: `--ease-enter` (cubic out) for entering, `--ease-exit` (cubic in) for leaving;
+- **Easing**: `--dc-ease-enter` (cubic out) for entering, `--dc-ease-exit` (cubic in) for leaving;
   `ANIMATION_EASING` keeps MECHANICAL, EASE_OUT, CUBIC_OUT, CUBIC_IN, QUINT_OUT
 - **Distance**: an entering element rises at most 8px (`--rise-enter`)
 - **Loops**: at most one ambient loop per screen (the `NeuralBackground` motes), paused under

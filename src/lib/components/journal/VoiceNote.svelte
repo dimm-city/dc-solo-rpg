@@ -213,18 +213,18 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		gap: var(--space-xs, 0.25rem);
+		gap: var(--dc-space-xs);
 	}
 
 	.vn-btn {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-sm, 0.5rem);
+		gap: var(--dc-space-sm);
 		min-width: 44px;
 		min-height: 44px;
-		padding: 0 var(--space-md, 1rem);
-		font-family: var(--font-body);
+		padding: 0 var(--dc-space-md);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -246,8 +246,8 @@
 
 	.vn-btn:hover:not(:disabled),
 	.vn-btn:focus-visible {
-		color: var(--color-neon-cyan, #0ff);
-		border-color: var(--color-neon-cyan, #0ff);
+		color: var(--dc-link);
+		border-color: var(--dc-link);
 	}
 
 	.vn-btn:focus-visible {
@@ -268,7 +268,7 @@
 	.vn-btn.recording,
 	.vn-btn.recording:hover {
 		color: var(--dc-danger);
-		border-color: var(--color-danger);
+		border-color: var(--dc-danger);
 	}
 
 	.time {
@@ -284,7 +284,7 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: var(--color-danger);
+		background: var(--dc-danger);
 		animation: rec-pulse 1s ease-in-out 2;
 	}
 
@@ -297,16 +297,16 @@
 	.vn-error {
 		position: absolute;
 		left: 0;
-		bottom: calc(100% + var(--space-xs, 0.25rem));
+		bottom: calc(100% + var(--dc-space-xs));
 		width: max-content;
 		max-width: min(80vw, 28rem);
 		margin: 0;
-		padding: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
-		font-family: var(--font-body);
+		padding: var(--dc-space-xs) var(--dc-space-sm);
+		font-family: var(--dc-font-body);
 		font-size: 0.8125rem;
 		color: var(--dc-danger);
 		background: rgba(40, 6, 14, 0.95);
-		border: 1px solid var(--color-danger);
+		border: 1px solid var(--dc-danger);
 	}
 
 	.phone-only {
@@ -324,7 +324,7 @@
 		}
 
 		.vn-btn {
-			padding: 0 var(--space-sm, 0.5rem);
+			padding: 0 var(--dc-space-sm);
 		}
 	}
 

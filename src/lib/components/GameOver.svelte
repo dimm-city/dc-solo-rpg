@@ -152,14 +152,14 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-sm, 0.5rem);
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		gap: var(--dc-space-sm);
+		font-family: var(--dcg-font-mono);
 		font-variant-numeric: tabular-nums;
-		color: var(--color-danger);
+		color: var(--dc-danger);
 	}
 
 	.drain-label {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.12em;
@@ -181,7 +181,7 @@
 	.drain-fill {
 		display: block;
 		height: 100%;
-		background: var(--color-danger);
+		background: var(--dc-danger);
 		transform-origin: left;
 	}
 
@@ -190,19 +190,19 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-lg, 1.5rem);
+		gap: var(--dc-space-lg);
 		width: 100%;
 		max-width: 880px;
 		box-sizing: border-box;
 		/* No safe-area term: the library Overlay already pads by the insets, so with a landscape
 		   notch this sits 16px inside it (visual-layout-s-14) */
-		padding: var(--space-xl, 2rem) var(--space-md, 1rem);
+		padding: var(--dc-space-xl) var(--dc-space-md);
 	}
 
 	/* The title arrives as one word: 400ms fade plus an 8px rise */
 	.game-over-title {
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-weight: normal;
 		font-size: clamp(2rem, 9vw, 4rem);
 		line-height: 1.1;
@@ -257,7 +257,7 @@
 
 	.game-over-message p {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1.125rem;
 		line-height: 1.55;
 		color: var(--dc-text-body);
@@ -265,10 +265,10 @@
 	}
 
 	.game-over-message .cause {
-		margin-top: var(--space-sm, 0.5rem);
+		margin-top: var(--dc-space-sm);
 		font-size: 1rem;
 		font-weight: 600;
-		color: var(--color-danger);
+		color: var(--dc-danger);
 	}
 
 	/* A win has a cause line too (the fourth Ace, the last Token): the victory accent, not red */
@@ -280,7 +280,7 @@
 		margin: 0;
 		max-width: 34rem;
 		text-align: center;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-style: italic;
 		line-height: 1.6;
@@ -290,16 +290,16 @@
 
 	@media (max-width: 600px) {
 		.game-over-content {
-			gap: var(--space-md, 1rem);
-			padding: var(--space-lg, 1.5rem) var(--space-md, 1rem);
+			gap: var(--dc-space-md);
+			padding: var(--dc-space-lg) var(--dc-space-md);
 		}
 	}
 
 	/* Landscape phones: everything shrinks a step so the button stays in reach */
 	@media (max-height: 500px) {
 		.game-over-content {
-			gap: var(--space-sm, 0.5rem);
-			padding: var(--space-md, 1rem);
+			gap: var(--dc-space-sm);
+			padding: var(--dc-space-md);
 		}
 
 		.game-over-title {

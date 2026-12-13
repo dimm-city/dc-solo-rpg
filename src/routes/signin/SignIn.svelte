@@ -64,14 +64,14 @@
 		align-items: center;
 		justify-content: center;
 		min-height: 100vh;
-		padding: var(--space-xl);
+		padding: var(--dc-space-xl);
 	}
 
 	.signin-content {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-2xl);
+		gap: var(--dc-space-2xl);
 		max-width: 500px;
 		width: 100%;
 		animation: fadeInUp 0.6s ease-out;
@@ -92,7 +92,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		text-align: center;
 	}
 
@@ -115,18 +115,18 @@
 	}
 
 	.app-title {
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-size: clamp(2rem, 4vw, 3rem);
 		font-weight: 400;
-		color: var(--color-brand-yellow);
+		color: var(--dc-accent);
 		text-transform: uppercase;
 		letter-spacing: var(--letter-spacing-wider);
 		margin: 0;
 	}
 
 	.tagline {
-		font-size: var(--text-lg);
-		color: var(--color-neon-cyan);
+		font-size: var(--dc-size-4);
+		color: var(--dc-link);
 		margin: 0;
 	}
 
@@ -136,7 +136,7 @@
 		-webkit-backdrop-filter: blur(16px);
 		border: 2px solid rgba(0, 255, 255, 0.3);
 		border-radius: var(--solo-default-border-radius);
-		padding: var(--space-2xl);
+		padding: var(--dc-space-2xl);
 		box-shadow:
 			0 0 30px rgba(0, 255, 255, 0.2),
 			inset 0 0 30px rgba(0, 255, 255, 0.05);
@@ -146,35 +146,35 @@
 
 	/* Small title and button: Inter 600 uppercase (the display face is for 28px and up) */
 	.signin-card h2 {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		font-size: var(--text-xl);
-		color: var(--color-neon-cyan);
-		margin: 0 0 var(--space-md) 0;
+		color: var(--dc-link);
+		margin: 0 0 var(--dc-space-md) 0;
 	}
 
 	.subtitle {
-		font-size: var(--text-base);
+		font-size: var(--dc-size-3);
 		color: rgba(255, 255, 255, 0.8);
 		line-height: var(--line-height-relaxed);
-		margin: 0 0 var(--space-xl) 0;
+		margin: 0 0 var(--dc-space-xl) 0;
 	}
 
 	.google-signin-btn {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		width: 100%;
-		padding: var(--space-md) var(--space-xl);
+		padding: var(--dc-space-md) var(--dc-space-xl);
 		background: white;
 		color: #1f1f1f;
 		border: none;
 		border-radius: 8px;
-		font-family: var(--font-body);
-		font-size: var(--text-base);
+		font-family: var(--dc-font-body);
+		font-size: var(--dc-size-3);
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -199,15 +199,15 @@
 	}
 
 	.privacy-notice {
-		margin-top: var(--space-lg);
-		font-size: var(--text-xs);
+		margin-top: var(--dc-space-lg);
+		font-size: var(--dc-size-1);
 		color: rgba(255, 255, 255, 0.6);
 		line-height: var(--line-height-relaxed);
 	}
 
 	@media (max-width: 600px) {
 		.signin-container {
-			padding: var(--space-lg);
+			padding: var(--dc-space-lg);
 		}
 
 		.logo-dice {
@@ -219,15 +219,15 @@
 		}
 
 		.signin-card {
-			padding: var(--space-xl);
+			padding: var(--dc-space-xl);
 		}
 
 		.signin-card h2 {
-			font-size: var(--text-lg);
+			font-size: var(--dc-size-4);
 		}
 
 		.subtitle {
-			font-size: var(--text-sm);
+			font-size: var(--dc-size-2);
 		}
 	}
 

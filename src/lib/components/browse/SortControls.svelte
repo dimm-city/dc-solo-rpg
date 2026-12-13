@@ -33,7 +33,7 @@
 	/* Overrides the global uppercase label style: this is a control label, not a heading */
 	.sort-controls label {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0;
@@ -57,7 +57,7 @@
 		border-radius: 4px;
 		box-shadow: none;
 		color: #fff;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		cursor: pointer;
 	}
@@ -69,7 +69,7 @@
 	.sort-controls select:focus-visible {
 		outline: 2px solid var(--dc-focus);
 		outline-offset: 2px;
-		border-color: var(--color-neon-cyan);
+		border-color: var(--dc-link);
 	}
 
 	.sort-controls option {

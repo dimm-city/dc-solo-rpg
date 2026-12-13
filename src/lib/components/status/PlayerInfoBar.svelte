@@ -411,18 +411,18 @@
 	.player-round-bar {
 		/* The inset from either end, and each side's width: the wider group's (ROUND, DICE,
 		   AUTO-PLAY, READ ALOUD), so the title is centred on the bar */
-		--hdr-inset: var(--space-md);
+		--hdr-inset: var(--dc-space-md);
 		--hdr-side: 18rem;
 
 		display: grid;
 		grid-template-columns: var(--hdr-side) minmax(0, 1fr) var(--hdr-side);
 		align-items: center;
-		column-gap: var(--space-sm);
+		column-gap: var(--dc-space-sm);
 		/* From 1024px the bar is as wide as the HUD under it, edge for edge */
 		max-width: 960px;
 		margin-inline: auto;
 		min-height: 52px;
-		padding: 4px var(--hdr-inset);
+		padding: var(--dc-space-xs) var(--hdr-inset);
 		box-sizing: border-box;
 		position: relative;
 		/* The frame layer stays behind the controls, inside the bar */
@@ -432,10 +432,7 @@
 	/* The frame: its own layer, so it can be mirrored without touching the controls */
 	.bar-frame {
 		--aug-border-all: 2px;
-		--aug-border-bg: var(
-			--frame-border,
-			linear-gradient(135deg, var(--color-neon-cyan), var(--color-cyber-magenta))
-		);
+		--aug-border-bg: var(--dcg-frame-border);
 		/* Two 9px top steps (18px) mirror the 18px bottom bevels: the side points sit on the
 		   centre line, where the controls are */
 		--aug-tl: 9px;
@@ -484,7 +481,7 @@
 		box-sizing: border-box;
 		min-width: 44px;
 		min-height: 44px;
-		padding: 2px 4px;
+		padding: 2px var(--dc-space-xs);
 		background: transparent;
 		border: 1px solid transparent;
 		border-radius: 4px;
@@ -534,8 +531,8 @@
 	   :hover cannot clear the fill) */
 	.player-round-bar .toggle-button.active {
 		color: #04121a;
-		background: var(--color-neon-cyan);
-		border-color: var(--color-neon-cyan);
+		background: var(--dc-link);
+		border-color: var(--dc-link);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -597,12 +594,12 @@
 		flex: none;
 		min-width: 56px;
 		max-width: 7rem;
-		padding-inline: 4px;
+		padding-inline: var(--dc-space-xs);
 		text-transform: uppercase;
 	}
 
 	.info-segment .label {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1;
@@ -616,7 +613,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.15;
@@ -634,7 +631,7 @@
 		min-width: 0;
 		overflow: hidden;
 		text-wrap: balance;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;
@@ -672,7 +669,7 @@
 		border: none;
 		border-radius: 4px;
 		color: #e2e9f2;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -683,7 +680,7 @@
 
 	.game-menu-item svg {
 		flex-shrink: 0;
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -694,7 +691,7 @@
 
 	.toggle-item .state {
 		margin-left: auto;
-		padding: 2px 8px;
+		padding: 2px var(--dc-space-sm);
 		border: 1px solid #6a87a3;
 		border-radius: 3px;
 		font-size: 0.75rem;
@@ -702,8 +699,8 @@
 	}
 
 	.toggle-item.active .state {
-		background: var(--color-neon-cyan);
-		border-color: var(--color-neon-cyan);
+		background: var(--dc-link);
+		border-color: var(--dc-link);
 		color: #04121a;
 	}
 
@@ -720,7 +717,7 @@
 	/* Tablets and landscape phones: the sides at the end group's own width */
 	@container bar (max-width: 62.9375rem) {
 		.player-round-bar {
-			--hdr-inset: var(--space-sm);
+			--hdr-inset: var(--dc-space-sm);
 			--hdr-side: 17.25rem;
 		}
 	}
@@ -728,7 +725,7 @@
 	/* Phones: Exit and Help | the title | the round and one menu for the rest */
 	@container bar (max-width: 44rem) {
 		.player-round-bar {
-			--hdr-inset: var(--space-sm);
+			--hdr-inset: var(--dc-space-sm);
 			--hdr-side: calc(2 * 44px + 2px);
 			min-height: 48px;
 			padding-block: 2px;
@@ -773,7 +770,7 @@
 		   brackets either side */
 		.player-round-bar .more-button.active {
 			position: relative;
-			color: var(--color-neon-cyan);
+			color: var(--dc-link);
 		}
 
 		.player-round-bar .more-button.active::before {
@@ -824,7 +821,7 @@
 		/* One line, so the taller bar still leaves the panel room for its text */
 		.game-title {
 			grid-area: 2 / 1 / 3 / -1;
-			padding-block-end: 4px;
+			padding-block-end: var(--dc-space-xs);
 			/* The ellipsis clears the bar's cut corner */
 			padding-inline: 0.375rem;
 			-webkit-line-clamp: 1;

@@ -235,7 +235,7 @@
 	}
 
 	.segment.selected {
-		background: var(--color-neon-cyan, #00ffff);
+		background: var(--dc-link);
 		color: #04121a;
 	}
 
@@ -265,8 +265,8 @@
 		align-self: center;
 		width: 8px;
 		height: 8px;
-		border-right: 2px solid var(--color-neon-cyan, #00ffff);
-		border-bottom: 2px solid var(--color-neon-cyan, #00ffff);
+		border-right: 2px solid var(--dc-link);
+		border-bottom: 2px solid var(--dc-link);
 		transform: rotate(-45deg);
 		transition: transform 120ms ease-out;
 	}
@@ -277,11 +277,11 @@
 
 	/* A section heading, like .cm-section-title */
 	.advanced-title {
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.25;
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 	}
 
 	.advanced-desc {

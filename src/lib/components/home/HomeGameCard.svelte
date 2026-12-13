@@ -200,19 +200,19 @@
 
 	/* Rotating frame gradients (one per card, five variants) */
 	.game-card-1 {
-		--aug-border-bg: linear-gradient(135deg, var(--color-neon-cyan), var(--color-cyber-magenta));
+		--aug-border-bg: linear-gradient(135deg, var(--dc-link), var(--dc-accent-alt));
 	}
 	.game-card-2 {
-		--aug-border-bg: linear-gradient(135deg, var(--color-cyber-magenta), var(--color-brand-yellow));
+		--aug-border-bg: linear-gradient(135deg, var(--dc-accent-alt), var(--dc-accent));
 	}
 	.game-card-3 {
-		--aug-border-bg: linear-gradient(135deg, var(--color-brand-yellow), var(--color-neon-cyan));
+		--aug-border-bg: linear-gradient(135deg, var(--dc-accent), var(--dc-link));
 	}
 	.game-card-4 {
-		--aug-border-bg: linear-gradient(135deg, var(--color-neon-cyan), var(--color-brand-yellow));
+		--aug-border-bg: linear-gradient(135deg, var(--dc-link), var(--dc-accent));
 	}
 	.game-card-5 {
-		--aug-border-bg: linear-gradient(135deg, var(--color-cyber-magenta), var(--color-neon-cyan));
+		--aug-border-bg: linear-gradient(135deg, var(--dc-accent-alt), var(--dc-link));
 	}
 
 	/* 16:9 key-art band, full bleed under the clipped frame */
@@ -231,14 +231,14 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: subgrid;
-		row-gap: var(--space-sm);
-		padding: var(--space-lg);
+		row-gap: var(--dc-space-sm);
+		padding: var(--dc-space-lg);
 	}
 
 	/* Display face at 28px */
 	.game-card-title {
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--dc-font-title);
 		font-size: 1.75rem;
 		font-weight: 400;
 		line-height: 1.15;
@@ -248,13 +248,13 @@
 		text-wrap: balance;
 		/* A word wider than the card breaks rather than being cut at the frame (320px, 200% text) */
 		overflow-wrap: break-word;
-		color: var(--color-brand-yellow);
+		color: var(--dc-accent);
 		text-shadow: none;
 	}
 
 	.game-subtitle {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		line-height: 1.5;
 		text-wrap: balance;
@@ -264,9 +264,9 @@
 	.game-meta {
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm);
+		gap: var(--dc-space-sm);
 		margin: 0;
-		font-family: var(--font-mono);
+		font-family: var(--dcg-font-mono);
 		font-size: 0.75rem;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -275,9 +275,9 @@
 
 	.custom-badge {
 		padding: 2px 8px;
-		border: 1px solid var(--color-cyber-magenta);
+		border: 1px solid var(--dc-accent-alt);
 		border-radius: 3px;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -298,10 +298,10 @@
 	   Continue) sits on the same line */
 	.card-actions {
 		align-self: start;
-		padding-top: var(--space-md);
+		padding-top: var(--dc-space-md);
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
+		gap: var(--dc-space-sm);
 	}
 
 	/* Continue's second line: where the save stands, in sentence case, in the button's own
@@ -346,7 +346,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 	}
 
 	.new-game-slot {
@@ -356,10 +356,10 @@
 
 	.text-link {
 		min-height: 44px;
-		padding: 0 var(--space-xs);
+		padding: 0 var(--dc-space-xs);
 		background: none;
 		border: none;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 400;
 		color: var(--dc-danger);
@@ -369,15 +369,15 @@
 	}
 
 	.text-link:hover {
-		color: var(--color-danger);
+		color: var(--dc-danger);
 	}
 
 	/* 6px further in than the card's spacing, so its focus marks stand clear of the frame's cut
 	   corner (14px chamfer, 2px border) */
 	.remove-custom-btn {
 		position: absolute;
-		top: calc(var(--space-sm) + 6px);
-		right: calc(var(--space-sm) + 6px);
+		top: calc(var(--dc-space-sm) + 6px);
+		right: calc(var(--dc-space-sm) + 6px);
 		z-index: 2;
 		display: flex;
 		align-items: center;
@@ -386,7 +386,7 @@
 		height: 44px;
 		padding: 0;
 		background: rgba(5, 7, 13, 0.82);
-		border: 1px solid color-mix(in srgb, var(--color-danger) 70%, transparent);
+		border: 1px solid color-mix(in srgb, var(--dc-danger) 70%, transparent);
 		border-radius: 50%;
 		color: var(--dc-danger);
 		cursor: pointer;
@@ -394,7 +394,7 @@
 	}
 
 	.remove-custom-btn:hover {
-		background: color-mix(in srgb, var(--color-danger) 20%, transparent);
+		background: color-mix(in srgb, var(--dc-danger) 20%, transparent);
 	}
 
 	/* Short desktop windows (1280x720): a wider, shorter band, so Play sits clear of the fold */
@@ -410,7 +410,7 @@
 		}
 
 		.card-body {
-			padding: var(--space-md) var(--space-md) var(--space-lg);
+			padding: var(--dc-space-md) var(--dc-space-md) var(--dc-space-lg);
 		}
 	}
 

@@ -423,21 +423,18 @@
 			'main main'
 			'timer timer'
 			'voice actions';
-		column-gap: var(--space-md);
+		column-gap: var(--dc-space-md);
 		/* 46rem of content plus 32px sides (8px grid: 32px sides, 24px top/bottom) */
-		width: min(calc(46rem + 2 * var(--space-xl)), 92vw);
+		width: min(calc(46rem + 2 * var(--dc-space-xl)), 92vw);
 		height: min(88dvh, 100%);
 		box-sizing: border-box;
-		padding: var(--space-lg) var(--space-xl);
+		padding: var(--dc-space-lg) var(--dc-space-xl);
 		overflow: hidden;
 		background: rgba(8, 10, 18, 0.97);
 
 		/* Theme frame instead of the default white border */
 		--aug-border-all: 2px;
-		--aug-border-bg: var(
-			--frame-border,
-			linear-gradient(135deg, var(--color-neon-cyan, #0ff), var(--color-cyber-magenta, #f0f))
-		);
+		--aug-border-bg: var(--dcg-frame-border);
 		--aug-tl: 16px;
 		--aug-tr: 16px;
 		--aug-br: 16px;
@@ -446,7 +443,7 @@
 
 	/* The ending: the frame takes the ending's colour */
 	.journal-sheet.final {
-		--aug-border-bg: linear-gradient(135deg, #ff2a6d, var(--color-cyber-magenta, #f0f));
+		--aug-border-bg: linear-gradient(135deg, #ff2a6d, var(--dc-accent-alt));
 	}
 
 	.journal-sheet.final.won {
@@ -460,9 +457,9 @@
 		flex-wrap: wrap;
 		align-items: flex-end;
 		justify-content: space-between;
-		gap: var(--space-xs) var(--space-md);
-		margin-bottom: var(--space-md);
-		padding-bottom: var(--space-md);
+		gap: var(--dc-space-xs) var(--dc-space-md);
+		margin-bottom: var(--dc-space-md);
+		padding-bottom: var(--dc-space-md);
 		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 	}
 
@@ -475,7 +472,7 @@
 	.sheet-label,
 	.section-label {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.4;
@@ -486,24 +483,24 @@
 	}
 
 	.sheet-label {
-		color: var(--color-neon-cyan, #0ff);
+		color: var(--dc-link);
 	}
 
 	/* Display face only at 28px and up */
 	.sheet-title {
 		margin: 0;
-		font-family: var(--font-display, inherit);
+		font-family: var(--dc-font-title);
 		font-size: 2rem;
 		font-weight: normal;
 		line-height: 1.1;
 		letter-spacing: 0.04em;
 		white-space: nowrap;
-		color: var(--color-brand-yellow, #ffe400);
+		color: var(--dc-accent);
 	}
 
 	.status-line {
 		margin: 0;
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-variant-numeric: tabular-nums;
 		font-size: 0.875rem;
 		letter-spacing: 0.05em;
@@ -516,23 +513,23 @@
 	}
 
 	.section-label {
-		margin-bottom: var(--space-xs);
+		margin-bottom: var(--dc-space-xs);
 	}
 
 	/* Phones, final log: a two-way switch, Timeline / Your entry, each view the whole sheet */
 	.view-switch {
 		grid-area: switch;
 		display: flex;
-		margin-bottom: var(--space-md);
+		margin-bottom: var(--dc-space-md);
 		border: 1px solid rgba(255, 255, 255, 0.35);
 		border-radius: 4px;
 	}
 
 	.view-tab {
 		flex: 1 1 0;
-		min-height: 44px;
-		padding: 0 var(--space-sm);
-		font-family: var(--font-body);
+		min-height: var(--dc-target-min);
+		padding: 0 var(--dc-space-sm);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -542,8 +539,8 @@
 		border: none;
 		cursor: pointer;
 		transition:
-			color var(--dur-state, 120ms) ease-out,
-			background-color var(--dur-state, 120ms) ease-out;
+			color var(--dc-dur-state) ease-out,
+			background-color var(--dc-dur-state) ease-out;
 	}
 
 	.view-tab + .view-tab {
@@ -551,7 +548,7 @@
 	}
 
 	.view-tab[aria-pressed='true'] {
-		color: var(--color-neon-cyan, #0ff);
+		color: var(--dc-link);
 		background: rgba(0, 255, 255, 0.12);
 	}
 
@@ -564,7 +561,7 @@
 	   decision). A typical round (up to 6 cards) fits; past that the list scrolls. */
 	.round-log {
 		grid-area: log;
-		margin-bottom: var(--space-md);
+		margin-bottom: var(--dc-space-md);
 	}
 
 	.round-scroll {
@@ -588,15 +585,15 @@
 	/* The card story's "more below" chevron, at the list's bottom-right corner; opacity only */
 	.more-cue {
 		position: absolute;
-		right: var(--space-xs);
+		right: var(--dc-space-xs);
 		bottom: 2px;
 		display: grid;
 		place-items: center;
 		width: 24px;
 		height: 24px;
-		color: var(--color-neon-cyan, #0ff);
+		color: var(--dc-link);
 		opacity: 0;
-		transition: opacity var(--dur-enter, 200ms) ease-out;
+		transition: opacity var(--dc-dur-enter) ease-out;
 		pointer-events: none;
 	}
 
@@ -615,8 +612,8 @@
 	.round-list li {
 		display: flex;
 		align-items: baseline;
-		gap: var(--space-sm);
-		padding: var(--space-sm) var(--space-md);
+		gap: var(--dc-space-sm);
+		padding: var(--dc-space-sm) var(--dc-space-md);
 		font-size: 1rem;
 		line-height: 1.45;
 		color: rgba(255, 255, 255, 0.92);
@@ -634,19 +631,19 @@
 		--round-accent: #00ff88;
 	}
 	.round-list li[data-type='narrative'] {
-		--round-accent: var(--color-neon-cyan, #0ff);
+		--round-accent: var(--dc-link);
 	}
 	.round-list li[data-type='primary-success'] {
-		--round-accent: var(--color-brand-yellow, #ffe400);
+		--round-accent: var(--dc-accent);
 	}
 	.round-list li[data-type='failure-counter'] {
-		--round-accent: var(--color-danger);
+		--round-accent: var(--dc-danger);
 	}
 
 	.round-card {
 		flex: none;
 		min-width: 2.5rem;
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-variant-numeric: tabular-nums;
 		color: var(--round-accent, rgba(255, 255, 255, 0.7));
 	}
@@ -681,7 +678,7 @@
 		min-height: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding-right: var(--space-xs);
+		padding-right: var(--dc-space-xs);
 	}
 
 	/* Rows past an edge fade out there: 40px at the bottom, as the round list's, with the
@@ -728,29 +725,27 @@
 		margin: 0;
 		box-sizing: border-box;
 		resize: none;
-		font-family: var(--font-body);
-		font-size: 1.125rem;
-		line-height: 1.6;
-		padding: var(--space-md) var(--space-lg);
-		color: var(--color-text-primary, #fff);
+		font: var(--dc-type-lead);
+		padding: var(--dc-space-md) var(--dc-space-lg);
+		color: var(--dc-text-body);
 		background: rgba(0, 0, 0, 0.45);
-		border: 1px solid rgba(217, 70, 239, 0.7);
+		border: 1px solid color-mix(in srgb, var(--dc-accent-alt) 70%, transparent);
 		cursor: text;
 		transition:
-			border-color 200ms cubic-bezier(0.4, 0, 0.6, 1),
-			box-shadow 200ms cubic-bezier(0.4, 0, 0.6, 1),
-			background 200ms cubic-bezier(0.4, 0, 0.6, 1),
-			opacity 200ms ease-out;
+			border-color var(--dc-dur-enter) cubic-bezier(0.4, 0, 0.6, 1),
+			box-shadow var(--dc-dur-enter) cubic-bezier(0.4, 0, 0.6, 1),
+			background var(--dc-dur-enter) cubic-bezier(0.4, 0, 0.6, 1),
+			opacity var(--dc-dur-enter) ease-out;
 	}
 
 	textarea:hover {
-		border-color: rgba(217, 70, 239, 0.7);
+		border-color: color-mix(in srgb, var(--dc-accent-alt) 70%, transparent);
 		box-shadow: none;
 	}
 
 	textarea:focus {
 		outline: none;
-		border-color: var(--color-neon-cyan, #0ff);
+		border-color: var(--dc-link);
 		background: rgba(0, 0, 0, 0.6);
 		box-shadow:
 			0 0 15px rgba(0, 255, 255, 0.3),
@@ -764,7 +759,7 @@
 	}
 
 	textarea::placeholder {
-		color: rgba(255, 255, 255, 0.6);
+		color: var(--dc-text-muted);
 	}
 
 	/* The saved beat: what you wrote steps back while the confirmation takes the button's place */
@@ -783,20 +778,20 @@
 		flex-direction: column;
 		/* Safe: a long entry starts at the top and scrolls, so the signature is never cut off */
 		justify-content: safe center;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		outline: none;
 	}
 
 	.epitaph blockquote {
 		margin: 0;
-		padding: var(--space-md) var(--space-lg);
+		padding: var(--dc-space-md) var(--dc-space-lg);
 		white-space: pre-wrap;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1.25rem;
 		font-style: italic;
 		line-height: 1.7;
 		color: rgba(255, 255, 255, 0.95);
-		border-left: 3px solid var(--color-neon-cyan, #0ff);
+		border-left: 3px solid var(--dc-link);
 		text-align: left;
 	}
 
@@ -806,8 +801,8 @@
 
 	.epitaph-by {
 		margin: 0;
-		padding-left: var(--space-lg);
-		font-family: var(--font-body);
+		padding-left: var(--dc-space-lg);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -819,13 +814,13 @@
 	   voice note on the left and Record entry on the right */
 	.timer-slot {
 		grid-area: timer;
-		margin-top: var(--space-md);
-		padding-top: var(--space-md);
+		margin-top: var(--dc-space-md);
+		padding-top: var(--dc-space-md);
 		border-top: 1px solid rgba(255, 255, 255, 0.12);
 	}
 
 	.timer-slot:has(:global(.auto-journal-timer)) {
-		padding-bottom: var(--space-sm);
+		padding-bottom: var(--dc-space-sm);
 	}
 
 	.voice-slot {
@@ -858,14 +853,14 @@
 	.saved-beat {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-sm);
+		gap: var(--dc-space-sm);
 		margin: 0;
-		padding: 0 var(--space-md);
-		font-family: var(--font-body);
+		padding: 0 var(--dc-space-md);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
-		color: var(--color-neon-cyan, #0ff);
+		color: var(--dc-link);
 	}
 
 	.saved-beat svg {
@@ -881,20 +876,20 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-sm);
+		gap: var(--dc-space-sm);
 		width: 100%;
 	}
 
 	.text-actions {
 		display: flex;
 		justify-content: center;
-		gap: var(--space-lg);
+		gap: var(--dc-space-lg);
 	}
 
 	.text-action {
-		min-height: 44px;
-		padding: 0 var(--space-md);
-		font-family: var(--font-body);
+		min-height: var(--dc-target-min);
+		padding: 0 var(--dc-space-md);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -910,7 +905,7 @@
 
 	.text-action:hover,
 	.text-action:focus-visible {
-		color: var(--color-neon-cyan, #0ff);
+		color: var(--dc-link);
 		text-decoration-color: currentColor;
 	}
 
@@ -938,8 +933,8 @@
 				'timeline main'
 				'timer timer'
 				'voice actions';
-			column-gap: var(--space-lg);
-			width: min(calc(66rem + 2 * var(--space-xl)), 92vw);
+			column-gap: var(--dc-space-lg);
+			width: min(calc(66rem + 2 * var(--dc-space-xl)), 92vw);
 		}
 
 		.journal-sheet.final .timeline-pane {
@@ -984,7 +979,7 @@
 		.journal-sheet {
 			width: 100%;
 			height: 100%;
-			padding: var(--space-md);
+			padding: var(--dc-space-md);
 			--aug-tl: 0px;
 			--aug-tr: 0px;
 			--aug-br: 0px;
@@ -993,8 +988,8 @@
 		}
 
 		.sheet-header {
-			margin-bottom: var(--space-sm);
-			padding-bottom: var(--space-sm);
+			margin-bottom: var(--dc-space-sm);
+			padding-bottom: var(--dc-space-sm);
 		}
 
 		.sheet-title {
@@ -1003,17 +998,17 @@
 
 		textarea {
 			font-size: 1rem;
-			padding: var(--space-md);
+			padding: var(--dc-space-md);
 		}
 
 		/* One row: the 44px mic, then Record entry filling the rest */
 		.journal-sheet {
-			column-gap: var(--space-sm);
+			column-gap: var(--dc-space-sm);
 		}
 
 		.timer-slot {
-			margin-top: var(--space-sm);
-			padding-top: var(--space-sm);
+			margin-top: var(--dc-space-sm);
+			padding-top: var(--dc-space-sm);
 		}
 
 		.save-slot {
@@ -1022,7 +1017,7 @@
 
 		/* The record button fills the slot on a phone */
 		.save-slot {
-			--dc-button-padding-inline: var(--space-sm);
+			--dc-button-padding-inline: var(--dc-space-sm);
 		}
 
 		.save-slot :global([data-dc='button']) {
@@ -1033,12 +1028,12 @@
 	/* Landscape phones: keep the writing area usable */
 	@media (max-height: 500px) {
 		.journal-sheet {
-			padding: var(--space-sm) var(--space-md);
+			padding: var(--dc-space-sm) var(--dc-space-md);
 		}
 
 		.sheet-header {
-			margin-bottom: var(--space-sm);
-			padding-bottom: var(--space-xs);
+			margin-bottom: var(--dc-space-sm);
+			padding-bottom: var(--dc-space-xs);
 		}
 
 		.sheet-title {
@@ -1058,7 +1053,7 @@
 		}
 
 		.round-list li {
-			padding-block: var(--space-xs);
+			padding-block: var(--dc-space-xs);
 		}
 
 		.writing {
@@ -1066,14 +1061,14 @@
 		}
 
 		.timer-slot {
-			margin-top: var(--space-xs);
-			padding-top: var(--space-xs);
+			margin-top: var(--dc-space-xs);
+			padding-top: var(--dc-space-xs);
 		}
 
 		.voice-slot,
 		.sheet-actions,
 		.save-slot {
-			min-height: 44px;
+			min-height: var(--dc-target-min);
 		}
 	}
 
@@ -1089,7 +1084,7 @@
 				'log main'
 				'timer timer'
 				'voice actions';
-			column-gap: var(--space-md);
+			column-gap: var(--dc-space-md);
 		}
 
 		.journal-sheet.has-log .round-log {
@@ -1123,21 +1118,21 @@
 		.final-actions {
 			flex-direction: row;
 			justify-content: center;
-			gap: var(--space-md);
+			gap: var(--dc-space-md);
 		}
 
 		.epitaph {
-			gap: var(--space-sm);
+			gap: var(--dc-space-sm);
 		}
 
 		.epitaph blockquote {
-			padding: var(--space-xs) var(--space-md);
+			padding: var(--dc-space-xs) var(--dc-space-md);
 			font-size: 1.125rem;
 			line-height: 1.6;
 		}
 
 		.epitaph-by {
-			padding-left: var(--space-md);
+			padding-left: var(--dc-space-md);
 		}
 	}
 

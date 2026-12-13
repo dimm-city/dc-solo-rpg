@@ -387,9 +387,9 @@
 
 	.byte-container {
 		/* Tint by card type; unknown types fall back to the shared frame colours */
-		--card-accent: var(--color-neon-cyan, #00ffff);
-		--card-border: var(--frame-border, linear-gradient(135deg, #00ffff, #d946ef));
-		--card-glow: rgba(0, 255, 255, 0.35);
+		--card-accent: var(--dc-link);
+		--card-border: var(--dcg-frame-border);
+		--card-glow: color-mix(in srgb, var(--dc-link) 35%, transparent);
 
 		position: relative;
 		display: flex;
@@ -414,19 +414,19 @@
 	}
 
 	.byte-container[data-type='narrative'] {
-		--card-accent: var(--color-neon-cyan, #00ffff);
-		--card-glow: rgba(0, 255, 255, 0.35);
+		--card-accent: var(--dc-link);
+		--card-glow: color-mix(in srgb, var(--dc-link) 35%, transparent);
 	}
 
 	.byte-container[data-type='primary-success'] {
-		--card-accent: var(--color-brand-yellow, #ffd700);
-		--card-glow: rgba(255, 215, 0, 0.45);
+		--card-accent: var(--dc-accent);
+		--card-glow: color-mix(in srgb, var(--dc-accent) 45%, transparent);
 	}
 
 	/* Kings: unmistakable danger red */
 	.byte-container[data-type='failure-counter'] {
-		--card-accent: var(--color-danger);
-		--card-glow: color-mix(in srgb, var(--color-danger) 60%, transparent);
+		--card-accent: var(--dc-danger);
+		--card-glow: color-mix(in srgb, var(--dc-danger) 60%, transparent);
 		filter: drop-shadow(0 0 22px var(--card-glow));
 	}
 
@@ -434,7 +434,7 @@
 		--card-border: linear-gradient(
 			135deg,
 			var(--card-accent),
-			color-mix(in srgb, var(--card-accent) 40%, var(--color-cyber-magenta, #d946ef))
+			color-mix(in srgb, var(--card-accent) 40%, var(--dc-accent-alt))
 		);
 	}
 
@@ -500,7 +500,7 @@
 		display: flex;
 		flex-direction: column;
 		min-height: 0;
-		padding: var(--space-lg, 1.5rem);
+		padding: var(--dc-space-lg);
 		overflow: hidden;
 		box-sizing: border-box;
 
@@ -518,7 +518,7 @@
 		background:
 			radial-gradient(
 				ellipse at 50% 0%,
-				color-mix(in srgb, var(--color-danger) 22%, transparent),
+				color-mix(in srgb, var(--dc-danger) 22%, transparent),
 				transparent 65%
 			),
 			linear-gradient(160deg, rgb(30, 12, 18) 0%, rgb(16, 8, 14) 55%, rgb(24, 10, 16) 100%);
@@ -527,7 +527,7 @@
 	/* The fourth King: the frame burns, the story steps back, the skulls flare */
 	.byte-container.doom .byte-shell {
 		--aug-border-all: 4px;
-		--aug-border-bg: var(--color-danger);
+		--aug-border-bg: var(--dc-danger);
 	}
 
 	.byte-container.doom .story-wrap,
@@ -547,13 +547,13 @@
 		min-height: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-md, 1rem);
-		color: var(--color-text-primary, #fff);
+		gap: var(--dc-space-md);
+		color: var(--dc-text-body);
 	}
 
 	.byte-data {
 		flex: none;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1.25rem;
 		line-height: 1.3;
 		color: #ffffff;
@@ -568,10 +568,10 @@
 		flex: none;
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm, 0.5rem);
+		gap: var(--dc-space-sm);
 		margin: 0;
-		padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
-		font-family: var(--font-body);
+		padding: var(--dc-space-sm) var(--dc-space-md);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.35;
@@ -597,7 +597,7 @@
 		min-height: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-md, 1rem);
+		gap: var(--dc-space-md);
 	}
 
 	/* Card art: a wide band framed like the card (the same clipped corners, a hairline in the
@@ -606,10 +606,10 @@
 	.card-art {
 		--aug-border-all: 1px;
 		--aug-border-bg: color-mix(in srgb, var(--card-accent) 45%, transparent);
-		--aug-tl: var(--aug-clip-xs, 8px);
-		--aug-tr: var(--aug-clip-xs, 8px);
-		--aug-br: var(--aug-clip-xs, 8px);
-		--aug-bl: var(--aug-clip-xs, 8px);
+		--aug-tl: var(--dcg-caption-corner);
+		--aug-tr: var(--dcg-caption-corner);
+		--aug-br: var(--dcg-caption-corner);
+		--aug-bl: var(--dcg-caption-corner);
 
 		flex: none;
 		position: relative;
@@ -629,7 +629,7 @@
 		-webkit-mask-image: linear-gradient(to bottom, #000 60%, rgba(0, 0, 0, 0.55));
 		mask-image: linear-gradient(to bottom, #000 60%, rgba(0, 0, 0, 0.55));
 		opacity: 0;
-		transition: opacity var(--dur-enter, 200ms) var(--ease-enter, ease-out);
+		transition: opacity var(--dc-dur-enter) var(--dc-ease-enter);
 	}
 
 	.card-art img.loaded {
@@ -653,7 +653,7 @@
 		-webkit-overflow-scrolling: touch;
 		scrollbar-width: thin;
 		scrollbar-color: var(--card-accent) transparent;
-		padding-right: var(--space-sm, 0.5rem);
+		padding-right: var(--dc-space-sm);
 		/* Fade the edge that has more text beyond it; stops are 0 when nothing is hidden */
 		--fade-top: 0px;
 		--fade-bottom: 0px;
@@ -678,8 +678,8 @@
 	}
 
 	.byte-story {
-		max-width: var(--measure, 30em);
-		font-family: var(--font-body);
+		max-width: var(--dc-measure);
+		font-family: var(--dc-font-body);
 		font-size: 1.125rem;
 		line-height: 1.6;
 		color: var(--color-text-secondary, rgba(255, 255, 255, 0.85));
@@ -724,11 +724,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-md, 1rem);
+		gap: var(--dc-space-md);
 	}
 
 	.corner-index {
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-size: 1.25rem;
 		line-height: 1;
 		color: var(--card-accent);
@@ -741,17 +741,17 @@
 		flex: none;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm, 0.5rem);
+		gap: var(--dc-space-sm);
 	}
 
 	.mechanic-note {
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm, 0.5rem);
+		gap: var(--dc-space-sm);
 		margin: 0;
-		padding-top: var(--space-sm, 0.5rem);
+		padding-top: var(--dc-space-sm);
 		border-top: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.5;
@@ -772,7 +772,7 @@
 	.foot-row {
 		display: flex;
 		align-items: center;
-		gap: var(--space-md, 1rem);
+		gap: var(--dc-space-md);
 		min-height: 24px;
 	}
 
@@ -786,7 +786,7 @@
 	/* King count: lit skulls for the Kings already out; this card's skull ignites */
 	.pips {
 		display: inline-flex;
-		gap: 4px;
+		gap: var(--dc-space-xs);
 	}
 
 	.pip {
@@ -835,8 +835,8 @@
 	/* "Tap to continue": in once revealed, pulses twice, then stays */
 	.tap-hint {
 		flex: 1;
-		font-family: var(--font-body);
-		font-size: var(--text-sm, 0.875rem);
+		font-family: var(--dc-font-body);
+		font-size: var(--dc-size-2);
 		color: var(--color-text-secondary, rgba(255, 255, 255, 0.85));
 		opacity: 0;
 		transition: opacity 200ms ease-out 200ms;
@@ -888,10 +888,10 @@
 	.card-type-badge {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.25rem 0.75rem;
+		gap: var(--dc-space-sm);
+		padding: var(--dc-space-xs) 0.75rem;
 		border-radius: 0.5rem;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		text-transform: uppercase;
@@ -901,24 +901,24 @@
 
 	.card-type-badge[data-type='primary-success'] {
 		background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.15));
-		border-color: var(--color-brand-yellow, #ffd700);
-		color: var(--color-brand-yellow, #ffd700);
+		border-color: var(--dc-accent);
+		color: var(--dc-accent);
 	}
 
 	.card-type-badge[data-type='failure-counter'] {
 		background: linear-gradient(
 			135deg,
-			color-mix(in srgb, var(--color-danger) 22%, transparent),
+			color-mix(in srgb, var(--dc-danger) 22%, transparent),
 			rgba(185, 28, 28, 0.15)
 		);
-		border-color: var(--color-danger);
-		color: var(--color-danger);
+		border-color: var(--dc-danger);
+		color: var(--dc-danger);
 	}
 
 	.card-type-badge[data-type='narrative'] {
 		background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 200, 200, 0.15));
-		border-color: var(--color-neon-cyan, #00ffff);
-		color: var(--color-neon-cyan, #00ffff);
+		border-color: var(--dc-link);
+		color: var(--dc-link);
 	}
 
 	.card-type-badge[data-type='challenge'] {
@@ -957,12 +957,12 @@
 		}
 
 		.byte-shell {
-			padding: var(--space-md, 1rem);
+			padding: var(--dc-space-md);
 		}
 
 		.byte-content,
 		.story-wrap {
-			gap: var(--space-sm, 0.75rem);
+			gap: var(--dc-space-sm);
 		}
 
 		.byte-story {
@@ -979,11 +979,11 @@
 		}
 
 		.byte-shell {
-			padding: var(--space-sm, 0.5rem) var(--space-md, 1rem);
+			padding: var(--dc-space-sm) var(--dc-space-md);
 		}
 
 		.byte-content {
-			gap: var(--space-xs, 0.25rem) var(--space-sm, 0.5rem);
+			gap: var(--dc-space-xs) var(--dc-space-sm);
 		}
 
 		.byte-data {
@@ -998,7 +998,7 @@
 		/* No height to spare: the art stands beside the story instead of above it */
 		.story-wrap {
 			flex-direction: row;
-			gap: var(--space-md, 1rem);
+			gap: var(--dc-space-md);
 		}
 
 		.card-art {
@@ -1010,12 +1010,12 @@
 		}
 
 		.modifier-note {
-			padding: 0.25rem var(--space-sm, 0.5rem);
+			padding: var(--dc-space-xs) var(--dc-space-sm);
 			font-size: 0.875rem;
 		}
 
 		.mechanic-note {
-			padding-top: var(--space-xs, 0.25rem);
+			padding-top: var(--dc-space-xs);
 		}
 
 		.corner-index {

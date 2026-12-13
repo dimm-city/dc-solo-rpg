@@ -1,6 +1,4 @@
 .dc-game-container {
-	--solo-button-bg: transparent;
-	--solo-default-game-bg: transparent;
 	--solo-default-border-radius: 0.175rem;
 	--solo-default-padding: 1rem;
 }

@@ -25,7 +25,7 @@
 <style>
 	.ending {
 		padding: 24px 0 8px;
-		border-top: 1px solid color-mix(in srgb, var(--color-danger) 45%, transparent);
+		border-top: 1px solid color-mix(in srgb, var(--dc-danger) 45%, transparent);
 	}
 
 	.ending.won {
@@ -44,7 +44,7 @@
 	/* Under 28px, so Inter rather than the display face (MN-07) */
 	.ending-outcome {
 		margin: 0 0 12px;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1.5rem;
 		font-weight: 600;
 		line-height: 1.3;
@@ -52,11 +52,11 @@
 	}
 
 	.ending.won .ending-outcome {
-		color: var(--color-brand-yellow);
+		color: var(--dc-accent);
 	}
 
 	.ending-message {
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 		margin: 0;
 		font-size: 1.125rem;
 		line-height: 1.7;

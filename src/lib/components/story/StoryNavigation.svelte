@@ -67,7 +67,7 @@
 		border-top: 1px solid rgba(255, 255, 255, 0.12);
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 	}
 
 	.nav-button {
@@ -80,7 +80,7 @@
 		border: 1px solid rgba(0, 255, 255, 0.6);
 		border-radius: 4px;
 		color: #fff;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		cursor: pointer;
@@ -146,7 +146,7 @@
 		padding: 0 4px;
 		border: 1px solid rgba(255, 255, 255, 0.25);
 		border-radius: 3px;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		text-align: center;
 		color: #d5dfeb;

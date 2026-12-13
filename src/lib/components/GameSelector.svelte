@@ -304,7 +304,7 @@
 
 	.saved-game-panel {
 		background: linear-gradient(135deg, rgba(0, 20, 40, 0.5), rgba(10, 10, 30, 0.7));
-		border: 2px solid var(--color-neon-cyan, #00ffff);
+		border: 2px solid var(--dc-link);
 		border-radius: 8px;
 		padding: 1rem;
 		margin: 0.5rem 0;
@@ -315,7 +315,7 @@
 
 	.saved-game-panel h4 {
 		margin: 0 0 0.75rem 0;
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 		text-align: center;
 		font-size: 1.1rem;
 		text-transform: uppercase;
@@ -330,11 +330,11 @@
 
 	.save-info p {
 		margin: 0.25rem 0;
-		color: var(--color-text-primary, #e0e0e0);
+		color: var(--dc-text-body);
 	}
 
 	.save-info strong {
-		color: var(--color-brand-yellow, #ffd700);
+		color: var(--dc-accent);
 		font-weight: 600;
 	}
 
@@ -354,7 +354,7 @@
 
 	.status-message {
 		text-align: center;
-		color: var(--color-brand-yellow, #ffd700);
+		color: var(--dc-accent);
 		font-size: 0.9rem;
 		margin: 0.5rem 0;
 	}

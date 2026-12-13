@@ -152,7 +152,7 @@
 		border: 1px solid rgba(217, 70, 239, 0.55);
 		border-radius: 4px;
 		color: #f3d9fb;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 1rem;
 		font-weight: 600;
 		letter-spacing: 0.01em;
@@ -165,17 +165,17 @@
 
 	.summary-trigger svg {
 		flex-shrink: 0;
-		color: var(--color-cyber-magenta);
+		color: var(--dc-accent-alt);
 	}
 
 	.summary-trigger:hover {
 		background: rgba(217, 70, 239, 0.14);
-		border-color: var(--color-cyber-magenta);
+		border-color: var(--dc-accent-alt);
 	}
 
 	.summary-intro {
 		margin: 0;
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 		color: #d5dfeb;
 	}
 
@@ -191,8 +191,8 @@
 
 	.cm-btn.primary {
 		background: linear-gradient(135deg, #831d98, #6d22c7);
-		border-color: var(--color-cyber-magenta);
-		color: var(--color-brand-yellow);
+		border-color: var(--dc-accent-alt);
+		color: var(--dc-accent);
 	}
 
 	.cm-btn:disabled {

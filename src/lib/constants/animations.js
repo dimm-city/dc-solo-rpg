@@ -3,7 +3,7 @@
  *
  * `animationTokensCss()` writes the same values as CSS custom properties on :root
  * (rendered in the head by components/app/AppShell.svelte), so components never define
- * their own numbers. Use the `--dur-*` and `--ease-*` properties in CSS and these
+ * their own numbers. Use the library's `--dc-dur-*` and `--dc-ease-*` properties in CSS and these
  * constants in JS.
  *
  * - 120ms state change: hover, press, a chip or a label changing
@@ -175,37 +175,21 @@ export const Z_INDEX = {
 const ms = (value) => `${value}ms`;
 
 /**
- * The tokens as CSS custom properties. The older `--transition-*` and `--anim-*` names
- * map onto the same values, so no stylesheet defines a second set of numbers.
+ * The game's own motion tokens as CSS custom properties. The shared durations and easings
+ * (120/200/300/400ms, enter and exit) are the library's --dc-dur-* and --dc-ease-*.
  * @returns {Record<string, string>}
  */
 export function animationCssVariables() {
 	const d = ANIMATION_DURATION;
 	const e = ANIMATION_EASING;
 	return {
-		'--dur-state': ms(d.STATE),
-		'--dur-enter': ms(d.ENTER),
-		'--dur-overlay': ms(d.OVERLAY),
-		'--dur-beat': ms(d.BEAT),
 		'--dur-sequence-max': ms(d.SEQUENCE_MAX),
 		'--dur-ambient': ms(d.AMBIENT),
-		'--dur-ambient-slow': ms(d.AMBIENT_SLOW),
 		'--dur-dice-sink': ms(d.DICE_SINK),
 		'--dur-dice-sink-reduced': ms(d.DICE_SINK_REDUCED),
 		'--ease-dice-sink': e.DICE_SINK,
-		'--ease-enter': e.CUBIC_OUT,
-		'--ease-exit': e.CUBIC_IN,
 		'--ease-mechanical': e.MECHANICAL,
-		'--rise-enter': `${ANIMATION_DISTANCE.RISE}px`,
-		// Older names
-		'--transition-fast': `${ms(d.STATE)} ${e.CUBIC_OUT}`,
-		'--transition-base': `${ms(d.ENTER)} ${e.CUBIC_OUT}`,
-		'--transition-slow': `${ms(d.OVERLAY)} ${e.CUBIC_OUT}`,
-		'--anim-instant': ms(d.STATE),
-		'--anim-fast': ms(d.ENTER),
-		'--anim-normal': ms(d.OVERLAY),
-		'--anim-slow': ms(d.BEAT),
-		'--ease-out': e.CUBIC_OUT
+		'--rise-enter': `${ANIMATION_DISTANCE.RISE}px`
 	};
 }
 

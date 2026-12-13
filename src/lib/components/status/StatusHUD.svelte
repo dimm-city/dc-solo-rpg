@@ -60,11 +60,8 @@
 	   ============================================ */
 
 	.status-hud {
-		--aug-border-all: 2px;
-		--aug-border-bg: var(
-			--frame-border,
-			linear-gradient(135deg, var(--color-neon-cyan), var(--color-cyber-magenta))
-		);
+		--aug-border-all: var(--dcg-dialog-border-width);
+		--aug-border-bg: var(--dcg-frame-border);
 		--aug-tl: 10px;
 		--aug-br: 10px;
 		--hud-height: 64px;
@@ -114,7 +111,7 @@
 		/* Near-opaque instead of a backdrop blur, which would repaint with every frame behind it */
 		background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(15, 15, 25, 0.85));
 		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	/* ============================================
@@ -168,8 +165,8 @@
 		-webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.25));
 		mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.25));
 		transition:
-			background-color var(--dur-overlay, 300ms) var(--ease-enter, ease-out),
-			opacity var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+			background-color var(--dc-dur-overlay) var(--dc-ease-enter),
+			opacity var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	/* Hairline between cells, over the tints (the centre one opens the right half) */
@@ -182,7 +179,7 @@
 		top: 14%;
 		bottom: 14%;
 		width: 1px;
-		background: rgba(255, 255, 255, 0.14);
+		background: var(--dcg-dialog-divider);
 	}
 
 	/* Labels: the UI face at 12px (Inter 600, uppercase, 0.08em), one line box. Never
@@ -193,14 +190,14 @@
 		display: flex;
 		align-items: center;
 		white-space: nowrap;
-		font-family: var(--font-ui, var(--font-body, sans-serif));
+		font-family: var(--dc-font-label);
 		font-size: var(--label-fit);
 		font-weight: var(--font-ui-weight, 600);
 		line-height: 1;
 		letter-spacing: var(--tracking-ui, 0.08em);
 		text-transform: uppercase;
 		color: var(--label-color);
-		transition: color var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	/* The readout fills the cell under the label: the value row, then the foot row */
@@ -241,7 +238,7 @@
 	:global(.status-hud .led-field) {
 		position: relative;
 		display: inline-block;
-		font-family: var(--font-led);
+		font-family: var(--dcg-font-led);
 		font-weight: 700;
 		line-height: 1;
 		white-space: nowrap;
@@ -250,7 +247,7 @@
 	:global(.status-hud .led-off) {
 		color: var(--value-color);
 		opacity: 0.1;
-		transition: color var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	:global(.status-hud .led-on) {
@@ -258,16 +255,16 @@
 		inset: 0;
 		text-align: right;
 		color: var(--value-color);
-		transition: color var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	:global(.status-hud .hud-max) {
-		font-family: var(--font-led);
+		font-family: var(--dcg-font-led);
 		font-weight: 700;
 		font-size: var(--max-fit);
 		line-height: 1;
-		color: var(--max-color, rgba(255, 255, 255, 0.6));
-		transition: color var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+		color: var(--max-color, var(--dc-text-muted));
+		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	/* A seven-segment "1" lights only its right-hand segments: a max that starts with one
@@ -278,12 +275,12 @@
 
 	/* A declared mono slash, a little larger than the max; it never enlarges the line box */
 	:global(.status-hud .hud-slash) {
-		font-family: var(--font-mono);
+		font-family: var(--dcg-font-mono);
 		font-size: calc(var(--max-fit) * 1.25);
 		line-height: 0;
 		margin-inline: 1px;
-		color: var(--max-color, rgba(255, 255, 255, 0.6));
-		transition: color var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+		color: var(--max-color, var(--dc-text-muted));
+		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	/* The foot sits on the row's bottom line, whatever its own height */
@@ -299,7 +296,7 @@
 		height: 4px;
 		overflow: hidden;
 		border-radius: 2px;
-		background: rgba(255, 255, 255, 0.14);
+		background: var(--dcg-dialog-divider);
 	}
 
 	:global(.status-hud .fill) {
@@ -309,9 +306,9 @@
 		background: var(--bar-color, rgba(255, 255, 255, 0.8));
 		box-shadow: 0 0 6px var(--bar-glow, transparent);
 		transition:
-			transform var(--dur-overlay, 300ms) var(--ease-enter, ease-out),
-			background-color var(--dur-overlay, 300ms) var(--ease-enter, ease-out),
-			box-shadow var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+			transform var(--dc-dur-overlay) var(--dc-ease-enter),
+			background-color var(--dc-dur-overlay) var(--dc-ease-enter),
+			box-shadow var(--dc-dur-overlay) var(--dc-ease-enter);
 	}
 
 	/* Four icons under a count: the Kings' skulls and the Aces' suits. On the narrowest

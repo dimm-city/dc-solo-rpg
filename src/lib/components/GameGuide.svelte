@@ -306,19 +306,19 @@
 	.guide-intro,
 	.guide-section p,
 	.guide-section ul {
-		max-width: var(--measure, 30em);
+		max-width: var(--dc-measure);
 	}
 
 	.game-guide p,
 	.game-guide ul {
-		margin: 0 0 16px;
+		margin: 0 0 var(--dc-space-md);
 		font-family: var(--dc-font-body);
 		line-height: 1.65;
 		color: var(--dc-text-body);
 	}
 
 	.game-guide strong {
-		color: var(--color-brand-yellow, #ffd700);
+		color: var(--dc-accent);
 		font-weight: 600;
 	}
 
@@ -329,8 +329,8 @@
 	.guide-nav ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
-		margin: 0 0 8px;
+		gap: var(--dc-space-sm);
+		margin: 0 0 var(--dc-space-sm);
 		padding: 0;
 		list-style: none;
 	}
@@ -339,12 +339,12 @@
 		/* Its border counts: the focus marks stand 3px off it */
 		--dc-focus-host-edge: 1px;
 		min-height: 44px;
-		padding: 8px 16px;
+		padding: var(--dc-space-sm) var(--dc-space-md);
 		background: transparent;
 		border: 1px solid #6a87a3;
 		border-radius: 22px;
 		color: #fff;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		cursor: pointer;
 		transition: background-color 150ms ease-out;
@@ -352,13 +352,13 @@
 
 	.guide-chip:hover {
 		background: rgba(0, 255, 255, 0.14);
-		border-color: var(--color-neon-cyan, #00ffff);
+		border-color: var(--dc-link);
 	}
 
 	/* Also used by sections a host adds after the rules (see HelpModal) */
 	.game-guide :global(.guide-section) {
-		margin-top: 24px;
-		padding-top: 32px;
+		margin-top: var(--dc-space-lg);
+		padding-top: var(--dc-space-xl);
 		border-top: 1px solid rgba(255, 255, 255, 0.14);
 	}
 
@@ -371,22 +371,22 @@
 		text-transform: uppercase;
 		text-shadow: none;
 		color: var(--dc-text-heading);
-		scroll-margin-top: 8px;
+		scroll-margin-top: var(--dc-space-sm);
 		outline: none;
 	}
 
 	.guide-section ul {
-		padding-left: 24px;
+		padding-left: var(--dc-space-lg);
 	}
 
 	.guide-section li {
-		margin-bottom: 8px;
+		margin-bottom: var(--dc-space-sm);
 		color: inherit;
 	}
 
 	.guide-table {
 		width: 100%;
-		margin: 0 0 16px;
+		margin: 0 0 var(--dc-space-md);
 		border-collapse: collapse;
 		font-size: 1rem;
 	}
@@ -410,7 +410,7 @@
 	.guide-table thead th {
 		/* Column heads sit on the rule beneath them, whichever of them wraps */
 		vertical-align: bottom;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
@@ -421,10 +421,10 @@
 
 	.guide-table tbody th {
 		width: 9em;
-		font-family: var(--font-mono, 'Share Tech Mono', ui-monospace, monospace);
+		font-family: var(--dcg-font-mono);
 		font-variant-numeric: tabular-nums;
 		font-weight: 400;
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 		white-space: nowrap;
 	}
 

@@ -74,7 +74,6 @@
 	class:idle={!showDigits}
 	data-tier={tier}
 	data-testid="hud-roll"
-	style="--hud-beat: {ANIMATION_DURATION.BEAT}ms"
 >
 	<span class="tint" aria-hidden="true"></span>
 	<span class="hud-label" aria-hidden="true">Roll</span>
@@ -116,7 +115,7 @@
 	.roll {
 		--tint-color: #00ffaa;
 		--tint-alpha: 0;
-		--value-color: var(--color-brand-yellow, #ffd700);
+		--value-color: var(--dc-accent);
 		--mod-size: 16px;
 		--mod-gap: 8px;
 	}
@@ -149,12 +148,12 @@
 		width: var(--mod-size);
 		height: var(--mod-size);
 		/* Off: dim and colourless */
-		color: #fff;
+		color: var(--dc-text-strong);
 		opacity: 0.3;
 		cursor: help;
 		transition:
-			opacity var(--dur-state, 120ms) var(--ease-enter, ease-out),
-			color var(--dur-state, 120ms) var(--ease-enter, ease-out);
+			opacity var(--dc-dur-state) var(--dc-ease-enter),
+			color var(--dc-dur-state) var(--dc-ease-enter);
 	}
 	.mod svg {
 		display: block;
@@ -179,7 +178,7 @@
 
 	/* Just turned on: one beat of flare, like a King's skull */
 	.mod.on.igniting {
-		animation: modIgnite var(--hud-beat) var(--ease-enter, ease-out);
+		animation: modIgnite var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 
 	@keyframes modIgnite {

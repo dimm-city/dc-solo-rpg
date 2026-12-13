@@ -41,30 +41,30 @@
 		align-items: center;
 		justify-content: center;
 		min-height: 100dvh;
-		padding: var(--space-xl) max(var(--space-md), env(safe-area-inset-right, 0px)) var(--space-xl)
-			max(var(--space-md), env(safe-area-inset-left, 0px));
+		padding: var(--dc-space-xl) max(var(--dc-space-md), env(safe-area-inset-right, 0px))
+			var(--dc-space-xl) max(var(--dc-space-md), env(safe-area-inset-left, 0px));
 	}
 
 	.first-run-panel {
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		gap: var(--space-md);
+		gap: var(--dc-space-md);
 		width: 100%;
 		max-width: 480px;
-		padding: clamp(var(--space-lg), 5vw, var(--space-2xl));
+		padding: clamp(var(--dc-space-lg), 5vw, var(--dc-space-2xl));
 		background: rgba(8, 12, 22, 0.9);
 		text-align: center;
 
 		--aug-border-all: 2px;
-		--aug-border-bg: var(--frame-border);
+		--aug-border-bg: var(--dcg-frame-border);
 		--aug-tl: 16px;
 		--aug-br: 16px;
 	}
 
 	.first-run-brand {
 		margin: 0;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0.16em;
@@ -80,7 +80,7 @@
 	}
 
 	.first-run-pitch {
-		margin: 0 0 var(--space-sm);
+		margin: 0 0 var(--dc-space-sm);
 		font-size: 1rem;
 		text-wrap: balance;
 		color: #d5dfeb;
@@ -102,9 +102,9 @@
 		gap: 2px;
 		min-height: 56px;
 		/* 16px sides: the Play subtitle fits one line at 360px (VT-1-14) */
-		padding: 10px var(--space-md);
+		padding: 10px var(--dc-space-md);
 		border-radius: 4px;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		cursor: pointer;
 		transition:
 			transform 120ms ease-out,
@@ -114,8 +114,8 @@
 
 	.first-run-play {
 		background: linear-gradient(135deg, #831d98, #6d22c7);
-		border: 1px solid var(--color-cyber-magenta);
-		color: var(--color-brand-yellow);
+		border: 1px solid var(--dc-accent-alt);
+		color: var(--dc-accent);
 	}
 
 	.first-run-play:hover {
@@ -143,7 +143,7 @@
 		min-height: 48px;
 		background: transparent;
 		border: 1px solid rgba(0, 255, 255, 0.55);
-		color: var(--color-neon-cyan);
+		color: var(--dc-link);
 		font-size: 0.875rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
@@ -157,10 +157,10 @@
 	.first-run-skip {
 		align-self: center;
 		min-height: 44px;
-		padding: 0 var(--space-sm);
+		padding: 0 var(--dc-space-sm);
 		background: none;
 		border: none;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		color: #b8c5d6;
 		text-decoration: underline;

@@ -76,7 +76,7 @@
 		width: 100%;
 		height: 100%;
 		min-height: 0;
-		padding: var(--space-sm, 0.5rem) 0 var(--space-md, 1rem);
+		padding: var(--dc-space-sm) 0 var(--dc-space-md);
 		overflow: visible; /* card glow extends past the card edge */
 		box-sizing: border-box;
 	}
@@ -88,8 +88,8 @@
 		display: flex;
 		gap: 0.5em;
 		min-height: 1.5rem;
-		margin: 0 0 var(--space-sm, 0.5rem);
-		font-family: var(--font-body);
+		margin: 0 0 var(--dc-space-sm);
+		font-family: var(--dc-font-body);
 		font-size: 0.75rem;
 		font-weight: 600;
 		line-height: 1.5rem;
@@ -109,7 +109,7 @@
 			radial-gradient(circle at 25% 75%, rgba(255, 42, 109, 0.1), transparent 70%);
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity 300ms ease-out;
+		transition: opacity var(--dc-dur-overlay) ease-out;
 	}
 
 	.ending-backdrop.shown {
@@ -118,12 +118,12 @@
 
 	@media (max-height: 500px) {
 		.dc-draw-card-container {
-			padding: var(--space-xs, 0.25rem) 0;
+			padding: var(--dc-space-xs) 0;
 		}
 
 		.card-progress {
 			min-height: 1.25rem;
-			margin-bottom: var(--space-xs, 0.25rem);
+			margin-bottom: var(--dc-space-xs);
 			font-size: 0.75rem;
 			line-height: 1.25rem;
 		}

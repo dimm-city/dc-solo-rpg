@@ -154,9 +154,9 @@
 		transform: none;
 		filter: none;
 		transition:
-			opacity var(--dur-enter, 200ms) var(--ease-enter, ease-out),
-			transform var(--dur-enter, 200ms) var(--ease-enter, ease-out),
-			filter var(--dur-enter, 200ms) var(--ease-enter, ease-out);
+			opacity var(--dc-dur-enter) var(--dc-ease-enter),
+			transform var(--dc-dur-enter) var(--dc-ease-enter),
+			filter var(--dc-dur-enter) var(--dc-ease-enter);
 	}
 
 	/* Reduced motion: no movement, the sink is a plain fade */
@@ -187,17 +187,17 @@
 	   with an 8px rise, both over the 200ms enter/exit token */
 	:global(::view-transition-old(root)),
 	:global(::view-transition-new(root)) {
-		animation-duration: var(--dur-enter, 200ms);
+		animation-duration: var(--dc-dur-enter);
 	}
 
 	:global(::view-transition-old(root)) {
 		animation-name: page-fade-out;
-		animation-timing-function: var(--ease-exit, ease-in);
+		animation-timing-function: var(--dc-ease-exit);
 	}
 
 	:global(::view-transition-new(root)) {
 		animation-name: page-fade-in-rise;
-		animation-timing-function: var(--ease-enter, ease-out);
+		animation-timing-function: var(--dc-ease-enter);
 	}
 
 	@keyframes -global-page-fade-out {

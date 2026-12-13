@@ -20,63 +20,24 @@
    ============================================ */
 
 :root {
-	/* === CORE BRAND COLORS === */
-	--color-brand-yellow: var(--dc-palette-yellow);
-	--color-cyber-magenta: var(--dc-palette-magenta);
-	--color-neon-cyan: var(--dc-palette-cyan);
-	--color-toxic-green: var(--dc-palette-green);
-
-	/* === BACKGROUNDS === */
-	--color-bg-primary: var(--dc-surface-page);
-	--color-bg-darker: var(--dc-surface-sunken);
-
-	/* === TEXT COLORS === */
-	--color-text-primary: var(--dc-text-body);
 	--color-text-secondary: rgba(255, 255, 255, 0.85);
-	--color-text-muted: var(--dc-text-muted);
 
 	/* === TYPOGRAPHY === */
-	/* Font roles:
-	   --font-display (lixdu): screen titles of 28px and up ONLY. It misreads at small sizes
-	     (M, K and W blur; "TASKS" reads "TASHS"). Inside controls and small headings it
-	     resolves to the UI face (see "Controls and small titles" below).
-	   --font-ui (Inter 600, uppercase, 0.08em): buttons, labels and titles under 28px.
-	   --font-mono (Share Tech Mono): HUD numbers and IDs (use tabular-nums).
-	   --font-led (DSEG7 Classic): the seven-segment roll readout in the HUD, digits only.
-	   --font-body (Inter): reading text. */
-	--font-display: var(--dc-font-title);
-	--font-body: var(--dc-font-body);
-	--font-ui: var(--dc-font-label);
+	/* The faces, the sizes and the spacing are the library's (--dc-font-*, --dc-size-*,
+	   --dc-space-*, --dcg-font-mono and -led); what stays here is the game's own */
 	--font-ui-weight: 600;
 	--tracking-ui: 0.08em;
-	--font-mono: 'Share Tech Mono', ui-monospace, monospace;
-	--font-led: 'DSEG7 Classic', var(--font-mono);
 	/* A seven-segment "1" lights only its right-hand segments, so a number led by a 1 ("/10")
 	   leaves an unlit gap; it pulls in by this much (the HUD's .hud-max and RunRecap's .max).
 	   Measured: the slash-to-ink gap of "/10" then matches "/20" within 0.5px at 360-1440px. */
 	--led-lead-one: -0.52em;
 
 	/* === SHARED UI TOKENS === */
-	--color-danger: var(--dc-danger); /* danger only: Kings, Stability loss, critical states */
-	--frame-border: linear-gradient(135deg, var(--color-neon-cyan), var(--color-cyber-magenta));
-	/* The reading measure for running text (visual-layout-s-17): in em, not ch, because Inter's
-	   "0" is wider than its average letter (65ch rendered 85-95 characters), so it holds at 16px
-	   and 18px alike. Measured over every card story, intro paragraph and Guide line: about 65
-	   characters a line, never more than 70 (34em reached 79 on narrow-lettered lines). */
-	--measure: var(--dc-measure);
 	/* The bottom safe area (the home indicator): every bottom inset reads this, so a capture
 	   can force it (DP-1-13) */
 	--safe-bottom: env(safe-area-inset-bottom, 0px);
 
-	/* Font Sizes - 8px baseline grid */
-	--text-xs: var(--dc-size-1);
-	/* 12px */
-	--text-sm: var(--dc-size-2);
-	/* 14px */
-	--text-base: var(--dc-size-3);
-	/* 16px */
-	--text-lg: var(--dc-size-4);
-	/* 18px */
+	/* Font Sizes: the fixed steps behind the type roles (decision 5) */
 	--text-xl: 1.25rem;
 	/* 20px */
 	--text-2xl: 1.75rem;
@@ -96,37 +57,13 @@
 	--letter-spacing-wider: 0.1em;
 	--letter-spacing-widest: 0.15em;
 
-	/* === SPACING - 8px Baseline Grid === */
-	--space-xs: var(--dc-space-xs);
-	/* 4px */
-	--space-sm: var(--dc-space-sm);
-	/* 8px */
-	--space-md: var(--dc-space-md);
-	/* 16px */
-	--space-lg: var(--dc-space-lg);
-	/* 24px */
-	--space-xl: var(--dc-space-xl);
-	/* 32px */
-	--space-2xl: var(--dc-space-2xl);
-	/* 48px */
-	--space-3xl: var(--dc-space-3xl);
-	/* 64px */
-
 	/* === BORDERS === */
 	--border-width-default: 2px;
 
-	/* === EFFECTS === */
-
-	/* Neon Glow Shadows */
-	--glow-yellow: 0 0 10px rgba(255, 215, 0, 0.3);
-
 	/* === MOTION ===
-	   Durations and easings (--dur-*, --ease-*, and the older --transition-* and --anim-*
-	   names) come from src/lib/constants/animations.js, rendered on :root by AppShell.svelte.
-	   Do not define motion numbers here. */
-
-	/* === AUGMENTED UI SIZES === */
-	--aug-clip-xs: 8px;
+	   Durations and easings are the library's (--dc-dur-*, --dc-ease-*); the game's own
+	   (--dur-sequence-max, the dice sink, --ease-mechanical, --rise-enter) come from
+	   src/lib/constants/animations.js, rendered on :root by AppShell.svelte. */
 }
 
 /* ============================================
@@ -162,11 +99,11 @@ html {
 }
 
 body {
-	font-family: var(--font-body);
-	font-size: var(--text-base);
+	font-family: var(--dc-font-body);
+	font-size: var(--dc-size-3);
 	line-height: var(--line-height-base);
-	color: var(--color-text-primary);
-	background: var(--color-bg-primary);
+	color: var(--dc-text-body);
+	background: var(--dc-surface-page);
 	margin: 0;
 	padding: 0;
 	overflow: hidden;
@@ -202,9 +139,9 @@ h3,
 h4,
 h5,
 h6 {
-	font-family: var(--font-display);
+	font-family: var(--dc-font-title);
 	font-weight: 400;
-	color: var(--color-brand-yellow);
+	color: var(--dc-accent);
 	text-transform: uppercase;
 	letter-spacing: var(--letter-spacing-wider);
 	margin: 0;
@@ -215,66 +152,54 @@ h6 {
 h1 {
 	font-size: var(--text-4xl);
 	letter-spacing: var(--letter-spacing-widest);
-	margin-bottom: var(--space-lg);
+	margin-bottom: var(--dc-space-lg);
 	/* FIX #2 */
 }
 
 h2 {
 	font-size: var(--text-3xl);
-	margin-top: var(--space-2xl);
+	margin-top: var(--dc-space-2xl);
 	/* FIX #2 */
-	margin-bottom: var(--space-md);
+	margin-bottom: var(--dc-space-md);
 }
 
 h3 {
 	font-size: var(--text-2xl);
 	letter-spacing: var(--letter-spacing-wide);
-	margin-top: var(--space-xl);
+	margin-top: var(--dc-space-xl);
 	/* FIX #2 */
-	margin-bottom: var(--space-md);
+	margin-bottom: var(--dc-space-md);
 }
 
 /* ============================================
    CONTROLS AND SMALL TITLES
    The display face is for screen titles of 28px and up. Buttons, labels and titles below
-   that use the UI face: Inter 600, uppercase, 0.08em. Inside these elements --font-display
-   itself resolves to the UI face, so a small button or heading that asks for the display
-   face still gets a legible one.
+   that use the UI face: Inter 600, uppercase, 0.08em.
    ============================================ */
 
 h4,
 h5,
 h6 {
-	font-family: var(--font-ui);
+	font-family: var(--dc-font-label);
 	font-weight: var(--font-ui-weight);
 	letter-spacing: var(--tracking-ui);
 }
 
-button,
-[role='button'],
-label,
-legend,
-h4,
-h5,
-h6 {
-	--font-display: var(--font-ui);
-}
-
 /* Buttons take the UI face instead of the browser's control font */
 button {
-	font-family: var(--font-ui);
+	font-family: var(--dc-font-label);
 }
 
 h4 {
 	font-size: var(--text-xl);
-	color: var(--color-text-primary);
-	margin-top: var(--space-lg);
+	color: var(--dc-text-body);
+	margin-top: var(--dc-space-lg);
 	/* FIX #2 */
-	margin-bottom: var(--space-sm);
+	margin-bottom: var(--dc-space-sm);
 }
 
 p {
-	margin: 0 0 var(--space-md) 0;
+	margin: 0 0 var(--dc-space-md) 0;
 	color: var(--color-text-secondary);
 }
 
@@ -296,12 +221,12 @@ strong,
 b {
 	/* Inter at two weights only, 400 and 600 (VT-1-12) */
 	font-weight: 600;
-	color: var(--color-text-primary);
+	color: var(--dc-text-body);
 }
 
 small {
-	font-size: var(--text-sm);
-	color: var(--color-text-muted);
+	font-size: var(--dc-size-2);
+	color: var(--dc-text-muted);
 }
 
 /* ============================================
@@ -358,15 +283,15 @@ input[type='password'],
 textarea,
 select {
 	width: 100%;
-	padding: var(--space-sm) var(--space-md);
-	font-family: var(--font-body);
-	font-size: var(--text-base);
-	color: var(--color-text-primary);
-	background: var(--color-bg-primary);
-	border: var(--border-width-default) solid var(--color-cyber-magenta);
-	margin-bottom: var(--space-md);
+	padding: var(--dc-space-sm) var(--dc-space-md);
+	font-family: var(--dc-font-body);
+	font-size: var(--dc-size-3);
+	color: var(--dc-text-body);
+	background: var(--dc-surface-page);
+	border: var(--border-width-default) solid var(--dc-accent-alt);
+	margin-bottom: var(--dc-space-md);
 	/* FIX #5 */
-	transition: all var(--transition-fast);
+	transition: all var(--dc-dur-state) var(--dc-ease-enter);
 }
 
 /* Select dropdown chevron indicator */
@@ -381,8 +306,8 @@ select {
 input:hover,
 textarea:hover,
 select:hover {
-	border-color: var(--color-brand-yellow);
-	box-shadow: var(--glow-yellow);
+	border-color: var(--dc-accent);
+	box-shadow: var(--dcg-glow-accent);
 	/* FIX #5 */
 	cursor: pointer;
 }
@@ -397,19 +322,19 @@ select:focus {
 
 input::placeholder,
 textarea::placeholder {
-	color: var(--color-text-muted);
+	color: var(--dc-text-muted);
 }
 
 label {
 	display: block;
-	font-family: var(--font-body);
-	font-size: var(--text-sm);
+	font-family: var(--dc-font-body);
+	font-size: var(--dc-size-2);
 	font-weight: 600;
 	color: #ffffff;
 	/* FIX #4: WCAG AA */
 	text-transform: uppercase;
 	letter-spacing: var(--letter-spacing-wide);
-	margin-bottom: var(--space-sm);
+	margin-bottom: var(--dc-space-sm);
 }
 
 /* ============================================
@@ -430,21 +355,21 @@ label {
 
 ul,
 ol {
-	padding-left: var(--space-xl);
-	margin-bottom: var(--space-md);
+	padding-left: var(--dc-space-xl);
+	margin-bottom: var(--dc-space-md);
 }
 
 li {
-	margin-bottom: var(--space-sm);
+	margin-bottom: var(--dc-space-sm);
 	color: var(--color-text-secondary);
 }
 
 li strong {
-	color: var(--color-brand-yellow);
+	color: var(--dc-accent);
 }
 
 ::marker {
-	color: var(--color-cyber-magenta);
+	color: var(--dc-accent-alt);
 }
 
 /* ============================================
@@ -452,15 +377,15 @@ li strong {
    ============================================ */
 
 a {
-	color: var(--color-neon-cyan);
+	color: var(--dc-link);
 	text-decoration: underline;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 2px;
-	transition: color var(--transition-fast);
+	transition: color var(--dc-dur-state) var(--dc-ease-enter);
 }
 
 a:hover {
-	color: var(--color-brand-yellow);
+	color: var(--dc-accent);
 	text-decoration-thickness: 2px;
 }
 
@@ -470,11 +395,11 @@ a:hover {
 
 code {
 	font-family: monospace;
-	font-size: var(--text-sm);
-	color: var(--color-toxic-green);
-	background: var(--color-bg-darker);
-	padding: var(--space-xs) var(--space-sm);
-	border: 1px solid var(--color-cyber-magenta);
+	font-size: var(--dc-size-2);
+	color: var(--dc-success);
+	background: var(--dc-surface-sunken);
+	padding: var(--dc-space-xs) var(--dc-space-sm);
+	border: 1px solid var(--dc-accent-alt);
 }
 
 /* ============================================
@@ -511,7 +436,7 @@ body::before {
 	}
 
 	main {
-		padding: var(--space-sm);
+		padding: var(--dc-space-sm);
 	}
 }
 
@@ -520,9 +445,9 @@ body::before {
    their icon 0-4px wide. Icons never shrink inside a button. */
 @media (max-width: 450px) {
 	button:not(:has(> svg:only-child)) {
-		padding: var(--space-sm) var(--space-md);
-		font-size: var(--text-sm);
-		min-height: 44px;
+		padding: var(--dc-space-sm) var(--dc-space-md);
+		font-size: var(--dc-size-2);
+		min-height: var(--dc-target-min);
 	}
 }
 
@@ -577,7 +502,7 @@ article li {
    Ensure all content is accessible with proper scrolling */
 article {
 	overflow-y: auto;
-	padding-bottom: var(--space-xl);
+	padding-bottom: var(--dc-space-xl);
 	/* Ensure bottom content is visible */
 }
 
@@ -586,7 +511,7 @@ article {
 article h1,
 article h2,
 article h3 {
-	color: var(--color-brand-yellow) !important;
+	color: var(--dc-accent) !important;
 }
 
 /* ============================================

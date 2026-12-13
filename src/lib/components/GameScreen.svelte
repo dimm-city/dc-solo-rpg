@@ -1229,9 +1229,9 @@
 		z-index: 300;
 		padding: 0.5rem 0.75rem;
 		background: #08080f;
-		color: var(--color-neon-cyan, #00ffff);
-		border: 2px solid var(--color-neon-cyan, #00ffff);
-		font-family: var(--font-body);
+		color: var(--dc-link);
+		border: 2px solid var(--dc-link);
+		font-family: var(--dc-font-body);
 		font-weight: 600;
 		text-decoration: none;
 		transform: translateY(calc(-100% - 1rem));
@@ -1270,7 +1270,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem;
+		gap: var(--dc-space-lg);
 		pointer-events: none;
 		container-type: size;
 	}
@@ -1291,20 +1291,20 @@
 
 	.static-die .die-outline {
 		fill: rgba(8, 8, 20, 0.9);
-		stroke: var(--color-neon-cyan, #00ffff);
+		stroke: var(--dc-link);
 		stroke-width: 3;
 		stroke-linejoin: round;
 	}
 
 	.static-die .die-face {
 		fill: none;
-		stroke: rgba(0, 255, 255, 0.25);
+		stroke: color-mix(in srgb, var(--dc-link) 25%, transparent);
 		stroke-width: 1.5;
 	}
 
 	.static-die text {
-		fill: #fff;
-		font-family: var(--font-body);
+		fill: var(--dc-text-strong);
+		font-family: var(--dc-font-body);
 		font-size: 30px;
 		font-weight: 600;
 	}
@@ -1351,10 +1351,10 @@
 	   scrolls; the marks stay */
 	.intro-scroll-area:has(:focus-visible)::after {
 		--intro-mark-out: calc(var(--dc-focus-offset) + var(--dc-focus-width));
-		inset-block: calc(var(--space-md) - var(--intro-mark-out));
+		inset-block: calc(var(--dc-space-md) - var(--intro-mark-out));
 		inset-inline: max(
 			0px,
-			calc((100% - min(30rem, 100% - 2 * var(--space-md))) / 2 - var(--intro-mark-out))
+			calc((100% - min(30rem, 100% - 2 * var(--dc-space-md))) / 2 - var(--intro-mark-out))
 		);
 	}
 
@@ -1380,10 +1380,10 @@
 		/* visual-layout-s-16: the intro lies outside the table's safe-area padding, so its text
 		   clears a landscape notch itself. Its right edge is the action column there (already
 		   inside the inset), so only the part of the inset it still covers counts. */
-		padding: var(--space-md);
-		padding-left: max(var(--space-md), env(safe-area-inset-left, 0px));
+		padding: var(--dc-space-md);
+		padding-left: max(var(--dc-space-md), env(safe-area-inset-left, 0px));
 		padding-right: max(
-			var(--space-md),
+			var(--dc-space-md),
 			calc(env(safe-area-inset-right, 0px) - var(--intro-right, 0px))
 		);
 		background-color: transparent;
@@ -1393,7 +1393,7 @@
 		/* The top space is a margin, not padding, so the clip edge (where the marks stand) is
 		   where the text starts and no line scrolls up into the marks; no line moves */
 		padding-top: 0;
-		margin-top: var(--space-md);
+		margin-top: var(--dc-space-md);
 	}
 
 	.intro-story-container .content.overflows:not(.at-end) {
@@ -1411,9 +1411,9 @@
 
 	/* What winning takes, in this game's numbers */
 	.intro-goal {
-		margin-top: var(--space-lg);
+		margin-top: var(--dc-space-lg);
 		font-weight: 600;
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	.intro-scroll-cue {
@@ -1423,20 +1423,20 @@
 		transform: translateX(-50%);
 		display: grid;
 		place-items: center;
-		width: 44px;
-		height: 44px;
+		width: var(--dc-target-min);
+		height: var(--dc-target-min);
 		padding: 0;
-		border: 1px solid rgba(0, 255, 255, 0.5);
+		border: 1px solid color-mix(in srgb, var(--dc-link) 50%, transparent);
 		border-radius: 50%;
 		background: rgba(8, 8, 20, 0.85);
-		color: var(--color-neon-cyan, #00ffff);
+		color: var(--dc-link);
 		cursor: pointer;
 	}
 
 	.intro-story-container .content h1 {
 		font-size: var(--text-2xl);
-		margin-bottom: var(--space-md);
-		color: var(--color-neon-cyan);
+		margin-bottom: var(--dc-space-md);
+		color: var(--dc-link);
 		letter-spacing: var(--dc-type-heading-tracking);
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-wrap: balance;
@@ -1446,26 +1446,26 @@
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the
 	   display face, which misreads at small sizes */
 	.intro-story-container .content :global(:is(h2, h3)) {
-		font-family: var(--font-ui, var(--font-body));
+		font-family: var(--dc-font-label);
 		font-weight: var(--font-ui-weight, 600);
 		letter-spacing: var(--tracking-ui, 0.08em);
 		text-transform: uppercase;
 		text-shadow: none;
-		margin-bottom: var(--space-xs);
+		margin-bottom: var(--dc-space-xs);
 	}
 
 	.intro-story-container .content :global(h2) {
 		font-size: var(--text-xl);
-		margin-top: var(--space-lg);
+		margin-top: var(--dc-space-lg);
 	}
 
 	.intro-story-container .content :global(h3) {
-		font-size: var(--text-lg);
-		margin-top: var(--space-md);
+		font-size: var(--dc-size-4);
+		margin-top: var(--dc-space-md);
 	}
 
 	.intro-story-container .content :global(p) {
-		margin-bottom: var(--space-sm);
+		margin-bottom: var(--dc-space-sm);
 		font: var(--dc-type-body);
 		color: var(--dc-text-body);
 	}
@@ -1485,9 +1485,9 @@
 		/* One column the screen's width: no row (the header with large text, say) can widen it */
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: min-content 1fr min-content;
-		row-gap: 0.5rem;
+		row-gap: var(--dc-space-sm);
 		/* DP-1-13: the bottom clears the home indicator (--safe-bottom, styles.css) */
-		padding: 0.5rem 0.5rem max(0.5rem, var(--safe-bottom, 0px));
+		padding: var(--dc-space-sm) var(--dc-space-sm) max(var(--dc-space-sm), var(--safe-bottom, 0px));
 		box-sizing: border-box;
 		grid-template-areas:
 			'status-area'
@@ -1502,7 +1502,7 @@
 	   display: contents, which takes no opacity.) */
 	.status-display-area :global(:is(.dock-toolbar, .dock-hud)),
 	.main-screen-area > :global(.context-text-background) {
-		transition: opacity 300ms ease-out 300ms;
+		transition: opacity var(--dc-dur-overlay) ease-out var(--dc-dur-overlay);
 	}
 
 	/* Portrait: the readout ends at the step anchor's top, less the notice tab's 11px below its
@@ -1538,7 +1538,7 @@
 	.main-screen-area {
 		/* The step anchor's height: the hint line (20px + 4px), the 46px button (the library Button's one-line face) and the room
 		   under it. The reduced-motion roll stops 12px above it. */
-		--step-anchor-h: calc(24px + 46px + var(--space-md, 1rem));
+		--step-anchor-h: calc(24px + 46px + var(--dc-space-md));
 		grid-area: main-screen-area;
 		cursor: pointer;
 		width: 100%;
@@ -1604,7 +1604,7 @@
 	   top clears a notch in a home-screen app; the bottom already clears the home indicator. */
 	@media (max-width: 600px) and (orientation: portrait) {
 		.ui-content-layer {
-			padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+			padding-top: max(var(--dc-space-sm), env(safe-area-inset-top, 0px));
 		}
 
 		.status-display-area {
@@ -1625,8 +1625,8 @@
 
 		.ui-content-layer {
 			row-gap: 0.375rem;
-			padding: 0.375rem max(0.5rem, env(safe-area-inset-right))
-				max(0.375rem, var(--safe-bottom, 0px)) max(0.5rem, env(safe-area-inset-left));
+			padding: 0.375rem max(var(--dc-space-sm), env(safe-area-inset-right))
+				max(0.375rem, var(--safe-bottom, 0px)) max(var(--dc-space-sm), env(safe-area-inset-left));
 		}
 
 		/* The readout takes the table left of the button column: its left edge on the HUD's,
@@ -1667,7 +1667,7 @@
 		.static-roll {
 			right: var(--action-col);
 			top: calc(14px + 16px + 1.75rem * 1.15 + 17px + 3rem + 18px + 0.6875rem + 12px);
-			bottom: 8px;
+			bottom: var(--dc-space-sm);
 		}
 
 		.static-die {

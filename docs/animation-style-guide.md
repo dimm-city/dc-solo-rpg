@@ -14,17 +14,17 @@ never disagree. `styles.css` defines no motion numbers of its own; a unit test c
 
 | Token (JS)                             | CSS                       | Value     | Use                                              |
 | -------------------------------------- | ------------------------- | --------- | ------------------------------------------------ |
-| `ANIMATION_DURATION.STATE`             | `--dur-state`             | 120ms     | Hover, press, a chip or label changing           |
-| `ANIMATION_DURATION.ENTER`             | `--dur-enter`             | 200ms     | Anything entering or leaving; screen swaps       |
-| `ANIMATION_DURATION.OVERLAY`           | `--dur-overlay`           | 300ms     | A dialog or overlay opening                      |
-| `ANIMATION_DURATION.BEAT`              | `--dur-beat`              | 400ms     | A held moment: a King igniting, Salvation unlock |
+| `ANIMATION_DURATION.STATE`             | `--dc-dur-state`          | 120ms     | Hover, press, a chip or label changing           |
+| `ANIMATION_DURATION.ENTER`             | `--dc-dur-enter`          | 200ms     | Anything entering or leaving; screen swaps       |
+| `ANIMATION_DURATION.OVERLAY`           | `--dc-dur-overlay`        | 300ms     | A dialog or overlay opening                      |
+| `ANIMATION_DURATION.BEAT`              | `--dc-dur-beat`           | 400ms     | A held moment: a King igniting, Salvation unlock |
 | `ANIMATION_DURATION.SEQUENCE_MAX`      | `--dur-sequence-max`      | 1.5s      | The longest any staged sequence may run          |
 | `AMBIENT` / `AMBIENT_SLOW`             | `--dur-ambient(-slow)`    | 4s / 8s   | The only periods allowed for ambient loops       |
 | `ANIMATION_DURATION.RESULT_HOLD`       | (none)                    | 2s        | A roll's result holds, then the game moves on    |
 | `ANIMATION_DURATION.DEAL_HOLD`         | (none)                    | 3s        | The task roll's result before the first card     |
 | `ANIMATION_DURATION.DEAL_BEAT`         | (none)                    | 1s        | The first card after the voice reads the roll    |
-| `ANIMATION_EASING.CUBIC_OUT`           | `--ease-enter`            | cubic out | Entering, state changes                          |
-| `ANIMATION_EASING.CUBIC_IN`            | `--ease-exit`             | cubic in  | Leaving                                          |
+| `ANIMATION_EASING.CUBIC_OUT`           | `--dc-ease-enter`         | cubic out | Entering, state changes                          |
+| `ANIMATION_EASING.CUBIC_IN`            | `--dc-ease-exit`          | cubic in  | Leaving                                          |
 | `ANIMATION_DISTANCE.RISE`              | `--rise-enter`            | 8px       | The most an entering element moves               |
 | `ANIMATION_DURATION.DICE_SINK`         | `--dur-dice-sink`         | 800ms     | Landed dice sinking and fading beneath the board |
 | `ANIMATION_EASING.DICE_SINK`           | `--ease-dice-sink`        | in-out    | The sink's curve: (0.4, 0, 0.6, 1)               |
@@ -32,7 +32,7 @@ never disagree. `styles.css` defines no motion numbers of its own; a unit test c
 | `ANIMATION_DURATION.DRAW_PAUSE`        | (none)                    | 100ms     | The gap between one card and the next            |
 
 The older names still work and follow the standard: `FAST` = 120, `NORMAL` = 200, `SLOW` = 300;
-`--transition-fast/base/slow` = 120/200/300ms; `--anim-fast` = 200ms. `CARD_DISMISS` (600ms),
+The CSS reads the library's `--dc-dur-*` and `--dc-ease-*`; the `--transition-*`, `--anim-*` and `--ease-out` names are gone. `CARD_DISMISS` (600ms),
 `DICE_*`, `STORY_MODE` and `ROUND_TRANSITION` keep their values until their owners retime them
 (the review asks for a 220ms card dismiss).
 
@@ -301,8 +301,8 @@ Is it story mode navigation?
 <style>
 	.status-btn {
 		transition:
-			background-color var(--dur-state) var(--ease-enter),
-			transform var(--dur-state) var(--ease-enter);
+			background-color var(--dc-dur-state) var(--dc-ease-enter),
+			transform var(--dc-dur-state) var(--dc-ease-enter);
 	}
 
 	.status-btn:hover {
@@ -648,9 +648,9 @@ CARD_DISMISS (600ms)  → Animation completes
 
 		/* State changes use the 120ms token; the glow is static (no infinite pulse) */
 		transition:
-			background-color var(--dur-state) var(--ease-enter),
-			transform var(--dur-state) var(--ease-enter),
-			box-shadow var(--dur-state) var(--ease-enter);
+			background-color var(--dc-dur-state) var(--dc-ease-enter),
+			transform var(--dc-dur-state) var(--dc-ease-enter),
+			box-shadow var(--dc-dur-state) var(--dc-ease-enter);
 	}
 
 	.augmented-button:hover {

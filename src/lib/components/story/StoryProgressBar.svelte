@@ -57,7 +57,7 @@
 
 	.progress-fill {
 		height: 100%;
-		background: linear-gradient(90deg, var(--color-cyber-magenta), var(--color-neon-cyan));
+		background: linear-gradient(90deg, var(--dc-accent-alt), var(--dc-link));
 		transform-origin: left center;
 		transition: transform 200ms cubic-bezier(0.4, 0, 0.6, 1);
 	}
@@ -85,7 +85,7 @@
 		border: 1px solid rgba(255, 255, 255, 0.2);
 		border-radius: 4px;
 		color: #aebbcc;
-		font-family: var(--font-body);
+		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
@@ -104,7 +104,7 @@
 		height: 4px;
 		margin-left: -2px;
 		border-radius: 50%;
-		background: var(--color-cyber-magenta);
+		background: var(--dc-accent-alt);
 	}
 
 	.progress-marker:hover {
@@ -113,7 +113,7 @@
 
 	.progress-marker.active {
 		background: rgba(0, 255, 255, 0.16);
-		border-color: var(--color-neon-cyan);
+		border-color: var(--dc-link);
 		color: #fff;
 	}
 

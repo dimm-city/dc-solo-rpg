@@ -98,8 +98,8 @@
 		align-items: center;
 		justify-content: center;
 		height: 100vh;
-		padding: var(--space-xl);
+		padding: var(--dc-space-xl);
 		text-align: center;
-		color: var(--color-text-primary);
+		color: var(--dc-text-body);
 	}
 </style>

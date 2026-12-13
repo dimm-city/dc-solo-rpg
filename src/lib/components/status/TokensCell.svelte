@@ -54,7 +54,6 @@
 	data-tier={tier}
 	data-testid="hud-tokens"
 	title={unlocked ? undefined : 'Find the Ace of Hearts to unlock Salvation'}
-	style="--hud-beat: {ANIMATION_DURATION.BEAT}ms; --hud-enter: {ANIMATION_DURATION.ENTER}ms"
 >
 	<span class="tint" aria-hidden="true"></span>
 	<span class="fx fx-flash" aria-hidden="true"></span>
@@ -100,12 +99,12 @@
 	/* The tier ladder (DP-1-02): tint colour at its top alpha, value colour, label colour.
 	   The bar follows the value colour. */
 	.tokens {
-		--tint-color: #ffd700;
+		--tint-color: var(--dc-accent);
 		--tint-alpha: 0;
-		--value-color: #ffd700;
-		--label-color: #ffd700;
+		--value-color: var(--dc-accent);
+		--label-color: var(--dc-accent);
 		--bar-color: var(--value-color);
-		--bar-glow: rgba(255, 215, 0, 0.45);
+		--bar-glow: color-mix(in srgb, var(--dc-accent) 45%, transparent);
 	}
 	.tier-half {
 		--tint-alpha: 0.06;
@@ -134,7 +133,7 @@
 	/* Locked: the same layout, dimmed, with the lock in the foot row */
 	.tokens.locked {
 		--tint-alpha: 0;
-		--value-color: rgba(255, 255, 255, 0.6);
+		--value-color: var(--dc-text-muted);
 		--label-color: rgba(255, 255, 255, 0.72);
 		--max-color: rgba(255, 255, 255, 0.5);
 	}
@@ -143,7 +142,7 @@
 		justify-self: center;
 		width: var(--hud-foot, 16px);
 		height: var(--hud-foot, 16px);
-		color: rgba(255, 255, 255, 0.6);
+		color: var(--dc-text-muted);
 	}
 
 	/* More tokens than at the start (Hard): the bar is full and striped */
@@ -164,15 +163,15 @@
 		opacity: 0;
 	}
 	.unlocking .fx-flash {
-		background: var(--color-brand-yellow, #ffd700);
-		animation: aceFlash var(--hud-beat) var(--ease-enter, ease-out);
+		background: var(--dc-accent);
+		animation: aceFlash var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 	.unlocking .fx-ring {
-		border: 2px solid var(--color-brand-yellow, #ffd700);
-		animation: aceRing var(--hud-beat) var(--ease-enter, ease-out) var(--hud-enter);
+		border: 2px solid var(--dc-accent);
+		animation: aceRing var(--dc-dur-beat) var(--dc-ease-enter) var(--dc-dur-enter);
 	}
 	.unlocking .hud-readout {
-		animation: aceStrike var(--hud-beat) var(--ease-enter, ease-out) backwards;
+		animation: aceStrike var(--dc-dur-beat) var(--dc-ease-enter) backwards;
 	}
 
 	@keyframes aceFlash {
