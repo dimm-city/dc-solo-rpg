@@ -235,6 +235,13 @@
 		overflow-y: auto;
 		/* The panel lets clicks through to the table; its text takes them, to scroll */
 		pointer-events: auto;
+		/* While text is hidden below, a faint cyan glow on the bottom edge says so; scrolled to
+		   the end (or with nothing hidden) the cover, which scrolls with the text, hides it */
+		background:
+			linear-gradient(to top, rgb(12 12 22) 40%, rgb(12 12 22 / 0)) bottom / 100% 24px no-repeat
+				local,
+			linear-gradient(to top, rgb(0 255 255 / 0.45), rgb(0 255 255 / 0)) bottom / 100% 14px
+				no-repeat scroll;
 	}
 
 	.context-block {

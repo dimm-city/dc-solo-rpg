@@ -393,7 +393,10 @@
 				mainScreenEl.getBoundingClientRect().bottom - stepAnchorEl.getBoundingClientRect().top
 			)
 		);
-		if (reserve !== anchorReserve) anchorReserve = reserve;
+		// Written in the next frame, so the observer's own callback never resizes what it watches
+		requestAnimationFrame(() => {
+			if (reserve !== anchorReserve) anchorReserve = reserve;
+		});
 	}
 	$effect(() => {
 		if (!mainScreenEl || !stepAnchorEl) {
@@ -1218,7 +1221,7 @@
 		left: 0;
 		right: 0;
 		top: 44%;
-		bottom: calc(var(--step-anchor-h) + 12px);
+		bottom: calc(var(--anchor-reserve, var(--step-anchor-h)) + 12px);
 		z-index: 2;
 		display: flex;
 		align-items: center;
@@ -1439,9 +1442,10 @@
 		transition: opacity 300ms ease-out 300ms;
 	}
 
-	/* Portrait: the readout ends at the step anchor's top, and its text scrolls if it must */
+	/* Portrait: the readout ends at the step anchor's top, less the notice tab's 11px below its
+	   edge, and its text scrolls if it must */
 	.main-screen-area > :global(.context-text-background) {
-		bottom: var(--anchor-reserve, 0px);
+		bottom: calc(var(--anchor-reserve, 0px) + 11px);
 	}
 
 	.behind-intro .status-display-area :global(:is(.dock-toolbar, .dock-hud)),
