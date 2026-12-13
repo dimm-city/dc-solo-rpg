@@ -224,7 +224,9 @@
 		const list = homeGameList(getCustomGames(), getSourceGames(), games);
 		gameSaveData = await readSaveData(list);
 		allGames = list;
-		firstSlug = latestSaveSlug;
+		// Only on the visit's first load: a later reload of the list (an upload, a removed game, a
+		// source's games arriving) keeps the cards where they are
+		if (!gamesLoaded) firstSlug = latestSaveSlug;
 	}
 
 	async function updateSaveData() {

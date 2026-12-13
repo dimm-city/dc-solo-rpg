@@ -263,8 +263,6 @@
 
 	.game-meta {
 		display: flex;
-		/* With large text the tag drops to its own line, inside the card's inset */
-		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-sm);
 		margin: 0;
@@ -427,6 +425,12 @@
 		.game-card-title {
 			font-size: 1.125rem;
 			letter-spacing: 0;
+		}
+
+		/* The Custom chip goes under the session time when both do not fit (320px), so it keeps
+		   the inset instead of running to the frame */
+		.game-meta {
+			flex-wrap: wrap;
 		}
 	}
 

@@ -2,7 +2,7 @@
 // seed: tests/seed.spec.ts
 
 import { test, expect, type Page } from '@playwright/test';
-import { addSecondGameCard, openHomePage } from './helpers';
+import { addSecondGameCard, BUILT_IN_GAME, openHomePage } from './helpers';
 
 const SLUG = 'ghost-in-the-machine';
 const GAME_TITLE = 'Locked in the Tech District';
@@ -262,6 +262,8 @@ test.describe('Game start, saves and confirmations', () => {
 	test('should put the newest save first when home loads, and keep the cards in place while there', async ({
 		page
 	}) => {
+		// No entrance animation, so a card's place can be measured at once
+		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await openHomePage(page);
 		await addSecondGameCard(page);
 		const slugs = await page
@@ -288,7 +290,7 @@ test.describe('Game start, saves and confirmations', () => {
 				});
 			}, slug);
 			await page.goto('/');
-			await expect(page.locator('.game-card')).toHaveCount(2);
+			await expect(page.locator('.game-card').first()).toBeVisible();
 		};
 		const order = () =>
 			page
@@ -303,15 +305,62 @@ test.describe('Game start, saves and confirmations', () => {
 		await saveThenReload(SLUG);
 		expect(await order()).toEqual([SLUG, other]);
 
-		// Delete save on the first card: it stays first, focus stays on it, the page does not jump
-		const scrollBefore = await page.evaluate(() => window.scrollY);
-		await card(page).getByRole('button', { name: 'Delete save' }).click();
-		const modal = await confirmation(page, 'Delete save');
-		await modal.getByRole('button', { name: 'Delete save', exact: true }).click();
-		await expect(card(page).getByRole('button', { name: 'Play' })).toBeVisible();
+		/** The page scrolls inside main, not the window */
+		const scrollTop = () => page.evaluate(() => document.querySelector('main')?.scrollTop ?? 0);
+		const firstTop = async () => (await card(page).boundingBox())!.y;
+		/** Bring the first card's Delete save into view (as a click would) before measuring */
+		const showDeleteSave = () =>
+			card(page).getByRole('button', { name: 'Delete save' }).scrollIntoViewIfNeeded();
+		const deleteFirstSave = async () => {
+			await card(page).getByRole('button', { name: 'Delete save' }).click();
+			const modal = await confirmation(page, 'Delete save');
+			await modal.getByRole('button', { name: 'Delete save', exact: true }).click();
+			await expect(card(page).getByRole('button', { name: 'Play' })).toBeVisible();
+		};
 
+		// Delete save on the first card: it stays first, focus stays on it, the page does not jump
+		await showDeleteSave();
+		const scroll = await scrollTop();
+		const top = await firstTop();
+		await deleteFirstSave();
 		expect(await order()).toEqual([SLUG, other]);
 		await expect(card(page).getByRole('button', { name: 'Play' })).toBeFocused();
-		expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+		expect(await scrollTop()).toBe(scroll);
+		expect(await firstTop()).toBe(top);
+
+		// ...then an upload in the same visit reloads the list: the cards keep their places
+		await page.locator('input[type="file"]').setInputFiles({
+			name: 'third-game.game.md',
+			mimeType: 'text/markdown',
+			buffer: Buffer.from(
+				BUILT_IN_GAME.replace('title: Locked in the Tech District', 'title: Third Game')
+			)
+		});
+		await expect(page.locator('.game-card')).toHaveCount(3);
+		const third = (await order()).find((slug) => slug !== SLUG && slug !== other)!;
+		expect((await order()).slice(0, 2)).toEqual([SLUG, other]);
+		expect(await scrollTop()).toBe(scroll);
+		expect(await firstTop()).toBe(top);
+
+		// Delete save on the first card, then Remove game in the same visit: the same
+		await saveThenReload(other);
+		await saveThenReload(SLUG);
+		await expect(page.locator('.game-card')).toHaveCount(3);
+		expect((await order())[0]).toBe(SLUG);
+		await deleteFirstSave();
+		// The × sits beside the last card, in its wrapper; clicking it scrolls that card into view
+		await page
+			.locator('.game-card-wrapper', { has: page.getByTestId(`game-card-${third}`) })
+			.getByRole('button', { name: 'Remove custom game' })
+			.click();
+		const remove = await confirmation(page, 'Remove game');
+		// The first card's place in the list (the page may get shorter at its end, so it is read
+		// against the scroller, not the screen)
+		const placeInList = async () => (await firstTop()) + (await scrollTop());
+		const place = await placeInList();
+		await remove.getByRole('button', { name: 'Remove game', exact: true }).click();
+		await expect(page.locator('.game-card')).toHaveCount(2);
+		expect(await order()).toEqual([SLUG, other]);
+		expect(await placeInList()).toBe(place);
 	});
 });
