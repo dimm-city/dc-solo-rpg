@@ -58,9 +58,29 @@
 
 	const clauses = $derived(toClauses(resultLine));
 	const noticeClauses = $derived(toClauses(contextText?.notice));
+	/** The notice tab's height: GameScreen keeps room under the panel for the part that hangs below */
+	let noticeHeight = $state(0);
+	/** Svelte action: keeps noticeHeight to the tab's height (it wraps with large text) */
+	function measureNotice(node) {
+		const update = () => (noticeHeight = node.offsetHeight);
+		const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+		observer?.observe(node);
+		update();
+		return {
+			destroy() {
+				observer?.disconnect();
+				noticeHeight = 0;
+			}
+		};
+	}
 </script>
 
-<div class="context-text-background">
+<div
+	class="context-text-background"
+	style:--notice-hang={contextText?.notice && noticeHeight
+		? `calc(${noticeHeight}px - 0.6875rem)`
+		: null}
+>
 	{#if contextText}
 		<div class="readout" data-testid="readout" transition:fade={{ duration: STATE_MS }}>
 			<span class="readout-frame" data-augmented-ui="tl-clip br-clip border" aria-hidden="true"
@@ -111,6 +131,7 @@
 					class="readout-tab notice-tab"
 					data-augmented-ui="tl-clip br-clip border"
 					data-testid="context-notice"
+					use:measureNotice
 					transition:fade={{ duration: STATE_MS }}
 				>
 					{#each noticeClauses as clause, index (index)}{#if index > 0}{BREAK}{/if}<span
@@ -330,6 +351,19 @@
 
 	.clause {
 		white-space: nowrap;
+	}
+
+	/* A notice clause wider than the tab (large text on a narrow phone) wraps inside itself
+	   rather than being cut; clauses that fit still break only between each other */
+	.notice-tab .clause {
+		display: inline-block;
+		max-width: 100%;
+		white-space: normal;
+	}
+
+	/* The tab's top 0.6875rem lies inside the panel: the panel's last line ends above it */
+	.readout:has(> .notice-tab) {
+		padding-bottom: max(var(--pad-bottom), calc(0.6875rem + 6px));
 	}
 
 	/* The modifier the roll earned, in its HUD colour (the rule is on the hint line) */

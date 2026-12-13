@@ -1470,14 +1470,15 @@
 	}
 
 	/* Portrait: the readout ends at the step anchor's top, less the notice tab's 11px below its
-	   edge, and its text scrolls if it must. While a notice shows, that room is the tab's own
-	   (0.6875rem: 11px at the default size, more with large text, as the tab grows) */
+	   edge, and its text scrolls if it must. While a notice shows, that room is the part of the
+	   tab that hangs below the panel, as measured (ContextBackground sets --notice-hang): more
+	   with large text, and more again when the notice wraps */
 	.main-screen-area > :global(.context-text-background) {
 		bottom: calc(var(--anchor-reserve, 0px) + 11px);
 	}
 
 	.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
-		bottom: calc(var(--anchor-reserve, 0px) + max(11px, 0.6875rem));
+		bottom: calc(var(--anchor-reserve, 0px) + max(11px, var(--notice-hang, 0.6875rem)));
 	}
 
 	.behind-intro .status-display-area :global(:is(.dock-toolbar, .dock-hud)),
