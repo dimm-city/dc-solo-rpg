@@ -1177,6 +1177,7 @@
 	message="Your progress is saved. Pick it up from home."
 	confirmLabel="Exit game"
 	cancelLabel="Keep playing"
+	destructive={false}
 	onconfirm={handleExitConfirm}
 	oncancel={handleExitCancel}
 />
