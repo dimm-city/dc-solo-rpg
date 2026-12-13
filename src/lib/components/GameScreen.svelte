@@ -1646,6 +1646,16 @@
 			max-height: calc(100% - max(11px, var(--notice-hang, 0.6875rem)));
 		}
 
+		/* A column, so the cap reaches the readout and its text scrolls inside it (in a row the
+		   readout spilled past the cap and took the notice off the screen) */
+		.main-screen-area > :global(.context-text-background) {
+			flex-direction: column;
+		}
+
+		.main-screen-area > :global(.context-text-background > .readout) {
+			min-height: 0;
+		}
+
 		/* The reduced-motion roll: left of the action column, 12px under the readout and its
 		   notice tab (the readout's fixed landscape height: its 14px top, 16px padding, one
 		   28px title line, the hairline and its 8px gaps, the 2-line body, 18px padding, then
