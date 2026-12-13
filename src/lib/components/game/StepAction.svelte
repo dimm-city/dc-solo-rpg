@@ -142,6 +142,14 @@
 		box-sizing: border-box;
 	}
 
+	/* Narrow rows, and large text (30rem is 960px at 200%): smaller side padding, so a long
+	   label fits the row instead of pushing the face past the screen's edge */
+	@media (max-width: 30rem) {
+		.step-action {
+			--dc-button-padding-inline: var(--dc-space-sm);
+		}
+	}
+
 	/* The modifier line: its own reserved line above the button, sentence case, in the HUD's
 	   colour for the modifier (14.5:1 and 8.3:1 on the table) */
 	.step-hint {
@@ -220,7 +228,7 @@
 		opacity: 0.5;
 	}
 
-	/* Landscape phones: a 16px label in the action column, and a 12px hint that fits it */
+	/* Landscape phones: the 14px label in the action column, and a 12px hint that fits it */
 	@media (max-height: 500px) and (orientation: landscape) {
 		.step-hint {
 			font-size: 0.75rem;
