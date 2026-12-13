@@ -217,7 +217,6 @@ h6 {
 
 h1 {
 	font-size: var(--text-4xl);
-	text-shadow: var(--text-glow-yellow);
 	letter-spacing: var(--letter-spacing-widest);
 	margin-bottom: var(--space-lg);
 	/* FIX #2 */
@@ -592,7 +591,6 @@ article h1,
 article h2,
 article h3 {
 	color: var(--color-brand-yellow) !important;
-	text-shadow: var(--text-glow-yellow);
 }
 
 /* ============================================

@@ -107,8 +107,8 @@
 
 <style>
 	.game-over {
-		--ending-accent: #ff2a6d;
-		--ending-glow: #ff00ff;
+		--ending-accent: var(--dc-danger);
+		--ending-glow: var(--dc-accent-alt);
 		--ending-message: #9ff7ff;
 
 		position: relative;
@@ -123,8 +123,8 @@
 	}
 
 	.game-over.victory {
-		--ending-accent: #ffe400;
-		--ending-glow: rgba(0, 255, 100, 0.6);
+		--ending-accent: var(--dc-accent);
+		--ending-glow: color-mix(in srgb, var(--dc-success) 60%, transparent);
 		--ending-message: #7dffb3;
 	}
 
