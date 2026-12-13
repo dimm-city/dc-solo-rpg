@@ -217,7 +217,7 @@ test.describe('About page', () => {
 		await expect(page.locator('.about-credit')).toContainText('Chris Bissette');
 		await expect(page.locator('body')).not.toContainText('Dimm City Solo RPG');
 
-		const column = await page.locator('.static-column').boundingBox();
+		const column = await page.locator('.dcg-static__column').boundingBox();
 		expect(column!.width).toBeLessThanOrEqual(720);
 	});
 

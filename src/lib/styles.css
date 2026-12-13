@@ -23,14 +23,11 @@
 	/* === CORE BRAND COLORS === */
 	--color-brand-yellow: var(--dc-palette-yellow);
 	--color-cyber-magenta: var(--dc-palette-magenta);
-	--color-cyber-magenta-alt: hsl(277, 87%, 53%);
 	--color-neon-cyan: var(--dc-palette-cyan);
 	--color-toxic-green: var(--dc-palette-green);
 
 	/* === BACKGROUNDS === */
 	--color-bg-primary: var(--dc-surface-page);
-	--color-bg-secondary: var(--dc-surface-raised);
-	--color-bg-tertiary: var(--dc-palette-grey-3);
 	--color-bg-darker: var(--dc-surface-sunken);
 
 	/* === TEXT COLORS === */
@@ -62,13 +59,11 @@
 	/* === SHARED UI TOKENS === */
 	--color-danger: var(--dc-danger); /* danger only: Kings, Stability loss, critical states */
 	--frame-border: linear-gradient(135deg, var(--color-neon-cyan), var(--color-cyber-magenta));
-	--content-max: 720px; /* desktop reading column */
 	/* The reading measure for running text (visual-layout-s-17): in em, not ch, because Inter's
 	   "0" is wider than its average letter (65ch rendered 85-95 characters), so it holds at 16px
 	   and 18px alike. Measured over every card story, intro paragraph and Guide line: about 65
 	   characters a line, never more than 70 (34em reached 79 on narrow-lettered lines). */
 	--measure: var(--dc-measure);
-	--cta-max: 480px; /* primary button max width on desktop */
 	/* The bottom safe area (the home indicator): every bottom inset reads this, so a capture
 	   can force it (DP-1-13) */
 	--safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -97,8 +92,6 @@
 	--line-height-relaxed: 1.75;
 
 	/* Letter Spacing */
-	--letter-spacing-tight: -0.02em;
-	--letter-spacing-normal: 0;
 	--letter-spacing-wide: 0.05em;
 	--letter-spacing-wider: 0.1em;
 	--letter-spacing-widest: 0.15em;
@@ -118,31 +111,17 @@
 	/* 48px */
 	--space-3xl: var(--dc-space-3xl);
 	/* 64px */
-	--space-4xl: var(--dc-space-4xl);
-	/* 96px */
 
 	/* === BORDERS === */
-	--border-width-thin: 1px;
 	--border-width-default: 2px;
-	--border-width-thick: 3px;
 
 	/* === EFFECTS === */
 
 	/* Neon Glow Shadows */
 	--glow-yellow: 0 0 10px rgba(255, 215, 0, 0.3);
-	--glow-yellow-strong: 0 0 15px rgba(255, 215, 0, 0.4);
-	--glow-magenta: 0 0 10px rgba(217, 70, 239, 0.3);
-	--glow-cyan: 0 0 10px rgba(0, 255, 255, 0.3);
 
 	/* Text Shadows */
 	--text-glow-yellow: 0 0 8px rgba(255, 215, 0, 0.4), 0 0 16px rgba(255, 215, 0, 0.2);
-	--text-glow-cyan: 0 0 6px rgba(0, 255, 255, 0.4), 0 0 12px rgba(0, 255, 255, 0.2);
-	--text-glow-magenta: 0 0 8px rgba(217, 70, 239, 0.4), 0 0 16px rgba(217, 70, 239, 0.2);
-
-	/* Drop Shadows */
-	--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-	--shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
 
 	/* === MOTION ===
 	   Durations and easings (--dur-*, --ease-*, and the older --transition-* and --anim-*
@@ -151,39 +130,6 @@
 
 	/* === AUGMENTED UI SIZES === */
 	--aug-clip-xs: 8px;
-	--aug-clip-sm: 10px;
-	--aug-clip-md: 12px;
-	--aug-clip-lg: 14px;
-
-	/* === AUGMENTED UI BORDERS === */
-	--aug-border-thin: 2px;
-	--aug-border-default: 3px;
-	--aug-border-thick: 4px;
-
-	/* === AUGMENTED BUTTON GLOWS === */
-	--glow-cta-primary: drop-shadow(0 0 8px rgba(217, 70, 239, 0.35))
-		drop-shadow(0 0 16px rgba(255, 215, 0, 0.2));
-	--glow-cta-primary-hover: drop-shadow(0 0 12px rgba(255, 215, 0, 0.4))
-		drop-shadow(0 0 20px rgba(217, 70, 239, 0.3));
-	--glow-cta-secondary: drop-shadow(0 0 6px rgba(217, 70, 239, 0.3))
-		drop-shadow(0 0 12px rgba(217, 70, 239, 0.2));
-	--glow-cta-secondary-hover: drop-shadow(0 0 10px rgba(255, 215, 0, 0.35))
-		drop-shadow(0 0 16px rgba(217, 70, 239, 0.25));
-
-	/* === AUGMENTED BUTTON ATMOSPHERIC EFFECTS === */
-	--aug-atmosphere-primary: radial-gradient(
-		ellipse at center,
-		rgba(217, 70, 239, 0.08) 0%,
-		rgba(160, 32, 240, 0.04) 40%,
-		transparent 70%
-	);
-
-	--aug-atmosphere-secondary: radial-gradient(
-		ellipse at center,
-		rgba(217, 70, 239, 0.05) 0%,
-		rgba(160, 32, 240, 0.025) 40%,
-		transparent 70%
-	);
 }
 
 /* ============================================
@@ -271,7 +217,6 @@ h6 {
 
 h1 {
 	font-size: var(--text-4xl);
-	text-shadow: var(--text-glow-yellow);
 	letter-spacing: var(--letter-spacing-widest);
 	margin-bottom: var(--space-lg);
 	/* FIX #2 */
@@ -342,7 +287,6 @@ p {
 p,
 li,
 dd,
-.confirm-message,
 .round-text {
 	text-wrap: pretty;
 }
@@ -383,83 +327,28 @@ main {
 	height: 100dvh;
 }
 
-.main {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-lg);
+/* A game is on screen (the library's GameLayout, .dcg-game-layout): the app's own header and footer
+   give way and the page's scroller stops. NV-03: these hold only while a game is on screen (:has),
+   because a route's stylesheet stays loaded after a client-side navigation away from it. */
+body:has(.dcg-game-layout) > header,
+body:has(.dcg-game-layout) > footer {
+	display: none;
 }
 
-/* ============================================
-   HERO SECTION
-   ============================================ */
-
-.hero {
-	text-align: center;
-	padding: clamp(var(--space-lg), 4vw, var(--space-2xl)) var(--space-md);
-	margin-bottom: var(--space-lg);
-	position: relative;
+main:has(.dcg-game-layout) {
+	padding: 0;
+	margin: 0;
+	height: 100vh;
+	height: 100dvh; /* the visible viewport, under Android's browser bars */
+	overflow: hidden;
 }
 
-.hero h1 {
-	font-size: clamp(1.75rem, 4vw, 2.5rem);
-	margin-bottom: var(--space-md);
-	/* Enhanced glow for hero prominence */
-	text-shadow:
-		0 0 10px rgba(255, 215, 0, 0.5),
-		0 0 20px rgba(255, 215, 0, 0.3),
-		0 0 30px rgba(255, 215, 0, 0.15);
-}
-
-.hero p {
-	font-family: var(--font-mono);
-	font-size: var(--text-base);
-	font-weight: 700;
-	color: var(--color-neon-cyan);
-	text-transform: uppercase;
-	letter-spacing: var(--letter-spacing-widest);
-	/* Badge-like styling */
-	display: inline-block;
-	padding: var(--space-xs) var(--space-lg);
-	background: rgba(0, 255, 255, 0.1);
-	border: 2px solid var(--color-neon-cyan);
-	border-radius: 2px;
-	box-shadow:
-		0 0 10px rgba(0, 255, 255, 0.3),
-		inset 0 0 10px rgba(0, 255, 255, 0.05);
-	text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
-}
-
-/* ============================================
-   FORM CONTAINER - CYBERPUNK BORDER
-   ============================================ */
-
-.form-container {
-	position: relative;
-	/* background: var(--color-bg-secondary);
-	border: var(--border-width-thick) solid var(--color-cyber-magenta);
-	box-shadow: var(--shadow-lg); */
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	/* Align to top to prevent content overflow */
-	overflow: visible;
-	/* Allow neural effects and glows to extend */
-	margin: var(--space-xs);
-	min-height: 0;
-	/* CRITICAL: Allow flex child to shrink */
-	max-width: 100%;
-	/* CRITICAL: Prevent horizontal overflow */
-	box-sizing: border-box;
-	/* Include padding/border in width */
-
-	/* Augmented UI for cyberpunk corners */
-	--aug-border-all: var(--border-width-thick);
-	--aug-border-bg: var(--color-cyber-magenta);
-	--aug-tl: var(--aug-clip-lg);
-	--aug-tr: var(--aug-clip-lg);
-	--aug-bl: var(--aug-clip-lg);
-	--aug-br: var(--aug-clip-lg);
+/* A phone, or a short window: toolbar elements may stand out of the page */
+@media (max-width: 450px) or (max-height: 600px) {
+	main:has(.dcg-game-layout),
+	body:has(.dcg-game-layout) {
+		overflow: visible;
+	}
 }
 
 /* ============================================
@@ -615,23 +504,6 @@ body::before {
 	z-index: 9999;
 }
 
-/* Add subtle glow to form containers */
-.form-container::after {
-	content: '';
-	position: absolute;
-	inset: -2px;
-	border-radius: inherit;
-	/* background: linear-gradient(45deg, transparent 30%, rgba(217, 70, 239, 0.1) 50%, transparent 70%); */
-	opacity: 0;
-	transition: opacity var(--transition-base);
-	pointer-events: none;
-	z-index: -1;
-}
-/* 
-.form-container:hover::after {
-	opacity: 1;
-} */
-
 /* ============================================
    RESPONSIVE DESIGN
    ============================================ */
@@ -644,11 +516,6 @@ body::before {
 
 	main {
 		padding: var(--space-sm);
-	}
-
-	.form-container {
-		padding: var(--space-sm);
-		margin: var(--space-xs);
 	}
 }
 
@@ -724,7 +591,6 @@ article h1,
 article h2,
 article h3 {
 	color: var(--color-brand-yellow) !important;
-	text-shadow: var(--text-glow-yellow);
 }
 
 /* ============================================

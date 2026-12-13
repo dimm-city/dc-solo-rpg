@@ -83,11 +83,11 @@
 		--bar-glow: rgba(255, 138, 61, 0.5);
 	}
 	.tier-critical {
-		--tint-color: #ff4d6d;
+		--tint-color: var(--color-danger);
 		--tint-alpha: 0.14;
-		--value-color: #ff4d6d;
-		--label-color: #ff4d6d;
-		--bar-glow: rgba(255, 77, 109, 0.6);
+		--value-color: var(--color-danger);
+		--label-color: var(--color-danger);
+		--bar-glow: color-mix(in srgb, var(--color-danger) 60%, transparent);
 	}
 
 	/* Critical: the tint breathes between .14 and .07 and the bar pulses (an alert loop, not
@@ -104,7 +104,7 @@
 		position: absolute;
 		inset: 0;
 		z-index: 0;
-		background: var(--color-danger, #ff4d6d);
+		background: var(--color-danger);
 		opacity: 0;
 		pointer-events: none;
 	}

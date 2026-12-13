@@ -237,7 +237,7 @@
 	}
 
 	.chip.king {
-		border-color: rgba(255, 77, 109, 0.75);
+		border-color: color-mix(in srgb, var(--color-danger) 75%, transparent);
 	}
 
 	.chip.ace {

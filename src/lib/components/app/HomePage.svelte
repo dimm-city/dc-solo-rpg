@@ -15,13 +15,12 @@
 	import { onMount, onDestroy, tick, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { browser } from '$app/env';
-	import { ConfirmDialog } from '@dimm-city/ui/game';
+	import { AmbientBackground, ConfirmDialog } from '@dimm-city/ui/game';
 	import AboutModal from '#lib/components/AboutModal.svelte';
 	import SettingsModal from '#lib/components/settings/SettingsModal.svelte';
 	import HelpModal from '#lib/components/HelpModal.svelte';
 	import DiceThemePicker from '#lib/components/DiceThemePicker.svelte';
 	import Splash from '#lib/components/Splash.svelte';
-	import NeuralBackground from '#lib/components/NeuralBackground.svelte';
 	import BrowseGames from '#lib/components/BrowseGames.svelte';
 	import StoryMode from '#lib/components/StoryMode.svelte';
 	import HomeHeader from '#lib/components/home/HomeHeader.svelte';
@@ -492,7 +491,7 @@
 </svelte:head>
 
 <!-- Behind the page: the motes show in the gaps, never over a button, card or prose (visual-layout-s-08) -->
-<NeuralBackground --neural-z="-1" />
+<AmbientBackground --dcg-z-ambient="-1" />
 
 {#if view === 'splash'}
 	<Splash onComplete={handleSplashComplete} />

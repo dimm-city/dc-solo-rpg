@@ -207,7 +207,7 @@
 	}
 
 	.remove-button:hover {
-		color: var(--color-danger, #ff4d6d);
+		color: var(--color-danger);
 	}
 
 	.source-actions {

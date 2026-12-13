@@ -104,12 +104,12 @@
 	.kings {
 		--pulse-scale: 1;
 		--pulse-time: 0s;
-		--tint-color: #ff4d6d;
+		--tint-color: var(--color-danger);
 		--tint-alpha: 0;
 		--value-color: #f2f4f8;
 	}
 	.kings:not([data-level='0']) {
-		--label-color: #ff4d6d;
+		--label-color: var(--color-danger);
 	}
 
 	/* Lit skulls pulse harder and faster as Kings fall */
@@ -134,8 +134,8 @@
 	   red count with the HUD's one strong glow: the loudest thing on the row */
 	.urgent {
 		--tint-alpha: 0.16;
-		--value-color: #ff4d6d;
-		--value-glow: 0 0 10px rgba(255, 77, 109, 0.8);
+		--value-color: var(--color-danger);
+		--value-glow: 0 0 10px color-mix(in srgb, var(--color-danger) 80%, transparent);
 	}
 
 	.skull {
@@ -146,7 +146,7 @@
 
 	.skull.lit {
 		opacity: 1;
-		filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.9));
+		filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-danger) 90%, transparent));
 		animation: kingPulse var(--pulse-time) ease-in-out infinite;
 	}
 
@@ -191,12 +191,12 @@
 		40% {
 			transform: scale(1.45);
 			opacity: 1;
-			filter: grayscale(0) brightness(2.2) drop-shadow(0 0 10px rgba(255, 77, 109, 1));
+			filter: grayscale(0) brightness(2.2) drop-shadow(0 0 10px var(--color-danger));
 		}
 		100% {
 			transform: scale(1);
 			opacity: 1;
-			filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.9));
+			filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-danger) 90%, transparent));
 		}
 	}
 

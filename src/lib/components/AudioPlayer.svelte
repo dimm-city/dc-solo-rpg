@@ -6,8 +6,7 @@
 
 	let {
 		audioData = null, // Base64 audio data URL
-		duration = 0, // Duration in seconds
-		compact = false // Compact mode for inline display
+		duration = 0 // Duration in seconds
 	} = $props();
 
 	let audioElement = $state(null);
@@ -96,7 +95,7 @@
 </script>
 
 {#if audioURL}
-	<div class="audio-player" class:compact>
+	<div class="audio-player">
 		<!-- Hidden audio element -->
 		<audio
 			bind:this={audioElement}
@@ -171,11 +170,6 @@
 		border-radius: 6px;
 	}
 
-	.audio-player.compact {
-		padding: var(--space-sm);
-		gap: var(--space-xs);
-	}
-
 	.player-controls {
 		display: flex;
 		align-items: center;
@@ -216,11 +210,6 @@
 		background: rgba(217, 70, 239, 0.16);
 		border-color: rgba(217, 70, 239, 0.7);
 		color: #f3d9fb;
-	}
-
-	.compact .play-button {
-		width: 36px;
-		height: 36px;
 	}
 
 	.progress-container {

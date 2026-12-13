@@ -111,15 +111,15 @@
 		--label-color: #ff8a3d;
 	}
 	.stat[data-key='stability'][data-tier='critical'] {
-		--tint-color: #ff4d6d;
+		--tint-color: var(--color-danger);
 		--tint-alpha: 0.14;
-		--value-color: #ff4d6d;
-		--label-color: #ff4d6d;
+		--value-color: var(--color-danger);
+		--label-color: var(--color-danger);
 	}
 	.stat[data-key='kings'] {
-		--tint-color: #ff4d6d;
+		--tint-color: var(--color-danger);
 		--value-color: #f2f4f8;
-		--label-color: #ff4d6d;
+		--label-color: var(--color-danger);
 	}
 	/* As in the HUD, the label turns red with the first King */
 	.stat[data-key='kings'][data-count='0'] {
@@ -127,7 +127,7 @@
 	}
 	.stat[data-key='kings'][data-tier='urgent'] {
 		--tint-alpha: 0.16;
-		--value-color: #ff4d6d;
+		--value-color: var(--color-danger);
 	}
 	.stat[data-key='aces'] {
 		--tint-color: #00ffff;

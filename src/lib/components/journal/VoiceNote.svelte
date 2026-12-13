@@ -268,7 +268,7 @@
 	.vn-btn.recording,
 	.vn-btn.recording:hover {
 		color: #ff8fa3;
-		border-color: var(--color-danger, #ff4d6d);
+		border-color: var(--color-danger);
 	}
 
 	.time {
@@ -284,7 +284,7 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		background: var(--color-danger, #ff4d6d);
+		background: var(--color-danger);
 		animation: rec-pulse 1s ease-in-out 2;
 	}
 
@@ -306,7 +306,7 @@
 		font-size: 0.8125rem;
 		color: #ff8fa3;
 		background: rgba(40, 6, 14, 0.95);
-		border: 1px solid var(--color-danger, #ff4d6d);
+		border: 1px solid var(--color-danger);
 	}
 
 	.phone-only {

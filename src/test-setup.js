@@ -55,7 +55,7 @@ global.IntersectionObserver = class IntersectionObserver {
 	unobserve() {}
 };
 
-// Mock canvas for NeuralBackground tests
+// Mock canvas for the ambient background (the library's AmbientBackground) in tests
 HTMLCanvasElement.prototype.getContext = function () {
 	return {
 		clearRect: vi.fn(),

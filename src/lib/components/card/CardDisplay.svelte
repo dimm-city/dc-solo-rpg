@@ -425,8 +425,8 @@
 
 	/* Kings: unmistakable danger red */
 	.byte-container[data-type='failure-counter'] {
-		--card-accent: var(--color-danger, #ff4d6d);
-		--card-glow: rgba(255, 77, 109, 0.6);
+		--card-accent: var(--color-danger);
+		--card-glow: color-mix(in srgb, var(--color-danger) 60%, transparent);
 		filter: drop-shadow(0 0 22px var(--card-glow));
 	}
 
@@ -516,14 +516,18 @@
 
 	.byte-container[data-type='failure-counter'] .byte-shell {
 		background:
-			radial-gradient(ellipse at 50% 0%, rgba(255, 77, 109, 0.22), transparent 65%),
+			radial-gradient(
+				ellipse at 50% 0%,
+				color-mix(in srgb, var(--color-danger) 22%, transparent),
+				transparent 65%
+			),
 			linear-gradient(160deg, rgb(30, 12, 18) 0%, rgb(16, 8, 14) 55%, rgb(24, 10, 16) 100%);
 	}
 
 	/* The fourth King: the frame burns, the story steps back, the skulls flare */
 	.byte-container.doom .byte-shell {
 		--aug-border-all: 4px;
-		--aug-border-bg: var(--color-danger, #ff4d6d);
+		--aug-border-bg: var(--color-danger);
 	}
 
 	.byte-container.doom .story-wrap,
@@ -902,9 +906,13 @@
 	}
 
 	.card-type-badge[data-type='failure-counter'] {
-		background: linear-gradient(135deg, rgba(255, 77, 109, 0.22), rgba(185, 28, 28, 0.15));
-		border-color: var(--color-danger, #ff4d6d);
-		color: var(--color-danger, #ff4d6d);
+		background: linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--color-danger) 22%, transparent),
+			rgba(185, 28, 28, 0.15)
+		);
+		border-color: var(--color-danger);
+		color: var(--color-danger);
 	}
 
 	.card-type-badge[data-type='narrative'] {

@@ -5,7 +5,7 @@
 	 * GameScreen mounts it once, outside the per-screen {#key} block: moving to the next
 	 * step changes only its label (a 120ms crossfade), so the button never blinks out.
 	 *
-	 * The button is one fixed 48px frame with a one-line verb label (DP-1-05). Its text and its
+	 * The button is one fixed frame (the library Button's, 44px at the least, 46px with a one-line label) with a one-line verb label (DP-1-05). Its text and its
 	 * accessible name are the label alone.
 	 *
 	 * `hint` is the Lucid/Surreal modifier the roll will use ("Lucid · two dice, keep the
@@ -179,10 +179,9 @@
 
 <style>
 	.step-action {
-		/* The shared Button, sized for the step slot: a 48px frame of one width from step to
+		/* The shared Button, sized for the step slot: a frame of one width from step to
 		   step (filling the row on a phone), the row with no space above it (the hint line is
 		   the space), and room below it for the plate and the focus ring */
-		--dc-button-height: 48px;
 		--dc-button-min-width: min(100%, 30rem);
 		--dc-gap-actions: 0;
 
@@ -310,7 +309,7 @@
 		.step-action :global([data-dc='button']) {
 			--dc-button-padding-inline: var(--dc-space-xs);
 			--dc-button-mark-gap: 0.25em;
-			/* 36px of the face's 48px above and below the label: the panel keeps a body line */
+			/* Room above and below the label: the panel keeps a body line */
 			--dc-button-padding-block: 0.625rem 0.5rem;
 		}
 
