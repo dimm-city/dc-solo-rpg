@@ -1440,6 +1440,7 @@
 		letter-spacing: var(--dc-type-heading-tracking);
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-wrap: balance;
+		text-shadow: var(--dcg-glow-title);
 	}
 
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the

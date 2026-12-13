@@ -212,6 +212,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--ending-accent);
+		text-shadow: var(--dcg-glow-title);
 		animation: rise-in 400ms cubic-bezier(0.33, 1, 0.68, 1) 100ms both;
 	}
 

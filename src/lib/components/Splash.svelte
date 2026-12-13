@@ -111,6 +111,7 @@
 		letter-spacing: 0.05em;
 		line-height: 1.05;
 		color: var(--color-brand-yellow);
+		text-shadow: var(--dcg-glow-title);
 	}
 
 	.splash-status {

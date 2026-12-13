@@ -280,6 +280,7 @@
 		font-weight: 400;
 		line-height: 1.15;
 		color: var(--color-brand-yellow);
+		text-shadow: var(--dcg-glow-title);
 		overflow-wrap: break-word;
 	}
 

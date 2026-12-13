@@ -127,7 +127,6 @@
 	.tagline {
 		font-size: var(--text-lg);
 		color: var(--color-neon-cyan);
-		text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
 		margin: 0;
 	}
 
