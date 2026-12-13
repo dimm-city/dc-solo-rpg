@@ -1,5 +1,5 @@
 <script>
-	import GameLayout from '#lib/components/app/GameLayout.svelte';
+	import { GameLayout } from '@dimm-city/ui/game';
 
 	let { children } = $props();
 </script>

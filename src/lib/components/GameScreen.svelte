@@ -950,7 +950,7 @@
 <div class="screen-stack">
 	{#if currentScreen == 'loadGame'}
 		<div
-			class="dc-game-bg screen-block"
+			class="screen-block"
 			data-testid="screen-loadGame"
 			transition:fade={{ duration: TRANSITION_DURATION }}
 		>
@@ -973,12 +973,12 @@
 			Game Exited
 		</div>
 	{:else}
-		<div class="game-screen dc-game-bg screen-block" bind:this={gameScreenEl}>
+		<div class="game-screen screen-block" bind:this={gameScreenEl}>
 			{#if currentScreen == 'showIntro'}
 				<!-- Fades out (300ms) first; the table then fades in underneath it. First in the DOM, so
 				     the story reads before the button that begins it (the button is the table's). -->
 				<div
-					class="dc-game-bg dc-intro-wrapper"
+					class="dc-intro-wrapper"
 					data-testid="screen-showIntro"
 					style:bottom="{introInset.bottom}px"
 					style:right="{introInset.right}px"
@@ -1537,9 +1537,9 @@
 	}
 
 	.main-screen-area {
-		/* The step anchor's height: the hint line (20px + 4px), the 48px button and the room
+		/* The step anchor's height: the hint line (20px + 4px), the 46px button (the library Button's one-line face) and the room
 		   under it. The reduced-motion roll stops 12px above it. */
-		--step-anchor-h: calc(24px + 48px + var(--space-md, 1rem));
+		--step-anchor-h: calc(24px + 46px + var(--space-md, 1rem));
 		grid-area: main-screen-area;
 		cursor: pointer;
 		width: 100%;
@@ -1560,7 +1560,7 @@
 		background: transparent;
 	}
 
-	/* The header and the one-row HUD. AN-05: the block fades in once (.dc-fade-in, 200ms) or,
+	/* The header and the one-row HUD. AN-05: the block fades in once (200ms) or,
 	   at game start, with the table as the intro leaves; nothing in it slides. */
 	.status-display-area {
 		display: grid;

@@ -14,8 +14,9 @@
 	import { getCustomGame } from '#lib/stores/customGames.js';
 	import { getSourceGame } from '#lib/stores/gameSources.svelte.js';
 	import { onMount } from 'svelte';
-	import ErrorScreen from '#lib/components/ErrorScreen.svelte';
-	import GameLayout from './GameLayout.svelte';
+	import { resolve } from '$app/paths';
+	import { appPath } from '#lib/configuration/appPath.js';
+	import { ErrorScreen, GameLayout } from '@dimm-city/ui/game';
 
 	/** @type {{ slug?: string, player?: { name: string } | null }} */
 	let { slug, player } = $props();
@@ -71,7 +72,7 @@
 
 <GameLayout>
 	{#if error}
-		<ErrorScreen message={error} />
+		<ErrorScreen homeHref={resolve(appPath('/'))} message={error} />
 	{:else if gameConfig}
 		<div class="game-page" data-testid="game-page">
 			<Game systemSettings={{ player: who, availableDiceThemes }} />
