@@ -51,6 +51,51 @@
 		window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 	const swap = { duration: reduceMotion ? 0 : LABEL_SWAP_MS };
 
+	/** The shown label: a trailing number stays with its word ("Begin round 1"); the
+	 *  aria-label keeps the plain text */
+	const shownText = $derived(text?.replace(/ (\d+)$/, '\u00a0$1'));
+
+	// During the swap the face keeps the height it had, so a shorter new label (with large text,
+	// fewer lines) never
+	// cuts off the outgoing one; it settles once the swap is over. The outgoing label also stays
+	// where it was: lifted out of the line, it would centre without the mark and move sideways
+	let actionEl = $state();
+	let heldText;
+	let heldCentre;
+	const releaseHeight = () =>
+		actionEl?.querySelector('.dc-button__face')?.style.removeProperty('min-height');
+	const centreOf = (el) => {
+		const r = el.getBoundingClientRect();
+		return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
+	};
+	$effect.pre(() => {
+		const next = text;
+		const face = actionEl?.querySelector('.dc-button__face');
+		const changedText = heldText !== undefined && next !== heldText;
+		heldText = next;
+		if (!face || !changedText || !swap.duration) return;
+		face.style.minHeight = `${face.offsetHeight}px`;
+		const main = actionEl.querySelector('.label:not([inert]) .label-main');
+		heldCentre = main ? centreOf(main) : undefined;
+	});
+	/** @param {Event} event the outgoing label's outrostart (it is inert, lifted out of the line) */
+	const holdPlace = (event) => {
+		const label = /** @type {HTMLElement} */ (event.currentTarget);
+		const main = label.querySelector('.label-main');
+		if (!heldCentre || !main) return;
+		const now = centreOf(main);
+		label.style.translate = `${heldCentre.x - now.x}px ${heldCentre.y - now.y}px`;
+	};
+
+	/** A plain space before the mark (Svelte would trim one written in the markup) */
+	const BREAK_SPACE = ' ';
+
+	/** The modifier's name and the rest ("Surreal", " · two dice, keep the lower"): with a
+	 *  notice on the board too and large text, only the name shows */
+	const hintCut = $derived(hint ? hint.indexOf(' · ') : -1);
+	const hintName = $derived(hintCut < 0 ? hint : hint.slice(0, hintCut));
+	const hintDetail = $derived(hintCut < 0 ? '' : hint.slice(hintCut));
+
 	/** Which modifier the hint names: its colour and its HUD arrow */
 	const hintKind = $derived(hint ? (hint.startsWith('Surreal') ? 'surreal' : 'lucid') : null);
 	const HINT_ID = 'step-hint';
@@ -77,7 +122,7 @@
 	});
 </script>
 
-<div class="step-action" class:changed {id}>
+<div class="step-action" class:changed {id} bind:this={actionEl}>
 	<!-- The modifier the roll will use: always a line, so it appearing moves nothing -->
 	<p
 		class="step-hint {hintKind ?? ''}"
@@ -90,7 +135,7 @@
 			<svg class="hint-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d={ARROW[hintKind]} />
 			</svg>
-			<span class="hint-text">{hint}</span>
+			<span class="hint-text">{hintName}<span class="hint-detail">{hintDetail}</span></span>
 		{:else}
 			&nbsp;
 		{/if}
@@ -107,12 +152,18 @@
 		>
 			<span class="label-stack" aria-hidden="true">
 				{#key text}
-					<span class="label" in:fade={swap} out:fade={swap}>
-						<span class="label-main">{text}</span>
+					<span
+						class="label"
+						in:fade={swap}
+						out:fade={swap}
+						onoutrostart={holdPlace}
+						onoutroend={releaseHeight}
+					>
+						<span class="label-main">{shownText}</span>
 					</span>
 				{/key}
-			</span>
-			{#if advancing}
+			</span><span class="sp-break">{BREAK_SPACE}</span><span class="sp-glue">&nbsp;</span
+			>{#if advancing}
 				<span
 					class="advance-line"
 					class:paused={advancePaused}
@@ -135,6 +186,7 @@
 		--dc-button-min-width: min(100%, 30rem);
 		--dc-gap-actions: 0;
 
+		container: step-action / inline-size;
 		display: grid;
 		justify-items: stretch;
 		width: 100%;
@@ -159,16 +211,20 @@
 		gap: 6px;
 		box-sizing: border-box;
 		width: 100%;
-		height: 20px;
+		/* One 20px line; with large text a long modifier wraps (and the anchor's measured
+		   reserve grows with it) rather than widening the column past the screen */
+		min-height: 20px;
 		margin: 0 0 4px;
 		padding-inline: var(--space-md, 16px);
 		font-family: var(--font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
-		line-height: 20px;
+		/* 20px at the default size (14px text), in step with larger text */
+		line-height: calc(20 / 14);
 		letter-spacing: 0.02em;
 		text-transform: none;
-		white-space: nowrap;
+		text-align: center;
+		text-wrap: balance;
 		color: #00ffaa;
 		text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 		pointer-events: none;
@@ -184,21 +240,93 @@
 
 	.hint-arrow {
 		flex: none;
-		width: 12px;
-		height: 12px;
+		/* 12px at the default 14px, in step with larger text */
+		width: calc(12em / 14);
+		height: calc(12em / 14);
 	}
 
-	/* Old and new labels share one cell, so the swap is a crossfade with no layout jump */
+	/* The label is inline text, so with large text it wraps with the shared Button's mark and
+	   the » never takes a line of its own. During the swap the outgoing label (Svelte marks it
+	   inert) lies over the new one, so the crossfade has no layout jump */
 	.label-stack {
-		/* Inline, so the shared Button's mark stays on the label's line */
-		display: inline-grid;
-		place-items: center;
+		display: inline;
 	}
 
 	.label {
-		grid-area: 1 / 1;
-		display: grid;
-		justify-items: center;
+		display: inline;
+	}
+
+	/* The space before the mark: one the line may break at, so the button keeps its row's width
+	   at the default size; under 15rem (large text) a no-break space, so the » never takes a
+	   line of its own (see the 15rem block) */
+	.sp-glue {
+		display: none;
+	}
+
+	/* Global: Svelte sets inert at run time, so the compiler would drop a scoped selector */
+	.label-stack > :global([inert]) {
+		position: absolute;
+		/* The whole face (its plate is the positioning box): the outgoing label keeps its own
+		   lines, centred where it was, however short the new label is */
+		inset: 0;
+		padding-inline: var(--dc-button-padding-inline);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-wrap: balance;
+	}
+
+	/* Large text on a phone (the row under 15rem, never at the default size: the narrowest row
+	   is 248px, 15.5rem, the landscape action column; 304px, 19rem, in portrait):
+	   room for the last word and its mark on one line, a caption in two lines, and the empty
+	   caption line one 20px line, as at the default size (with large text a caption wraps past
+	   any reserve, so a full-size empty line only costs the panel) */
+	@container step-action (max-width: 15rem) {
+		.sp-break {
+			display: none;
+		}
+
+		.sp-glue {
+			display: inline;
+		}
+
+		/* A last word too long for the row may break inside itself rather than push the face
+		   past the screen's edge */
+		.step-action :global(.dc-button__label) {
+			overflow-wrap: anywhere;
+		}
+
+		/* With a notice on the board too, the caption is the modifier's name, as on the HUD; its
+		   rule stays for screen readers */
+		:global(.main-screen-area:has(.notice-tab)) .hint-detail {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			white-space: nowrap;
+			clip-path: inset(50%);
+		}
+
+		.step-action :global([data-dc='button']) {
+			--dc-button-padding-inline: var(--dc-space-xs);
+			--dc-button-mark-gap: 0.25em;
+			/* 36px of the face's 48px above and below the label: the panel keeps a body line */
+			--dc-button-padding-block: 0.625rem 0.5rem;
+		}
+
+		/* Half the room below the button (16px of 32px): still clear of the plate and the
+		   focus marks */
+		.step-action :global([data-dc='button-row']) {
+			margin-block-end: calc(-0.5 * var(--dc-space-md));
+		}
+
+		.step-hint {
+			padding-inline: var(--dc-space-xs);
+		}
+
+		.step-hint.empty {
+			line-height: 20px;
+		}
 	}
 
 	/* The button has just changed meaning: a short highlight while presses are held off. It

@@ -152,4 +152,26 @@
 			transition: none;
 		}
 	}
+
+	/* Forced colours turn the gold frame into a plain line: the chosen theme's frame, check and
+	   name take the system highlight, the frame a step heavier */
+	@media (forced-colors: active) {
+		.theme-card[aria-checked='true'] {
+			border: 3px solid Highlight;
+		}
+
+		.theme-card[aria-checked='true']::after {
+			border-color: Highlight;
+		}
+
+		/* Selected is a filled chip on the name, as every other selected state (a frame and
+		   Highlight text on Canvas are not a state) */
+		.theme-card[aria-checked='true'] .theme-name {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+			padding-inline: 6px;
+			border-radius: 2px;
+		}
+	}
 </style>

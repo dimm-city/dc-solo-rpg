@@ -1478,6 +1478,8 @@
 		height: 100%;
 		width: 100%;
 		min-width: 0; /* CRITICAL: Allow grid to shrink */
+		/* One column the screen's width: no row (the header with large text, say) can widen it */
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: min-content 1fr min-content;
 		row-gap: 0.5rem;
 		/* DP-1-13: the bottom clears the home indicator (--safe-bottom, styles.css) */
@@ -1626,11 +1628,32 @@
 		/* The readout takes the table left of the button column: its left edge on the HUD's,
 		   8px clear of the column */
 		.main-screen-area :global(.context-text-background) {
-			/* Beside the action column, not above it */
-			bottom: auto;
 			right: var(--action-col);
 			width: auto;
 			padding-inline: 0 0.5rem;
+		}
+
+		/* Beside the action column, not above it: as tall as its text, notice or not, but never
+		   past 11px above the table's bottom (the notice tab's room), or, while a notice shows,
+		   the part of the tab that hangs below it (as measured); past that its text scrolls */
+		.main-screen-area > :global(.context-text-background),
+		.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
+			bottom: auto;
+			max-height: calc(100% - 11px);
+		}
+
+		.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
+			max-height: calc(100% - max(11px, var(--notice-hang, 0.6875rem)));
+		}
+
+		/* A column, so the cap reaches the readout and its text scrolls inside it (in a row the
+		   readout spilled past the cap and took the notice off the screen) */
+		.main-screen-area > :global(.context-text-background) {
+			flex-direction: column;
+		}
+
+		.main-screen-area > :global(.context-text-background > .readout) {
+			min-height: 0;
 		}
 
 		/* The reduced-motion roll: left of the action column, 12px under the readout and its
@@ -1661,12 +1684,6 @@
 			/* The button block sits at the foot of the column, in thumb reach, which leaves the
 			   column above it for a rule caption (centred, a four-line caption reached the HUD) */
 			align-content: end;
-		}
-
-		/* The button spans the column (the table's own padding is its margin), so a 16px label
-		   has 216px or more even in the narrowest column */
-		.step-slot :global(.step-action .button-bar) {
-			padding-inline: 0;
 		}
 
 		/* The intro reads on the left of the action column, whose step button begins the game

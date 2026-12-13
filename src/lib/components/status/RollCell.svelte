@@ -198,7 +198,7 @@
 		}
 	}
 
-	@media (max-width: 600px) {
+	@container hud (max-width: 36.5rem) {
 		.roll {
 			--mod-size: 12px;
 			--mod-gap: 6px;

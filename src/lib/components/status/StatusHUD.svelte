@@ -347,7 +347,9 @@
 	   PHONES (portrait): the same three rows, smaller
 	   ============================================ */
 
-	@media (max-width: 600px) {
+	/* The row's width in rem (the screen less the layer's padding), so large text also steps
+	   down; at the default text size this is the 600px screen */
+	@container hud (max-width: 36.5rem) {
 		.status-hud {
 			--aug-tl: 8px;
 			--aug-br: 8px;
@@ -383,7 +385,7 @@
 	}
 
 	/* Six labels share 360px: 11px with tighter tracking below 375px only (VT-1-10) */
-	@media (max-width: 374px) {
+	@container hud (max-width: 22.375rem) {
 		.status-hud {
 			--label-size: 0.6875rem;
 		}

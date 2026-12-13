@@ -294,4 +294,17 @@
 			transition: none;
 		}
 	}
+
+	/* Forced colours drop the cyan fill: the chosen mode takes the system highlight */
+	@media (forced-colors: active) {
+		.segment.selected {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+		}
+
+		.segment.selected:has(input:focus-visible) {
+			outline-color: HighlightText;
+		}
+	}
 </style>

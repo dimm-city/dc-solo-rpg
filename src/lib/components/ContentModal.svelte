@@ -977,4 +977,31 @@
 			transition: none;
 		}
 	}
+
+	/* Forced colours drop the knob (a background) and the on fill: both drawn in system
+	   colours, so off and on read apart */
+	@media (forced-colors: active) {
+		:global(.cm-switch::before),
+		:global(.cm-switch::after) {
+			forced-color-adjust: none;
+		}
+
+		:global(.cm-switch::before) {
+			background: Canvas;
+			border-color: ButtonText;
+		}
+
+		:global(.cm-switch::after) {
+			background: ButtonText;
+		}
+
+		:global(.cm-switch:checked::before) {
+			background: Highlight;
+			border-color: Highlight;
+		}
+
+		:global(.cm-switch:checked::after) {
+			background: HighlightText;
+		}
+	}
 </style>

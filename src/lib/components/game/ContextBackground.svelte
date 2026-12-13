@@ -252,6 +252,14 @@
 		text-wrap: balance;
 	}
 
+	/* Large text on a phone (the panel under 15rem; 288px, 18rem, at the default size): the
+	   notice's lines at 1.2, so the panel keeps more of its body */
+	@container (max-width: 15rem) {
+		.notice-tab {
+			line-height: 1.2;
+		}
+	}
+
 	.context-stack {
 		display: grid;
 		min-height: 0;
