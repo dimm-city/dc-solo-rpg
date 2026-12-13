@@ -51,6 +51,24 @@
 		window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 	const swap = { duration: reduceMotion ? 0 : LABEL_SWAP_MS };
 
+	/** The shown label: a trailing number stays with its word ("Begin round 1"); the
+	 *  aria-label keeps the plain text */
+	const shownText = $derived(text?.replace(/ (\d+)$/, '\u00a0$1'));
+
+	// During the swap the face keeps the height it had, so a shorter new label (with large text,
+	// fewer lines) never cuts off the outgoing one; it settles once the swap is over
+	let actionEl = $state();
+	let heldText;
+	const releaseHeight = () =>
+		actionEl?.querySelector('.dc-button__face')?.style.removeProperty('min-height');
+	$effect.pre(() => {
+		const next = text;
+		const face = actionEl?.querySelector('.dc-button__face');
+		const changedText = heldText !== undefined && next !== heldText;
+		heldText = next;
+		if (face && changedText && swap.duration) face.style.minHeight = `${face.offsetHeight}px`;
+	});
+
 	/** Which modifier the hint names: its colour and its HUD arrow */
 	const hintKind = $derived(hint ? (hint.startsWith('Surreal') ? 'surreal' : 'lucid') : null);
 	const HINT_ID = 'step-hint';
@@ -77,7 +95,7 @@
 	});
 </script>
 
-<div class="step-action" class:changed {id}>
+<div class="step-action" class:changed {id} bind:this={actionEl}>
 	<!-- The modifier the roll will use: always a line, so it appearing moves nothing -->
 	<p
 		class="step-hint {hintKind ?? ''}"
@@ -107,12 +125,11 @@
 		>
 			<span class="label-stack" aria-hidden="true">
 				{#key text}
-					<span class="label" in:fade={swap} out:fade={swap}>
-						<span class="label-main">{text}</span>
+					<span class="label" in:fade={swap} out:fade={swap} onoutroend={releaseHeight}>
+						<span class="label-main">{shownText}</span>
 					</span>
 				{/key}
-			</span>
-			{#if advancing}
+			</span>&nbsp;{#if advancing}
 				<span
 					class="advance-line"
 					class:paused={advancePaused}
@@ -135,6 +152,7 @@
 		--dc-button-min-width: min(100%, 30rem);
 		--dc-gap-actions: 0;
 
+		container: step-action / inline-size;
 		display: grid;
 		justify-items: stretch;
 		width: 100%;
@@ -188,8 +206,9 @@
 
 	.hint-arrow {
 		flex: none;
-		width: 12px;
-		height: 12px;
+		/* 12px at the default 14px, in step with larger text */
+		width: calc(12em / 14);
+		height: calc(12em / 14);
 	}
 
 	/* The label is inline text, so with large text it wraps with the shared Button's mark and
@@ -197,7 +216,6 @@
 	   inert) lies over the new one, so the crossfade has no layout jump */
 	.label-stack {
 		display: inline;
-		position: relative;
 	}
 
 	.label {
@@ -207,7 +225,42 @@
 	/* Global: Svelte sets inert at run time, so the compiler would drop a scoped selector */
 	.label-stack > :global([inert]) {
 		position: absolute;
-		inset-inline-start: 0;
+		/* The whole face (its plate is the positioning box): the outgoing label keeps its own
+		   lines, centred where it was, however short the new label is */
+		inset: 0;
+		padding-inline: var(--dc-button-padding-inline);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-wrap: balance;
+	}
+
+	/* Large text on a phone (the row under 15rem, never at the default size: the narrowest row
+	   is 248px, 15.5rem, the landscape action column; 304px, 19rem, in portrait):
+	   room for the last word and its mark on one line, a caption in two lines, and the empty
+	   caption line one 20px line, as at the default size (with large text a caption wraps past
+	   any reserve, so a full-size empty line only costs the panel) */
+	@container step-action (max-width: 15rem) {
+		.step-action :global([data-dc='button']) {
+			--dc-button-padding-inline: var(--dc-space-xs);
+			--dc-button-mark-gap: 0.25em;
+			/* 36px of the face's 48px above and below the label: the panel keeps a body line */
+			--dc-button-padding-block: 0.625rem 0.5rem;
+		}
+
+		/* Half the room below the button (16px of 32px): still clear of the plate and the
+		   focus marks */
+		.step-action :global([data-dc='button-row']) {
+			margin-block-end: calc(-0.5 * var(--dc-space-md));
+		}
+
+		.step-hint {
+			padding-inline: var(--dc-space-xs);
+		}
+
+		.step-hint.empty {
+			line-height: 20px;
+		}
 	}
 
 	/* The button has just changed meaning: a short highlight while presses are held off. It

@@ -164,8 +164,14 @@
 			border-color: Highlight;
 		}
 
+		/* Selected is a filled chip on the name, as every other selected state (a frame and
+		   Highlight text on Canvas are not a state) */
 		.theme-card[aria-checked='true'] .theme-name {
-			color: Highlight;
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
+			padding-inline: 6px;
+			border-radius: 2px;
 		}
 	}
 </style>

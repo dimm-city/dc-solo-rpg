@@ -1665,12 +1665,6 @@
 			align-content: end;
 		}
 
-		/* The button spans the column (the table's own padding is its margin), so a 16px label
-		   has 216px or more even in the narrowest column */
-		.step-slot :global(.step-action .button-bar) {
-			padding-inline: 0;
-		}
-
 		/* The intro reads on the left of the action column, whose step button begins the game
 		   (the intro's right edge is measured from it). NV-01: the text takes the full height
 		   and scrolls; the column inside centres with margin-block: auto, which never pushes it

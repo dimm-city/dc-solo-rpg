@@ -707,6 +707,16 @@
 		color: #04121a;
 	}
 
+	/* Forced colours: the menu's ON chip takes the system highlight, like Settings' segments */
+	@media (forced-colors: active) {
+		.toggle-item.active .state {
+			forced-color-adjust: none;
+			background: Highlight;
+			border-color: Highlight;
+			color: HighlightText;
+		}
+	}
+
 	/* Tablets and landscape phones: the sides at the end group's own width */
 	@container bar (max-width: 62.9375rem) {
 		.player-round-bar {
@@ -815,6 +825,8 @@
 		.game-title {
 			grid-area: 2 / 1 / 3 / -1;
 			padding-block-end: 4px;
+			/* The ellipsis clears the bar's cut corner */
+			padding-inline: 0.375rem;
 			-webkit-line-clamp: 1;
 			line-clamp: 1;
 		}
