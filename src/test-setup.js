@@ -19,11 +19,15 @@ global.matchMedia =
 
 // jsdom has no modal dialogs: the library's Dialog opens as a plain one
 if (typeof HTMLDialogElement !== 'undefined') {
+	// As the browser does: close() gives focus back to what had it when the dialog opened
+	const opener = new WeakMap();
 	HTMLDialogElement.prototype.showModal ??= function () {
+		opener.set(this, document.activeElement);
 		this.setAttribute('open', '');
 	};
 	HTMLDialogElement.prototype.close ??= function () {
 		this.removeAttribute('open');
+		opener.get(this)?.focus?.();
 	};
 }
 
