@@ -331,6 +331,12 @@
 			/* A little less tracking, so CONTINUE stays whole at 320px with 200% text */
 			--dc-button-tracking: 0.06em;
 		}
+
+		/* The save line a step smaller, so its last part and the mark ("45 min ago »") share a
+		   line at 320px with 200% text */
+		.btn-detail {
+			font-size: 0.75rem;
+		}
 	}
 
 	.secondary-actions {
@@ -407,15 +413,16 @@
 	}
 
 	/* Large text on a phone (15em is 480px at 200%; after the 600px rule, which it overrides):
-	   a narrower inset and a smaller title, so the title's longest word is not cut at the card's
-	   edge */
+	   a narrower inset, still wide enough for the buttons' focus marks to stand clear of the
+	   frame, and a smaller title with no tracking, so a word like DISTRICT fits whole */
 	@media (max-width: 15em) {
 		.card-body {
-			padding-inline: min(var(--space-sm), 8px);
+			padding-inline: 14px;
 		}
 
 		.game-card-title {
-			font-size: 1.25rem;
+			font-size: 1.125rem;
+			letter-spacing: 0;
 		}
 	}
 

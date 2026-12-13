@@ -35,7 +35,7 @@
 		markSplashSeen,
 		setRuleTipsEnabled
 	} from '#lib/utils/instructionsStorage.js';
-	import { gameSlug, homeGameList, saveRoundLabel } from '#lib/utils/homeGames.js';
+	import { gameSlug, homeGameList, newestSaveFirst, saveRoundLabel } from '#lib/utils/homeGames.js';
 	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 	import { getCustomGames, addCustomGame, removeCustomGame } from '#lib/stores/customGames.js';
 	import {
@@ -131,6 +131,9 @@
 		}
 		return latest;
 	});
+
+	/** The cards as shown: the game saved last first (the owner's "newest save first") */
+	const shownGames = $derived(newestSaveFirst(allGames, latestSaveSlug));
 
 	// A toast is about the home page: opening a dialog clears it, so it never lies over the
 	// dialog's buttons (the library draws it in the top layer, above Solo's dialogs)
@@ -324,7 +327,7 @@
 		if (!confirmation) return;
 		const { kind, game } = confirmation;
 		const slug = gameSlug(game);
-		const index = allGames.findIndex((g) => gameSlug(g) === slug);
+		const index = shownGames.findIndex((g) => gameSlug(g) === slug);
 		confirmation = null;
 
 		if (kind === 'remove') {
@@ -563,10 +566,11 @@
 				<!-- Takes focus (not by Tab) when the control that had it is gone -->
 				<h2 class="sr-only" tabindex="-1" bind:this={gamesHeading}>Games</h2>
 				<div class="game-cards-grid">
-					{#each allGames as game, index (gameSlug(game))}
+					{#each shownGames as game (gameSlug(game))}
+						<!-- Each game keeps its own look (by its place in the list by title) when it moves up -->
 						<HomeGameCard
 							{game}
-							{index}
+							index={allGames.indexOf(game)}
 							save={gameSaveData[gameSlug(game)] ?? null}
 							latest={gameSlug(game) === latestSaveSlug}
 							onplay={handlePlay}
