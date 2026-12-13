@@ -52,7 +52,9 @@ test.describe('Accessibility', () => {
 		await expect(page.locator(`[id="${labelledBy}"]`)).toHaveText('About');
 	});
 
-	test('should have visible focus indicators', async ({ page }) => {
+	test('should show the library focus target marks, not an outline, on the focused Play button', async ({
+		page
+	}) => {
 		// Reach the first Play button by keyboard so :focus-visible applies
 		const header = page.locator('.page-header');
 		const toggle = header.getByRole('button', { name: 'Menu', exact: true });
@@ -64,14 +66,109 @@ test.describe('Accessibility', () => {
 
 		const playButton = page.locator('.game-card').first().getByRole('button', { name: 'Play' });
 		await expect(playButton).toBeFocused();
+		await expect(playButton).toHaveAttribute('data-dc-focus');
 
-		// Should have a visible focus indicator (3px neon outline)
-		const outline = await playButton.evaluate((el) => {
-			const style = window.getComputedStyle(el);
-			return { style: style.outlineStyle, width: style.outlineWidth };
+		// Brand rule (design.md 3.4): target marks at the four corners, never an outline
+		const marks = await playButton.evaluate((el) => {
+			const own = window.getComputedStyle(el);
+			const mark = window.getComputedStyle(el, '::after');
+			return {
+				outlineStyle: own.outlineStyle,
+				outlineWidth: own.outlineWidth,
+				display: mark.display,
+				content: mark.content,
+				position: mark.position,
+				background: mark.backgroundColor,
+				clipPath: mark.clipPath,
+				// one gradient per corner: top-left, bottom-right, top-right, bottom-left
+				mask: mark.maskImage || mark.webkitMaskImage,
+				maskPosition: mark.maskPosition || mark.webkitMaskPosition
+			};
 		});
-		expect(outline.style).not.toBe('none');
-		expect(outline.width).toBe('3px');
+		expect(marks.outlineStyle === 'none' || marks.outlineWidth === '0px').toBe(true);
+		expect(marks.display).not.toBe('none');
+		expect(marks.content).toBe('""');
+		expect(marks.position).toBe('absolute');
+		expect(marks.background).not.toBe('rgba(0, 0, 0, 0)');
+		expect(marks.clipPath).toContain('polygon');
+		expect(marks.mask.match(/linear-gradient/g)?.length).toBe(4);
+		expect(marks.maskPosition).toBe('0% 0%, 100% 100%, 100% 0%, 0% 100%');
+
+		// Pixels: the focused button draws ink at its four corners (outside its box) that the
+		// unfocused button does not, and nothing along the middle of its edges.
+		const box = (await playButton.boundingBox())!;
+		const pad = 8;
+		const clip = {
+			x: Math.floor(box.x) - pad,
+			y: Math.floor(box.y) - pad,
+			width: Math.ceil(box.width) + 2 * pad,
+			height: Math.ceil(box.height) + 2 * pad
+		};
+		const focusedShot = await page.screenshot({ clip, animations: 'disabled' });
+		await playButton.evaluate((el) => (el as HTMLElement).blur());
+		const blurredShot = await page.screenshot({ clip, animations: 'disabled' });
+
+		const diff = await page.evaluate(
+			async ({ a, b }) => {
+				const load = async (b64: string) => {
+					const img = new Image();
+					img.src = 'data:image/png;base64,' + b64;
+					await img.decode();
+					const c = document.createElement('canvas');
+					c.width = img.width;
+					c.height = img.height;
+					const ctx = c.getContext('2d')!;
+					ctx.drawImage(img, 0, 0);
+					return ctx.getImageData(0, 0, img.width, img.height);
+				};
+				const A = await load(a);
+				const B = await load(b);
+				const changed = (x0: number, y0: number, x1: number, y1: number) => {
+					let n = 0;
+					for (let y = y0; y < y1; y++)
+						for (let x = x0; x < x1; x++) {
+							const i = (y * A.width + x) * 4;
+							if (
+								Math.abs(A.data[i] - B.data[i]) +
+									Math.abs(A.data[i + 1] - B.data[i + 1]) +
+									Math.abs(A.data[i + 2] - B.data[i + 2]) >
+								60
+							)
+								n++;
+						}
+					return n;
+				};
+				const w = A.width;
+				const h = A.height;
+				const s = 28; // how far along each edge a corner mark reaches, in the pad band
+				const corner = (right: boolean, bottom: boolean) => {
+					const x0 = right ? w - s : 0;
+					const x1 = right ? w : s;
+					const y0 = bottom ? h - s : 0;
+					const y1 = bottom ? h : s;
+					// the pad band only (outside the button), so only the marks can differ
+					const bandX = right ? [w - 8, w] : [0, 8];
+					const bandY = bottom ? [h - 8, h] : [0, 8];
+					return changed(x0, bandY[0], x1, bandY[1]) + changed(bandX[0], y0, bandX[1], y1);
+				};
+				return {
+					tl: corner(false, false),
+					tr: corner(true, false),
+					bl: corner(false, true),
+					br: corner(true, true),
+					// middle of the top and bottom edges, in the pad band only
+					midTop: changed(Math.floor(w / 2) - 10, 0, Math.floor(w / 2) + 10, 8),
+					midBottom: changed(Math.floor(w / 2) - 10, h - 8, Math.floor(w / 2) + 10, h)
+				};
+			},
+			{ a: focusedShot.toString('base64'), b: blurredShot.toString('base64') }
+		);
+		expect(diff.tl).toBeGreaterThan(0);
+		expect(diff.tr).toBeGreaterThan(0);
+		expect(diff.bl).toBeGreaterThan(0);
+		expect(diff.br).toBeGreaterThan(0);
+		expect(diff.midTop).toBe(0);
+		expect(diff.midBottom).toBe(0);
 	});
 
 	test('should support keyboard navigation through all interactive elements', async ({ page }) => {
