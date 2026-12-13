@@ -280,7 +280,7 @@
 		font-weight: 400;
 		line-height: 1.15;
 		color: var(--color-brand-yellow);
-		text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+		text-shadow: var(--dcg-glow-title);
 		overflow-wrap: break-word;
 	}
 
@@ -428,8 +428,6 @@
 			overflow: hidden;
 			text-overflow: ellipsis;
 			overflow-wrap: normal;
-			/* A clipped glow reads as a box: none on one line */
-			text-shadow: none;
 		}
 
 		.header-ai {

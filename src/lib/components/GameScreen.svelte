@@ -1440,8 +1440,7 @@
 		letter-spacing: var(--dc-type-heading-tracking);
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-wrap: balance;
-		/* The screen's one glow: a single layer */
-		text-shadow: 0 0 8px rgb(0 255 255 / 0.35);
+		text-shadow: var(--dcg-glow-title);
 	}
 
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the

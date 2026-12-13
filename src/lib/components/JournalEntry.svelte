@@ -866,7 +866,6 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		color: var(--color-neon-cyan, #0ff);
-		text-shadow: 0 0 12px rgba(0, 255, 255, 0.45);
 	}
 
 	.saved-beat svg {

@@ -183,9 +183,6 @@
 		--label-color: rgba(255, 255, 255, 0.72);
 		--max-color: rgba(255, 255, 255, 0.5);
 	}
-	.stat[data-tier='locked'] .led-on {
-		text-shadow: none;
-	}
 	.stat[data-key='tokens'][data-tier='over'] {
 		--tint-color: #ff8a3d;
 		--tint-alpha: 0.08;
@@ -253,7 +250,6 @@
 		inset: 0;
 		text-align: right;
 		color: var(--value-color);
-		text-shadow: 0 0 6px color-mix(in srgb, var(--value-color) 45%, transparent);
 	}
 
 	/* The max: 0.6 of the value (never under 12px), without the glow */

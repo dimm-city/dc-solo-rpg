@@ -200,7 +200,6 @@
 		font-weight: 400;
 		line-height: 1.15;
 		color: var(--color-cyber-magenta);
-		text-shadow: 0 0 20px rgba(217, 70, 239, 0.5);
 		overflow-wrap: break-word;
 	}
 
@@ -397,8 +396,6 @@
 			overflow: hidden;
 			text-overflow: ellipsis;
 			overflow-wrap: normal;
-			/* A clipped glow reads as a box: none on one line, as in story mode */
-			text-shadow: none;
 		}
 
 		.subtitle {

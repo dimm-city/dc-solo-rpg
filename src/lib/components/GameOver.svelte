@@ -108,7 +108,6 @@
 <style>
 	.game-over {
 		--ending-accent: var(--dc-danger);
-		--ending-glow: var(--dc-accent-alt);
 
 		position: relative;
 		width: 100%;
@@ -123,7 +122,6 @@
 
 	.game-over.victory {
 		--ending-accent: var(--dc-accent);
-		--ending-glow: color-mix(in srgb, var(--dc-success) 60%, transparent);
 	}
 
 	/* Scanlines over the backdrop (static apart from a slow 4px drift) */
@@ -214,10 +212,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--ending-accent);
-		text-shadow:
-			0 0 5px var(--ending-accent),
-			0 0 20px var(--ending-glow),
-			0 0 35px var(--ending-glow);
+		text-shadow: var(--dcg-glow-title);
 		animation: rise-in 400ms cubic-bezier(0.33, 1, 0.68, 1) 100ms both;
 	}
 

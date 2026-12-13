@@ -258,10 +258,7 @@
 		inset: 0;
 		text-align: right;
 		color: var(--value-color);
-		text-shadow: var(--value-glow, 0 0 6px color-mix(in srgb, var(--value-color) 45%, transparent));
-		transition:
-			color var(--dur-overlay, 300ms) var(--ease-enter, ease-out),
-			text-shadow var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
+		transition: color var(--dur-overlay, 300ms) var(--ease-enter, ease-out);
 	}
 
 	:global(.status-hud .hud-max) {
