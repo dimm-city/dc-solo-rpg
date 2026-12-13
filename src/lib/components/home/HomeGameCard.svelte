@@ -72,6 +72,7 @@
 			<div class="card-actions">
 				{#if save}
 					<button
+						data-dc-focus
 						class="card-btn card-btn-primary resume-btn"
 						onclick={() => oncontinue(game)}
 						aria-label={['Continue', ...saveParts].join(', ')}
@@ -84,6 +85,7 @@
 					</button>
 					<div class="secondary-actions">
 						<button
+							data-dc-focus
 							class="card-btn card-btn-secondary new-game-btn"
 							onclick={() => onnewgame(game)}
 							aria-describedby={titleId}
@@ -91,6 +93,7 @@
 							New game
 						</button>
 						<button
+							data-dc-focus
 							class="text-link delete-btn"
 							onclick={() => ondeletesave(game)}
 							aria-describedby={titleId}
@@ -100,6 +103,7 @@
 					</div>
 				{:else}
 					<button
+						data-dc-focus
 						class="card-btn card-btn-primary start-btn"
 						onclick={() => onplay(game)}
 						aria-describedby={titleId}
@@ -124,6 +128,7 @@
 	<!-- A game from a GitHub source goes when its repository is removed in Settings -->
 	{#if game.isCustom && !game.source}
 		<button
+			data-dc-focus
 			class="remove-custom-btn"
 			onclick={() => onremove(game)}
 			title="Remove custom game"
@@ -293,6 +298,8 @@
 	}
 
 	.card-btn {
+		/* Its border counts: the focus marks stand 3px off it */
+		--dc-focus-host-edge: 1px;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -374,13 +381,6 @@
 
 	.text-link:hover {
 		color: var(--color-danger);
-	}
-
-	.card-btn:focus-visible,
-	.text-link:focus-visible,
-	.remove-custom-btn:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	.remove-custom-btn {

@@ -989,14 +989,22 @@
 					out:fade={{ duration: ANIMATION_DURATION.SLOW }}
 				>
 					<div class="intro-story-container">
-						<div class="intro-scroll-area" class:overflows={introOverflows}>
+						<div class="intro-scroll-area" data-dc-focus="within" class:overflows={introOverflows}>
+							<!-- A scrolling region with no focusable content takes focus so the keyboard can
+							     scroll it (WCAG 2.1.1) -->
+							<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 							<div
 								class="content"
 								class:overflows={introOverflows}
 								class:at-end={introAtEnd}
+								role={introOverflows ? 'region' : undefined}
+								aria-label={introOverflows ? 'Introduction' : undefined}
+								tabindex={introOverflows ? 0 : undefined}
 								bind:this={introScroller}
 								onscroll={measureIntro}
 							>
+								<!-- When the story is longer than the screen, the scroller takes focus so the
+								     keyboard can scroll it (the host's marks frame it); a short one has no stop -->
 								<div class="intro-column">
 									<h1>{gameState.config?.title || 'Game Introduction'}</h1>
 									<!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitized via sanitizeHtml -->
@@ -1006,6 +1014,7 @@
 							</div>
 							{#if introOverflows && !introAtEnd}
 								<button
+									data-dc-focus
 									type="button"
 									class="intro-scroll-cue"
 									aria-label="Scroll the introduction"
@@ -1329,6 +1338,25 @@
 		display: flex;
 	}
 
+	/* The area fills the screen, so its focus marks go round the visible text instead: the
+	   reading column's sides, and the top and bottom of the text's padding, 3px out. The text
+	   scrolls; the marks stay */
+	.intro-scroll-area:has(:focus-visible)::after {
+		--intro-mark-out: calc(var(--dc-focus-offset) + var(--dc-focus-width));
+		inset-block: calc(var(--space-md) - var(--intro-mark-out));
+		inset-inline: max(
+			0px,
+			calc((100% - min(30rem, 100% - 2 * var(--space-md))) / 2 - var(--intro-mark-out))
+		);
+	}
+
+	/* The marks frame the scroller's clip edges, never its padding, which scrolls with the text:
+	   the top 3px above the scroller (it starts --space-md down), the bottom 3px below its edge,
+	   in the cue's band */
+	.intro-scroll-area.overflows:has(:focus-visible)::after {
+		bottom: calc(52px - var(--intro-mark-out));
+	}
+
 	/* VT-1-13: while the intro overflows, the scroll cue has a band of its own under the text
 	   (kept at the end too, so the text never jumps), and no line ever scrolls under it */
 	.intro-scroll-area.overflows {
@@ -1354,6 +1382,10 @@
 		min-height: 0;
 		width: 100%;
 		box-sizing: border-box;
+		/* The top space is a margin, not padding, so the clip edge (where the marks stand) is
+		   where the text starts and no line scrolls up into the marks; no line moves */
+		padding-top: 0;
+		margin-top: var(--space-md);
 	}
 
 	.intro-story-container .content.overflows:not(.at-end) {
@@ -1391,11 +1423,6 @@
 		background: rgba(8, 8, 20, 0.85);
 		color: var(--color-neon-cyan, #00ffff);
 		cursor: pointer;
-	}
-
-	.intro-scroll-cue:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	.intro-story-container .content h1 {

@@ -89,17 +89,19 @@
 						{difficultyHelp}
 					</p>
 				</div>
-				<select
-					id="difficulty"
-					class="cm-control"
-					aria-describedby="difficulty-help"
-					value={difficultyValue}
-					onchange={(e) => updateSettings({ difficulty: DIFFICULTY_VALUES[e.target.value] })}
+				<span class="dc-focus-field" data-dc-focus="within"
+					><select
+						id="difficulty"
+						class="cm-control"
+						aria-describedby="difficulty-help"
+						value={difficultyValue}
+						onchange={(e) => updateSettings({ difficulty: DIFFICULTY_VALUES[e.target.value] })}
+					>
+						{#each DIFFICULTY_OPTIONS as option (option.value)}
+							<option value={option.value}>{option.label}</option>
+						{/each}
+					</select></span
 				>
-					{#each DIFFICULTY_OPTIONS as option (option.value)}
-						<option value={option.value}>{option.label}</option>
-					{/each}
-				</select>
 			</div>
 
 			<div class="cm-row play-mode-row">
@@ -114,7 +116,7 @@
 					aria-describedby="play-mode-help"
 				>
 					{#each PLAY_MODES as mode (mode.id)}
-						<label class="segment" class:selected={playMode === mode.id}>
+						<label class="segment" class:selected={playMode === mode.id} data-dc-focus="within">
 							<input
 								type="radio"
 								name="play-mode"
@@ -136,15 +138,17 @@
 						have met.
 					</p>
 				</div>
-				<input
-					id="rule-tips"
-					class="cm-switch"
-					type="checkbox"
-					role="switch"
-					aria-describedby="rule-tips-help"
-					checked={ruleTips}
-					onchange={(e) => toggleRuleTips(e.target.checked)}
-				/>
+				<span class="dc-focus-switch" data-dc-focus="within"
+					><input
+						id="rule-tips"
+						class="cm-switch"
+						type="checkbox"
+						role="switch"
+						aria-describedby="rule-tips-help"
+						checked={ruleTips}
+						onchange={(e) => toggleRuleTips(e.target.checked)}
+					/></span
+				>
 			</div>
 		</div>
 	</section>
@@ -152,7 +156,7 @@
 	<GameSourcesSection />
 
 	<details class="settings-advanced">
-		<summary>
+		<summary data-dc-focus>
 			<span class="advanced-title">Advanced</span>
 			<span class="advanced-desc">Voice, read-aloud details, auto-play timing</span>
 		</summary>
@@ -172,7 +176,16 @@
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		border: 1px solid #6a87a3;
 		border-radius: 4px;
-		overflow: hidden;
+	}
+
+	/* No clipping round the segments, so their focus marks show (focus.css): the end segments
+	   round their own outer corners instead */
+	.segment:first-child {
+		border-radius: 3px 0 0 3px;
+	}
+
+	.segment:last-child {
+		border-radius: 0 3px 3px 0;
 	}
 
 	.segment {
@@ -225,16 +238,6 @@
 		color: #04121a;
 	}
 
-	.segment:has(input:focus-visible) {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: -3px;
-		z-index: 1;
-	}
-
-	.segment.selected:has(input:focus-visible) {
-		outline-color: #fff;
-	}
-
 	/* Advanced: one disclosure for every finer control */
 	.settings-advanced {
 		margin-top: 24px;
@@ -269,11 +272,6 @@
 
 	.settings-advanced[open] > summary::before {
 		transform: rotate(45deg);
-	}
-
-	.settings-advanced > summary:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	/* A section heading, like .cm-section-title */

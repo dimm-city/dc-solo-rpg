@@ -51,6 +51,7 @@
 </script>
 
 <button
+	data-dc-focus
 	type="button"
 	class="summary-trigger"
 	onclick={openDialog}
@@ -99,25 +100,28 @@
 
 			{#if !storyGen.aiConfigured}
 				<div class="cm-btn-group">
-					<button type="button" class="cm-btn" onclick={() => showView('settings')}
+					<button data-dc-focus type="button" class="cm-btn" onclick={() => showView('settings')}
 						>Set up AI</button
 					>
 				</div>
 			{:else}
 				{#if storyGen.ttsAvailable}
 					<label class="cm-label read-aloud">
-						<input
-							type="checkbox"
-							class="cm-switch"
-							bind:checked={storyGen.generateAudio}
-							disabled={storyGen.isGenerating}
-						/>
+						<span class="dc-focus-switch" data-dc-focus="within"
+							><input
+								type="checkbox"
+								class="cm-switch"
+								bind:checked={storyGen.generateAudio}
+								disabled={storyGen.isGenerating}
+							/></span
+						>
 						<span>Also record it as narration</span>
 					</label>
 				{/if}
 
 				<div class="cm-btn-group">
 					<button
+						data-dc-focus
 						type="button"
 						class="cm-btn primary"
 						onclick={storyGen.generateStory}
@@ -125,7 +129,7 @@
 					>
 						{storyGen.isGenerating ? 'Writing…' : 'Write the summary'}
 					</button>
-					<button type="button" class="cm-btn" onclick={() => showView('settings')}
+					<button data-dc-focus type="button" class="cm-btn" onclick={() => showView('settings')}
 						>AI settings</button
 					>
 				</div>

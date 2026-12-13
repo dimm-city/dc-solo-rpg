@@ -8,6 +8,7 @@
    (Creaturepunk, Titillium Web, Tomorrow, lixdu), and its game layer the number faces (Share
    Tech Mono, and DSEG7 Classic for the HUD's last roll). */
 @import '@dimm-city/ui/tokens.css';
+@import '@dimm-city/ui/focus.css';
 @import '@dimm-city/ui/fonts.css';
 @import '@dimm-city/ui/game/fonts.css';
 @import './solo-theme.css';
@@ -761,4 +762,15 @@ select:focus-visible {
 /* Remove focus outline on mouse click, keep for keyboard navigation */
 *:focus:not(:focus-visible) {
 	outline: none;
+}
+
+/* Focus mark hosts round fields (focus.css): an input, a select or a range cannot hold the
+   marks' pseudo-element, so a wrapper holds them; it takes the field's place in the layout */
+.dc-focus-field {
+	display: block;
+	min-width: 0;
+}
+
+.dc-focus-switch {
+	display: inline-flex;
 }

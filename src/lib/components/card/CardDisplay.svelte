@@ -183,6 +183,7 @@
 <div
 	bind:this={cardEl}
 	class="byte-container"
+	data-dc-focus
 	data-type={card?.type}
 	data-testid="card"
 	class:materializing={animationStage === 'materializing'}
@@ -289,20 +290,24 @@
 							/>
 						</figure>
 					{/if}
-					<!-- Focusable so keyboard users can scroll a long story -->
-					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-					<div
-						class="story-scroll"
-						style:--fade-top={scrolled ? '28px' : '0px'}
-						style:--fade-bottom={moreBelow ? '40px' : '0px'}
-						tabindex="0"
-						role="region"
-						aria-label="Card story"
-						use:scrollCue
-					>
-						<!-- The author's emphasis as italic (storyText.js); escaped, then sanitized -->
-						<!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitized via sanitizeHtml -->
-						<p class="byte-story" id="{uid}-story">{@html storyHtml(card.story)}</p>
+					<!-- Focusable so keyboard users can scroll a long story. A scroller cannot hold its
+					     own focus marks (it clips them and scrolls them away): the frame round it,
+					     which does not scroll, marks its clip edge -->
+					<div class="story-frame" data-dc-focus="within">
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+						<div
+							class="story-scroll"
+							style:--fade-top={scrolled ? '28px' : '0px'}
+							style:--fade-bottom={moreBelow ? '40px' : '0px'}
+							tabindex="0"
+							role="region"
+							aria-label="Card story"
+							use:scrollCue
+						>
+							<!-- The author's emphasis as italic (storyText.js); escaped, then sanitized -->
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- sanitized via sanitizeHtml -->
+							<p class="byte-story" id="{uid}-story">{@html storyHtml(card.story)}</p>
+						</div>
 					</div>
 					<span class="more-cue" class:visible={moreBelow} aria-hidden="true">
 						<svg viewBox="0 0 24 24" width="16" height="16">
@@ -437,14 +442,9 @@
 		cursor: pointer;
 	}
 
-	/* Visible keyboard focus: the shell is clipped, so thicken and whiten its border */
-	.byte-container:focus {
-		outline: none;
-	}
-
-	.byte-container:focus-visible .byte-shell {
-		--aug-border-all: 5px;
-		--aug-border-bg: #ffffff;
+	/* Keyboard focus: the brand's marks round the card (focus.css), following its 16px cuts */
+	.byte-container {
+		--dc-focus-host-cut: 16px;
 	}
 
 	/* The face rises with all its text present: no card back, no blank face */
@@ -632,6 +632,14 @@
 		opacity: 1;
 	}
 
+	/* The story's focus host: the scroller's own box, but it does not scroll */
+	.story-frame {
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
 	.story-scroll {
 		flex: 1;
 		min-height: 0;
@@ -663,11 +671,6 @@
 
 	.story-scroll:focus {
 		outline: none;
-	}
-
-	.story-scroll:focus-visible {
-		outline: 2px solid var(--card-accent);
-		outline-offset: 4px;
 	}
 
 	.byte-story {

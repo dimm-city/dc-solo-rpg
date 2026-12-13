@@ -51,20 +51,22 @@
 			default. A github.com link works too.
 		</p>
 		<div class="add-row">
-			<input
-				id="game-source"
-				class="cm-control"
-				type="text"
-				autocomplete="off"
-				autocapitalize="off"
-				spellcheck="false"
-				placeholder="owner/repo"
-				aria-describedby="game-source-help"
-				aria-invalid={error ? 'true' : undefined}
-				bind:value={text}
-				oninput={() => (error = '')}
-			/>
-			<button type="submit" class="cm-btn add-button">Add repository</button>
+			<span class="dc-focus-field" data-dc-focus="within"
+				><input
+					id="game-source"
+					class="cm-control"
+					type="text"
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+					placeholder="owner/repo"
+					aria-describedby="game-source-help"
+					aria-invalid={error ? 'true' : undefined}
+					bind:value={text}
+					oninput={() => (error = '')}
+				/></span
+			>
+			<button data-dc-focus type="submit" class="cm-btn add-button">Add repository</button>
 		</div>
 		{#if error}
 			<p class="cm-error" role="alert">{error}</p>
@@ -90,6 +92,7 @@
 						</p>
 					</div>
 					<button
+						data-dc-focus
 						type="button"
 						class="remove-button"
 						onclick={() => removeGameSource(source.id)}
@@ -102,6 +105,7 @@
 		</ul>
 		<div class="source-actions">
 			<button
+				data-dc-focus
 				type="button"
 				class="cm-btn refresh-button"
 				onclick={() => refreshGameSources({ force: true })}
@@ -133,7 +137,7 @@
 		margin-top: 8px;
 	}
 
-	.add-row input {
+	.add-row .dc-focus-field {
 		flex: 1 1 220px;
 	}
 
@@ -203,11 +207,6 @@
 
 	.remove-button:hover {
 		color: var(--color-danger, #ff4d6d);
-	}
-
-	.remove-button:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	.source-actions {

@@ -78,24 +78,28 @@
 	<div class="cm-rows">
 		<div class="cm-row">
 			<label class="cm-label" for="ai-provider">Provider</label>
-			<select id="ai-provider" class="cm-control" value={aiProvider} onchange={changeProvider}>
-				<option value="anthropic">Anthropic (Claude)</option>
-				<option value="openai">OpenAI</option>
-				<option value="custom">Custom endpoint</option>
-			</select>
+			<span class="dc-focus-field" data-dc-focus="within"
+				><select id="ai-provider" class="cm-control" value={aiProvider} onchange={changeProvider}>
+					<option value="anthropic">Anthropic (Claude)</option>
+					<option value="openai">OpenAI</option>
+					<option value="custom">Custom endpoint</option>
+				</select></span
+			>
 		</div>
 
 		{#if aiProvider === 'custom'}
 			<div class="cm-row">
 				<label class="cm-label" for="custom-endpoint">Endpoint URL</label>
-				<input
-					id="custom-endpoint"
-					class="cm-control"
-					type="url"
-					bind:value={customEndpoint}
-					oninput={clearResult}
-					placeholder="https://your-api.example.com/generate"
-				/>
+				<span class="dc-focus-field" data-dc-focus="within"
+					><input
+						id="custom-endpoint"
+						class="cm-control"
+						type="url"
+						bind:value={customEndpoint}
+						oninput={clearResult}
+						placeholder="https://your-api.example.com/generate"
+					/></span
+				>
 			</div>
 		{/if}
 
@@ -105,12 +109,14 @@
 				<p class="cm-help" id="ai-api-key-help">
 					{#if aiProvider === 'anthropic'}
 						Create one at <a
+							data-dc-focus
 							href="https://platform.claude.com/settings/keys"
 							target="_blank"
 							rel="noopener">platform.claude.com</a
 						>.
 					{:else if aiProvider === 'openai'}
 						Create one at <a
+							data-dc-focus
 							href="https://platform.openai.com/api-keys"
 							target="_blank"
 							rel="noopener">platform.openai.com</a
@@ -121,27 +127,31 @@
 					Stored only in this browser.
 				</p>
 			</div>
-			<input
-				id="ai-api-key"
-				class="cm-control"
-				type="password"
-				autocomplete="off"
-				spellcheck="false"
-				aria-describedby="ai-api-key-help"
-				bind:value={aiApiKey}
-				oninput={clearResult}
-				placeholder={KEY_PLACEHOLDERS[aiProvider]}
-			/>
+			<span class="dc-focus-field" data-dc-focus="within"
+				><input
+					id="ai-api-key"
+					class="cm-control"
+					type="password"
+					autocomplete="off"
+					spellcheck="false"
+					aria-describedby="ai-api-key-help"
+					bind:value={aiApiKey}
+					oninput={clearResult}
+					placeholder={KEY_PLACEHOLDERS[aiProvider]}
+				/></span
+			>
 		</div>
 
 		{#if aiProvider === 'anthropic'}
 			<div class="cm-row">
 				<label class="cm-label" for="ai-model">Model</label>
-				<select id="ai-model" class="cm-control" bind:value={aiModel} onchange={clearResult}>
-					{#each CLAUDE_MODELS as model (model.id)}
-						<option value={model.id}>{model.label}</option>
-					{/each}
-				</select>
+				<span class="dc-focus-field" data-dc-focus="within"
+					><select id="ai-model" class="cm-control" bind:value={aiModel} onchange={clearResult}>
+						{#each CLAUDE_MODELS as model (model.id)}
+							<option value={model.id}>{model.label}</option>
+						{/each}
+					</select></span
+				>
 			</div>
 		{:else if aiProvider === 'openai'}
 			<div class="cm-row">
@@ -151,23 +161,26 @@
 						Any chat model your key can use. Test key checks that it exists.
 					</p>
 				</div>
-				<input
-					id="ai-model"
-					class="cm-control"
-					type="text"
-					autocomplete="off"
-					spellcheck="false"
-					aria-describedby="ai-model-help"
-					bind:value={aiModel}
-					oninput={clearResult}
-					placeholder={DEFAULT_MODELS.openai}
-				/>
+				<span class="dc-focus-field" data-dc-focus="within"
+					><input
+						id="ai-model"
+						class="cm-control"
+						type="text"
+						autocomplete="off"
+						spellcheck="false"
+						aria-describedby="ai-model-help"
+						bind:value={aiModel}
+						oninput={clearResult}
+						placeholder={DEFAULT_MODELS.openai}
+					/></span
+				>
 			</div>
 		{/if}
 	</div>
 
 	<div class="key-test">
 		<button
+			data-dc-focus
 			type="button"
 			class="cm-btn test-button"
 			onclick={testKey}

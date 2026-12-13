@@ -136,16 +136,22 @@
 
 	<nav class="header-nav" aria-label="Main">
 		<div class="header-buttons">
-			<button class="header-button library-button" onclick={act(onstories)}>
+			<button data-dc-focus class="header-button library-button" onclick={act(onstories)}>
 				{@render icon('stories', 18)}<span>Story Library</span>
 			</button>
-			<button class="header-button settings-button" onclick={act(onsettings)}>
+			<button data-dc-focus class="header-button settings-button" onclick={act(onsettings)}>
 				{@render icon('settings', 18)}<span>Settings</span>
 			</button>
-			<button class="header-button help-button" onclick={act(onhelp)} aria-label="Game Guide">
+			<button
+				data-dc-focus
+				class="header-button help-button"
+				onclick={act(onhelp)}
+				aria-label="Game Guide"
+			>
 				{@render icon('help', 18)}<span>Guide</span>
 			</button>
 			<button
+				data-dc-focus
 				class="header-button more-button"
 				onclick={toggleMenu}
 				aria-expanded={menuOpen}
@@ -156,6 +162,7 @@
 		</div>
 
 		<button
+			data-dc-focus
 			class="hamburger-button"
 			onclick={toggleMenu}
 			aria-label="Menu"
@@ -168,26 +175,26 @@
 
 	{#if menuOpen}
 		<div id={MENU_ID} class="mobile-menu" transition:fade={menuFade()}>
-			<button class="mobile-menu-item" onclick={act(onupload)} disabled={uploading}>
+			<button data-dc-focus class="mobile-menu-item" onclick={act(onupload)} disabled={uploading}>
 				{@render icon('upload')}<span>Upload game</span>
 			</button>
-			<button class="mobile-menu-item inline-on-desktop" onclick={act(onstories)}>
+			<button data-dc-focus class="mobile-menu-item inline-on-desktop" onclick={act(onstories)}>
 				{@render icon('stories')}<span>Story Library</span>
 			</button>
-			<button class="mobile-menu-item inline-on-desktop" onclick={act(onsettings)}>
+			<button data-dc-focus class="mobile-menu-item inline-on-desktop" onclick={act(onsettings)}>
 				{@render icon('settings')}<span>Settings</span>
 			</button>
-			<button class="mobile-menu-item" onclick={act(ondice)}>
+			<button data-dc-focus class="mobile-menu-item" onclick={act(ondice)}>
 				{@render icon('dice')}<span>Dice theme</span>
 			</button>
-			<button class="mobile-menu-item" onclick={act(onabout)}>
+			<button data-dc-focus class="mobile-menu-item" onclick={act(onabout)}>
 				{@render icon('about')}<span>About</span>
 			</button>
-			<button class="mobile-menu-item inline-on-desktop" onclick={act(onhelp)}>
+			<button data-dc-focus class="mobile-menu-item inline-on-desktop" onclick={act(onhelp)}>
 				{@render icon('help')}<span>Game Guide</span>
 			</button>
 			{#if signedIn}
-				<button class="mobile-menu-item signout-menu-item" onclick={act(onsignout)}>
+				<button data-dc-focus class="mobile-menu-item signout-menu-item" onclick={act(onsignout)}>
 					{@render icon('signout')}<span>Sign out</span>
 				</button>
 			{/if}
@@ -259,10 +266,11 @@
 	}
 
 	/* Inline, labelled actions: 900px and up */
+	/* 8px apart: a focused button's marks (5px out) keep 3px from the next button */
 	.header-buttons {
 		display: none;
 		align-items: center;
-		gap: var(--space-xs);
+		gap: calc(var(--dc-focus-room) + 3px);
 	}
 
 	.header-button {
@@ -272,6 +280,8 @@
 		min-height: 44px;
 		padding: 0 14px;
 		background: none;
+		/* Transparent at rest, so it sets no host edge: the marks stand 3px off the box, not 1px
+		   further out to clear a border nobody sees */
 		border: 1px solid transparent;
 		border-radius: 4px;
 		color: #e2e9f2;
@@ -321,20 +331,14 @@
 		transform: scale(1.1);
 	}
 
-	.header-button:focus-visible,
-	.hamburger-button:focus-visible,
-	.mobile-menu-item:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
-	}
-
 	.mobile-menu {
 		position: absolute;
 		top: calc(100% + 4px);
 		right: max(clamp(var(--space-md), 3vw, var(--space-xl)), env(safe-area-inset-right, 0px));
 		z-index: 1001;
 		min-width: 220px;
-		padding: var(--space-xs);
+		/* 8px: the items' marks (5px out) keep 3px from the panel's border */
+		padding: calc(var(--dc-focus-room) + 3px);
 		background: rgba(8, 12, 22, 0.97);
 		border: 1px solid rgba(0, 255, 255, 0.5);
 		border-radius: 6px;

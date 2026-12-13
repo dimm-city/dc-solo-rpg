@@ -120,67 +120,75 @@
 					</p>
 				{/if}
 			</div>
-			<select
-				id="tts-provider"
-				class="cm-control"
-				value={provider}
-				disabled={switchingTo !== null}
-				onchange={(e) => switchProvider(e.target.value)}
+			<span class="dc-focus-field" data-dc-focus="within"
+				><select
+					id="tts-provider"
+					class="cm-control"
+					value={provider}
+					disabled={switchingTo !== null}
+					onchange={(e) => switchProvider(e.target.value)}
+				>
+					<option value="browser">Browser voice (free)</option>
+					<option value="supertonic">On-device voice (free, 265 MB)</option>
+					{#each listedCloud as id (id)}
+						<option value={id}>{CLOUD_PROVIDERS[id]}</option>
+					{/each}
+				</select></span
 			>
-				<option value="browser">Browser voice (free)</option>
-				<option value="supertonic">On-device voice (free, 265 MB)</option>
-				{#each listedCloud as id (id)}
-					<option value={id}>{CLOUD_PROVIDERS[id]}</option>
-				{/each}
-			</select>
 		</div>
 
 		{#if provider === 'browser'}
 			<div class="cm-row">
 				<label class="cm-label" for="tts-voice">Voice</label>
-				<select
-					id="tts-voice"
-					class="cm-control"
-					value={getAudioSettings().ttsVoice || ''}
-					onchange={(e) => handleTTSSettingChange('ttsVoice', e.target.value || null)}
+				<span class="dc-focus-field" data-dc-focus="within"
+					><select
+						id="tts-voice"
+						class="cm-control"
+						value={getAudioSettings().ttsVoice || ''}
+						onchange={(e) => handleTTSSettingChange('ttsVoice', e.target.value || null)}
+					>
+						<option value="">Default system voice</option>
+						{#each availableVoices as voice (voice.id)}
+							<option value={voice.id}>{voice.name} ({voice.language})</option>
+						{/each}
+					</select></span
 				>
-					<option value="">Default system voice</option>
-					{#each availableVoices as voice (voice.id)}
-						<option value={voice.id}>{voice.name} ({voice.language})</option>
-					{/each}
-				</select>
 			</div>
 		{:else if provider === 'supertonic'}
 			<div class="cm-row">
 				<label class="cm-label" for="tts-voice">Voice style</label>
-				<select
-					id="tts-voice"
-					class="cm-control"
-					value={getAudioSettings().ttsVoice || 'F1'}
-					onchange={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
+				<span class="dc-focus-field" data-dc-focus="within"
+					><select
+						id="tts-voice"
+						class="cm-control"
+						value={getAudioSettings().ttsVoice || 'F1'}
+						onchange={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
+					>
+						<option value="F1">Female 1</option>
+						<option value="F2">Female 2</option>
+						<option value="M1">Male 1</option>
+						<option value="M2">Male 2</option>
+					</select></span
 				>
-					<option value="F1">Female 1</option>
-					<option value="F2">Female 2</option>
-					<option value="M1">Male 1</option>
-					<option value="M2">Male 2</option>
-				</select>
 			</div>
 		{:else if provider === 'dimmcityai'}
 			<div class="cm-row">
 				<label class="cm-label" for="tts-voice">Voice</label>
-				<select
-					id="tts-voice"
-					class="cm-control"
-					value={getAudioSettings().ttsVoice || 'alloy'}
-					onchange={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
+				<span class="dc-focus-field" data-dc-focus="within"
+					><select
+						id="tts-voice"
+						class="cm-control"
+						value={getAudioSettings().ttsVoice || 'alloy'}
+						onchange={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
+					>
+						<option value="alloy">Alloy (neutral)</option>
+						<option value="echo">Echo (clear)</option>
+						<option value="fable">Fable (warm)</option>
+						<option value="onyx">Onyx (deep)</option>
+						<option value="nova">Nova (bright)</option>
+						<option value="shimmer">Shimmer (smooth)</option>
+					</select></span
 				>
-					<option value="alloy">Alloy (neutral)</option>
-					<option value="echo">Echo (clear)</option>
-					<option value="fable">Fable (warm)</option>
-					<option value="onyx">Onyx (deep)</option>
-					<option value="nova">Nova (bright)</option>
-					<option value="shimmer">Shimmer (smooth)</option>
-				</select>
 			</div>
 		{:else if provider === 'openai'}
 			<div class="cm-row">
@@ -188,16 +196,18 @@
 					<label class="cm-label" for="tts-voice">Voice</label>
 					<p class="cm-help" id="tts-voice-help">Pick one or type a custom voice ID.</p>
 				</div>
-				<input
-					id="tts-voice"
-					class="cm-control"
-					type="text"
-					list="openai-voices"
-					aria-describedby="tts-voice-help"
-					value={getAudioSettings().ttsVoice || 'alloy'}
-					oninput={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
-					placeholder="alloy"
-				/>
+				<span class="dc-focus-field" data-dc-focus="within"
+					><input
+						id="tts-voice"
+						class="cm-control"
+						type="text"
+						list="openai-voices"
+						aria-describedby="tts-voice-help"
+						value={getAudioSettings().ttsVoice || 'alloy'}
+						oninput={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
+						placeholder="alloy"
+					/></span
+				>
 				<datalist id="openai-voices">
 					{#each availableVoices as voice (voice.id)}
 						<option value={voice.id}>{voice.name}</option>
@@ -210,16 +220,18 @@
 					<label class="cm-label" for="tts-voice">Voice</label>
 					<p class="cm-help" id="tts-voice-help">Pick one or type a custom voice ID.</p>
 				</div>
-				<input
-					id="tts-voice"
-					class="cm-control"
-					type="text"
-					list="elevenlabs-voices"
-					aria-describedby="tts-voice-help"
-					value={getAudioSettings().ttsVoice || '21m00Tcm4TlvDq8ikWAM'}
-					oninput={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
-					placeholder="21m00Tcm4TlvDq8ikWAM"
-				/>
+				<span class="dc-focus-field" data-dc-focus="within"
+					><input
+						id="tts-voice"
+						class="cm-control"
+						type="text"
+						list="elevenlabs-voices"
+						aria-describedby="tts-voice-help"
+						value={getAudioSettings().ttsVoice || '21m00Tcm4TlvDq8ikWAM'}
+						oninput={(e) => handleTTSSettingChange('ttsVoice', e.target.value)}
+						placeholder="21m00Tcm4TlvDq8ikWAM"
+					/></span
+				>
 				<datalist id="elevenlabs-voices">
 					{#each availableVoices as voice (voice.id)}
 						{#if !voice.isSeparator}
@@ -269,37 +281,48 @@
 				<div class="cm-rows">
 					<div class="cm-row">
 						<label class="cm-label" for="new-tts-service">Service</label>
-						<select id="new-tts-service" class="cm-control" bind:value={newService}>
-							{#each addableCloud as id (id)}
-								<option value={id}>{CLOUD_PROVIDERS[id]}</option>
-							{/each}
-						</select>
+						<span class="dc-focus-field" data-dc-focus="within"
+							><select id="new-tts-service" class="cm-control" bind:value={newService}>
+								{#each addableCloud as id (id)}
+									<option value={id}>{CLOUD_PROVIDERS[id]}</option>
+								{/each}
+							</select></span
+						>
 					</div>
 					<div class="cm-row">
 						<div>
 							<label class="cm-label" for="new-tts-key">API key</label>
 							<p class="cm-help" id="new-tts-key-help">Stored only in this browser.</p>
 						</div>
-						<input
-							id="new-tts-key"
-							class="cm-control"
-							type="password"
-							autocomplete="off"
-							aria-describedby="new-tts-key-help"
-							bind:value={newKey}
-							placeholder={KEY_PLACEHOLDERS[newService]}
-						/>
+						<span class="dc-focus-field" data-dc-focus="within"
+							><input
+								id="new-tts-key"
+								class="cm-control"
+								type="password"
+								autocomplete="off"
+								aria-describedby="new-tts-key-help"
+								bind:value={newKey}
+								placeholder={KEY_PLACEHOLDERS[newService]}
+							/></span
+						>
 					</div>
 				</div>
 				<div class="add-service-actions">
-					<button type="button" class="cm-btn" onclick={() => (adding = false)}>Cancel</button>
-					<button type="submit" class="cm-btn" disabled={!newKey.trim() || switchingTo !== null}>
+					<button data-dc-focus type="button" class="cm-btn" onclick={() => (adding = false)}
+						>Cancel</button
+					>
+					<button
+						data-dc-focus
+						type="submit"
+						class="cm-btn"
+						disabled={!newKey.trim() || switchingTo !== null}
+					>
 						Save and use
 					</button>
 				</div>
 			</form>
 		{:else}
-			<button type="button" class="add-service-link" onclick={openAddService}>
+			<button data-dc-focus type="button" class="add-service-link" onclick={openAddService}>
 				Add a voice service
 			</button>
 		{/if}
@@ -307,7 +330,7 @@
 
 	{#if isCloud}
 		<details class="cm-advanced">
-			<summary>
+			<summary data-dc-focus>
 				<span>{CLOUD_PROVIDERS[provider]} key and model</span>
 				<span class="cm-advanced-status">
 					{getAudioSettings().ttsApiKey ? 'Key saved' : 'Key needed'}
@@ -319,16 +342,18 @@
 						<label class="cm-label" for="tts-api-key">{CLOUD_PROVIDERS[provider]} API key</label>
 						<p class="cm-help" id="tts-api-key-help">Stored only in this browser.</p>
 					</div>
-					<input
-						id="tts-api-key"
-						class="cm-control"
-						type="password"
-						autocomplete="off"
-						aria-describedby="tts-api-key-help"
-						value={getAudioSettings().ttsApiKey || ''}
-						oninput={(e) => handleTTSSettingChange('ttsApiKey', e.target.value || null)}
-						placeholder={KEY_PLACEHOLDERS[provider]}
-					/>
+					<span class="dc-focus-field" data-dc-focus="within"
+						><input
+							id="tts-api-key"
+							class="cm-control"
+							type="password"
+							autocomplete="off"
+							aria-describedby="tts-api-key-help"
+							value={getAudioSettings().ttsApiKey || ''}
+							oninput={(e) => handleTTSSettingChange('ttsApiKey', e.target.value || null)}
+							placeholder={KEY_PLACEHOLDERS[provider]}
+						/></span
+					>
 				</div>
 
 				{#if provider === 'openai'}
@@ -337,15 +362,17 @@
 							<label class="cm-label" for="tts-api-endpoint">API endpoint</label>
 							<p class="cm-help" id="tts-api-endpoint-help">Optional. Blank uses OpenAI.</p>
 						</div>
-						<input
-							id="tts-api-endpoint"
-							class="cm-control"
-							type="url"
-							aria-describedby="tts-api-endpoint-help"
-							value={getAudioSettings().ttsApiEndpoint || ''}
-							oninput={(e) => handleTTSSettingChange('ttsApiEndpoint', e.target.value || null)}
-							placeholder="https://api.openai.com/v1/audio/speech"
-						/>
+						<span class="dc-focus-field" data-dc-focus="within"
+							><input
+								id="tts-api-endpoint"
+								class="cm-control"
+								type="url"
+								aria-describedby="tts-api-endpoint-help"
+								value={getAudioSettings().ttsApiEndpoint || ''}
+								oninput={(e) => handleTTSSettingChange('ttsApiEndpoint', e.target.value || null)}
+								placeholder="https://api.openai.com/v1/audio/speech"
+							/></span
+						>
 					</div>
 				{/if}
 
@@ -361,15 +388,17 @@
 								{/if}
 							</p>
 						</div>
-						<input
-							id="tts-model"
-							class="cm-control"
-							type="text"
-							aria-describedby="tts-model-help"
-							value={getAudioSettings().ttsModel || ''}
-							oninput={(e) => handleTTSSettingChange('ttsModel', e.target.value || null)}
-							placeholder={provider === 'openai' ? 'tts-1' : 'eleven_flash_v2_5'}
-						/>
+						<span class="dc-focus-field" data-dc-focus="within"
+							><input
+								id="tts-model"
+								class="cm-control"
+								type="text"
+								aria-describedby="tts-model-help"
+								value={getAudioSettings().ttsModel || ''}
+								oninput={(e) => handleTTSSettingChange('ttsModel', e.target.value || null)}
+								placeholder={provider === 'openai' ? 'tts-1' : 'eleven_flash_v2_5'}
+							/></span
+						>
 					</div>
 				{/if}
 			</div>
@@ -393,11 +422,6 @@
 		text-decoration: underline;
 		text-underline-offset: 3px;
 		cursor: pointer;
-	}
-
-	.add-service-link:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	.add-service {

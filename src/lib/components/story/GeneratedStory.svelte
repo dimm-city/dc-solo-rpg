@@ -45,7 +45,13 @@
 
 		<div class="story-footer">
 			<p class="story-source">Written by {source}{date ? ` · ${date}` : ''}</p>
-			<button type="button" class="cm-btn" onclick={onRegenerate} disabled={isGenerating}>
+			<button
+				data-dc-focus
+				type="button"
+				class="cm-btn"
+				onclick={onRegenerate}
+				disabled={isGenerating}
+			>
 				{isGenerating ? 'Writing…' : 'Write it again'}
 			</button>
 		</div>

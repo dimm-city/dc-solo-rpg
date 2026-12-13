@@ -147,7 +147,7 @@
 			>
 				<div class="content-header">
 					<h2 id={titleId}>{title}</h2>
-					<button class="close-button" onclick={onClose} aria-label="Close {title}">
+					<button data-dc-focus class="close-button" onclick={onClose} aria-label="Close {title}">
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="22"
@@ -167,7 +167,8 @@
 
 				<!-- While content remains below the fold, the journal's cue: a 40px fade and the cyan
 				     chevron; a 24px fade at the top once scrolled (visual-layout-s-15) -->
-				<div class="content-body-frame">
+				<!-- The body's focus host: Firefox makes the scroller a Tab stop, and the frame marks it -->
+				<div class="content-body-frame" data-dc-focus="scroll">
 					<div
 						class="content-body-wrapper"
 						class:more-below={bodyEdges.below}
@@ -200,7 +201,7 @@
 					</div>
 				{:else if showFooter}
 					<div class="content-footer">
-						<button class="done-button" onclick={onClose}>
+						<button data-dc-focus class="done-button" onclick={onClose}>
 							<span>{footerButtonText}</span>
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -313,9 +314,11 @@
 		justify-content: center;
 		width: 44px;
 		height: 44px;
+		/* In line with the body's text edge, as before the focus marks (they have room there) */
 		margin-right: calc(var(--space-sm, 0.5rem) * -1);
 		padding: 0;
 		background: none;
+		/* Transparent but on hover, so it sets no host edge: the marks stand 3px off the box */
 		border: 1px solid transparent;
 		border-radius: 4px;
 		color: #fff;
@@ -326,6 +329,19 @@
 			border-color 150ms ease-out;
 	}
 
+	/* On a phone the full-screen dialog's edge is the screen's: the X steps in 2px from the text
+	   edge, so its marks stand 3px inside the screen. A compact dialog, which has 8px beside it,
+	   steps in further so its marks stay inside the panel's clip */
+	@media (max-width: 640px) {
+		.close-button {
+			margin-right: -6px;
+		}
+
+		.compact .close-button {
+			margin-right: var(--dc-focus-room);
+		}
+	}
+
 	.close-button:hover {
 		opacity: 1;
 		border-color: rgba(255, 255, 255, 0.4);
@@ -333,8 +349,6 @@
 
 	.close-button:focus-visible,
 	.done-button:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 		opacity: 1;
 	}
 
@@ -345,11 +359,16 @@
 		min-height: 0; /* Important for flex scrolling */
 		display: flex;
 		flex-direction: column;
+		/* The body's focus marks (Firefox) stand 3px inside it: on a phone the dialog is the
+		   screen's width, and outside it they would be off the screen */
+		--dc-focus-host-edge: calc(-1 * (var(--dc-focus-offset) + var(--dc-focus-width) + 3px));
 	}
 
 	.content-body-wrapper {
 		flex: 1;
 		overflow-y: auto;
+		/* Focus scrolls a control clear of the top and bottom fades, marks and all */
+		scroll-padding-block: 28px 48px;
 		overflow-x: hidden;
 		overscroll-behavior: contain;
 		min-height: 0;
@@ -430,6 +449,8 @@
 	}
 
 	.done-button {
+		/* Its border counts: the focus marks stand 3px off it */
+		--dc-focus-host-edge: 1px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -469,6 +490,8 @@
 		padding: var(--space-sm, 0.5rem) var(--space-lg, 1.5rem);
 		background: transparent;
 		border: 1px solid rgba(255, 255, 255, 0.2);
+		/* Its border counts: the focus marks stand 3px off it */
+		--dc-focus-host-edge: 1px;
 		border-radius: 4px;
 		color: rgba(255, 255, 255, 0.78);
 		font-family: var(--font-body);
@@ -493,6 +516,7 @@
 		color: #ff8fa3;
 		font-weight: 600;
 		border: 2px solid var(--color-danger, #ff4d6d);
+		--dc-focus-host-edge: 2px;
 	}
 
 	:global(.cm-action.danger:hover) {
@@ -512,11 +536,6 @@
 		color: var(--color-brand-yellow, #ffd700);
 		background: linear-gradient(135deg, #9325ab, #7a2bd6);
 		border-color: var(--color-cyber-magenta, #d946ef);
-	}
-
-	:global(.cm-action:focus-visible) {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	/* Phones: full-screen sheet, no clipped corners, safe-area aware */
@@ -738,16 +757,6 @@
 		color: #fff;
 	}
 
-	:global(.cm-control.cm-control:focus-visible),
-	:global(.cm-range:focus-visible),
-	:global(.cm-switch:focus-visible),
-	:global(.cm-btn:focus-visible),
-	:global(.cm-advanced summary:focus-visible),
-	:global(.cm-chip:focus-visible) {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
-	}
-
 	:global(.cm-control.cm-control:focus-visible) {
 		border-color: var(--color-neon-cyan, #00ffff);
 		box-shadow: none;
@@ -831,6 +840,8 @@
 	}
 
 	:global(.cm-btn) {
+		/* Its border counts: the focus marks stand 3px off it */
+		--dc-focus-host-edge: 1px;
 		flex: 1 1 160px;
 		min-height: 44px;
 		padding: 8px 16px;

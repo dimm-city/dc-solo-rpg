@@ -19,14 +19,17 @@
 		</p>
 
 		<!-- choice-card/skip-card: kept for the playthrough capture scripts that skip this screen -->
-		<button class="first-run-play choice-card skip-card" onclick={onplay}>
+		<button data-dc-focus class="first-run-play choice-card skip-card" onclick={onplay}>
 			<span class="play-label">Play</span>
 			<span class="play-detail">The game teaches you as you go.</span>
 		</button>
 
-		<button class="first-run-rules" onclick={onreadrules}>Read the rules first</button>
+		<button data-dc-focus class="first-run-rules" onclick={onreadrules}>Read the rules first</button
+		>
 
-		<button class="first-run-skip" onclick={onskiptips}>I know how to play: skip the tips</button>
+		<button data-dc-focus class="first-run-skip" onclick={onskiptips}
+			>I know how to play: skip the tips</button
+		>
 	</div>
 </section>
 
@@ -90,6 +93,8 @@
 
 	.first-run-play,
 	.first-run-rules {
+		/* Its border counts: the focus marks stand 3px off it */
+		--dc-focus-host-edge: 1px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -165,13 +170,6 @@
 
 	.first-run-skip:hover {
 		color: #fff;
-	}
-
-	.first-run-play:focus-visible,
-	.first-run-rules:focus-visible,
-	.first-run-skip:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

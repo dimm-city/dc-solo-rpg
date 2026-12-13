@@ -36,9 +36,10 @@
 
 	{#snippet footer()}
 		{#if cancelText}
-			<button type="button" class="cm-action" onclick={onCancel}>{cancelText}</button>
+			<button data-dc-focus type="button" class="cm-action" onclick={onCancel}>{cancelText}</button>
 		{/if}
 		<button
+			data-dc-focus
 			type="button"
 			class="cm-action"
 			class:danger={destructive}

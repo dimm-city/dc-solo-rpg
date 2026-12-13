@@ -113,11 +113,18 @@
 		the game is a d20.
 	</p>
 
-	<nav class="guide-nav" aria-label="Guide contents">
+	<!-- The row's focus host where it scrolls (Firefox makes it a Tab stop) -->
+	<nav class="guide-nav" aria-label="Guide contents" data-dc-focus="scroll">
 		<ul use:chipRowEdge>
 			{#each contents as item (item.id)}
 				<li>
-					<button type="button" class="guide-chip" onclick={() => jumpTo(item.id)}>
+					<button
+						data-dc-focus
+						type="button"
+						class="guide-chip"
+						onclick={() => jumpTo(item.id)}
+						onfocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })}
+					>
 						{item.label}
 					</button>
 				</li>
@@ -329,6 +336,10 @@
 	}
 
 	.guide-chip {
+		/* Its border counts: the focus marks stand 3px off it */
+		--dc-focus-host-edge: 1px;
+		/* Focus scrolls a chip clear of the strip's 32px fade, marks and all */
+		scroll-margin-inline: calc(var(--dc-focus-room) + 32px);
 		min-height: 44px;
 		padding: 8px 16px;
 		background: transparent;
@@ -344,11 +355,6 @@
 	.guide-chip:hover {
 		background: rgba(0, 255, 255, 0.14);
 		border-color: var(--color-neon-cyan, #00ffff);
-	}
-
-	.guide-chip:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	/* Also used by sections a host adds after the rules (see HelpModal) */
@@ -447,19 +453,34 @@
 		.guide-nav ul {
 			flex-wrap: nowrap;
 			overflow-x: auto;
+			/* The scroll box clips on every side: room for the chips' focus marks (focus.css),
+			   given back by the negative margins so the row stays where it was */
+			margin-block: calc(-1 * var(--dc-focus-room));
+			margin-left: calc(-1 * var(--dc-focus-room));
 			margin-right: -20px;
+			padding-block: var(--dc-focus-room);
+			padding-inline-start: var(--dc-focus-room);
 			padding-inline-end: 20px;
 			scroll-padding-inline: 20px;
 			scrollbar-width: none;
 		}
 
-		.guide-nav ul:global(.more-right) {
+		/* While a chip has keyboard focus the fade is off, so a chip nearly as wide as the row
+		   (large text) keeps all four marks */
+		.guide-nav ul:global(.more-right):not(:has(:focus-visible)) {
 			-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
 			mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
 		}
 
+		/* Items keep their width (one line each) but never grow wider than the row: at large text
+		   a chip that would wraps to two lines, so it scrolls fully into view, marks and all */
+		.guide-nav li {
+			flex: none;
+			max-width: 100%;
+		}
+
 		.guide-chip {
-			white-space: nowrap;
+			max-width: 100%;
 		}
 	}
 
