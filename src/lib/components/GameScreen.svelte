@@ -1628,11 +1628,22 @@
 		/* The readout takes the table left of the button column: its left edge on the HUD's,
 		   8px clear of the column */
 		.main-screen-area :global(.context-text-background) {
-			/* Beside the action column, not above it */
-			bottom: auto;
 			right: var(--action-col);
 			width: auto;
 			padding-inline: 0 0.5rem;
+		}
+
+		/* Beside the action column, not above it: as tall as its text, notice or not, but never
+		   past 11px above the table's bottom (the notice tab's room), or, while a notice shows,
+		   the part of the tab that hangs below it (as measured); past that its text scrolls */
+		.main-screen-area > :global(.context-text-background),
+		.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
+			bottom: auto;
+			max-height: calc(100% - 11px);
+		}
+
+		.main-screen-area > :global(.context-text-background:has(.notice-tab)) {
+			max-height: calc(100% - max(11px, var(--notice-hang, 0.6875rem)));
 		}
 
 		/* The reduced-motion roll: left of the action column, 12px under the readout and its

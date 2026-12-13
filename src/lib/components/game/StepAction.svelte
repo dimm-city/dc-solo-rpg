@@ -56,18 +56,45 @@
 	const shownText = $derived(text?.replace(/ (\d+)$/, '\u00a0$1'));
 
 	// During the swap the face keeps the height it had, so a shorter new label (with large text,
-	// fewer lines) never cuts off the outgoing one; it settles once the swap is over
+	// fewer lines) never
+	// cuts off the outgoing one; it settles once the swap is over. The outgoing label also stays
+	// where it was: lifted out of the line, it would centre without the mark and move sideways
 	let actionEl = $state();
 	let heldText;
+	let heldCentre;
 	const releaseHeight = () =>
 		actionEl?.querySelector('.dc-button__face')?.style.removeProperty('min-height');
+	const centreOf = (el) => {
+		const r = el.getBoundingClientRect();
+		return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
+	};
 	$effect.pre(() => {
 		const next = text;
 		const face = actionEl?.querySelector('.dc-button__face');
 		const changedText = heldText !== undefined && next !== heldText;
 		heldText = next;
-		if (face && changedText && swap.duration) face.style.minHeight = `${face.offsetHeight}px`;
+		if (!face || !changedText || !swap.duration) return;
+		face.style.minHeight = `${face.offsetHeight}px`;
+		const main = actionEl.querySelector('.label:not([inert]) .label-main');
+		heldCentre = main ? centreOf(main) : undefined;
 	});
+	/** @param {Event} event the outgoing label's outrostart (it is inert, lifted out of the line) */
+	const holdPlace = (event) => {
+		const label = /** @type {HTMLElement} */ (event.currentTarget);
+		const main = label.querySelector('.label-main');
+		if (!heldCentre || !main) return;
+		const now = centreOf(main);
+		label.style.translate = `${heldCentre.x - now.x}px ${heldCentre.y - now.y}px`;
+	};
+
+	/** A plain space before the mark (Svelte would trim one written in the markup) */
+	const BREAK_SPACE = ' ';
+
+	/** The modifier's name and the rest ("Surreal", " · two dice, keep the lower"): with a
+	 *  notice on the board too and large text, only the name shows */
+	const hintCut = $derived(hint ? hint.indexOf(' · ') : -1);
+	const hintName = $derived(hintCut < 0 ? hint : hint.slice(0, hintCut));
+	const hintDetail = $derived(hintCut < 0 ? '' : hint.slice(hintCut));
 
 	/** Which modifier the hint names: its colour and its HUD arrow */
 	const hintKind = $derived(hint ? (hint.startsWith('Surreal') ? 'surreal' : 'lucid') : null);
@@ -108,7 +135,7 @@
 			<svg class="hint-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d={ARROW[hintKind]} />
 			</svg>
-			<span class="hint-text">{hint}</span>
+			<span class="hint-text">{hintName}<span class="hint-detail">{hintDetail}</span></span>
 		{:else}
 			&nbsp;
 		{/if}
@@ -125,11 +152,18 @@
 		>
 			<span class="label-stack" aria-hidden="true">
 				{#key text}
-					<span class="label" in:fade={swap} out:fade={swap} onoutroend={releaseHeight}>
+					<span
+						class="label"
+						in:fade={swap}
+						out:fade={swap}
+						onoutrostart={holdPlace}
+						onoutroend={releaseHeight}
+					>
 						<span class="label-main">{shownText}</span>
 					</span>
 				{/key}
-			</span>&nbsp;{#if advancing}
+			</span><span class="sp-break">{BREAK_SPACE}</span><span class="sp-glue">&nbsp;</span
+			>{#if advancing}
 				<span
 					class="advance-line"
 					class:paused={advancePaused}
@@ -222,6 +256,13 @@
 		display: inline;
 	}
 
+	/* The space before the mark: one the line may break at, so the button keeps its row's width
+	   at the default size; under 15rem (large text) a no-break space, so the » never takes a
+	   line of its own (see the 15rem block) */
+	.sp-glue {
+		display: none;
+	}
+
 	/* Global: Svelte sets inert at run time, so the compiler would drop a scoped selector */
 	.label-stack > :global([inert]) {
 		position: absolute;
@@ -241,6 +282,31 @@
 	   caption line one 20px line, as at the default size (with large text a caption wraps past
 	   any reserve, so a full-size empty line only costs the panel) */
 	@container step-action (max-width: 15rem) {
+		.sp-break {
+			display: none;
+		}
+
+		.sp-glue {
+			display: inline;
+		}
+
+		/* A last word too long for the row may break inside itself rather than push the face
+		   past the screen's edge */
+		.step-action :global(.dc-button__label) {
+			overflow-wrap: anywhere;
+		}
+
+		/* With a notice on the board too, the caption is the modifier's name, as on the HUD; its
+		   rule stays for screen readers */
+		:global(.main-screen-area:has(.notice-tab)) .hint-detail {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			white-space: nowrap;
+			clip-path: inset(50%);
+		}
+
 		.step-action :global([data-dc='button']) {
 			--dc-button-padding-inline: var(--dc-space-xs);
 			--dc-button-mark-gap: 0.25em;
