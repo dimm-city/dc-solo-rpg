@@ -12,7 +12,7 @@
 	 */
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount, onDestroy, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { browser } from '$app/env';
 	import ConfirmModal from '#lib/components/ConfirmModal.svelte';
@@ -113,6 +113,26 @@
 			showDiceThemePicker ||
 			confirmation !== null
 	);
+
+	/** The game whose save was played last: its Continue is the one yellow button on the screen */
+	const latestSaveSlug = $derived.by(() => {
+		let latest = null;
+		let latestTime = -Infinity;
+		for (const [slug, meta] of Object.entries(gameSaveData)) {
+			const time = new Date(meta?.timestamp).getTime();
+			if (meta && !Number.isNaN(time) && time > latestTime) {
+				latest = slug;
+				latestTime = time;
+			}
+		}
+		return latest;
+	});
+
+	// A toast is about the home page: opening a dialog clears it, so it never lies over the
+	// dialog's buttons (the library draws it in the top layer, above Solo's dialogs)
+	$effect(() => {
+		if (anyModalOpen) untrack(dismissToast);
+	});
 
 	const docTitle = $derived(
 		showBrowseGames || showStoryMode ? 'Story Library · Dream Console' : 'Dream Console'
@@ -495,6 +515,7 @@
 							{game}
 							{index}
 							save={gameSaveData[gameSlug(game)] ?? null}
+							latest={gameSlug(game) === latestSaveSlug}
 							onplay={handlePlay}
 							oncontinue={handleContinue}
 							onnewgame={(g) => (confirmation = { kind: 'new', game: g })}

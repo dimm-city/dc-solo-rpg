@@ -23,6 +23,8 @@
 		index = 0,
 		/** getSaveMetadata() for this game, or null */
 		save = null,
+		/** This card holds the most recent save: its Continue is the screen's one yellow button */
+		latest = false,
 		onplay,
 		oncontinue,
 		onnewgame,
@@ -73,16 +75,20 @@
 
 			<div class="card-actions">
 				{#if save}
-					<!-- The card's main action (yellow), 60px like Play; where the save stands is its
+					<!-- The card's main action, 60px like Play: yellow on the most recent save (the
+					     screen's one primary), magenta on the others. Where the save stands is its
 					     second line, and the Button's mark follows it -->
 					<Button
+						variant={latest ? 'primary' : 'secondary'}
 						--dc-button-height="60px"
 						data-testid="resume-btn"
 						aria-label={['Continue', ...saveParts].join(', ')}
 						aria-describedby={titleId}
 						{@attach (button) => on(button, 'click', () => oncontinue(game))}
 						>Continue{#if saveParts.length}<br /><span class="btn-detail"
-								>{saveParts.join(' · ')}</span
+								>{#each saveParts as part, i (part)}<span class="btn-detail-part"
+										>{part}{i < saveParts.length - 1 ? '\u00a0·' : ''}</span
+									>{i < saveParts.length - 1 ? ' ' : ''}{/each}</span
 							>{/if}</Button
 					>
 					<div class="secondary-actions">
@@ -240,6 +246,8 @@
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-transform: uppercase;
 		text-wrap: balance;
+		/* A word wider than the card breaks rather than being cut at the frame (320px, 200% text) */
+		overflow-wrap: break-word;
 		color: var(--color-brand-yellow);
 		text-shadow: none;
 	}
@@ -305,6 +313,26 @@
 		text-transform: none;
 	}
 
+	/* Each part of the save line stays whole ("5 min ago"); the line breaks only after a dot */
+	.btn-detail-part {
+		white-space: nowrap;
+	}
+
+	/* Large text (15rem is 480px at 200%, never reached at the default size): the card's buttons
+	   take less side padding, so a label keeps whole words and its mark (the R2-4 pattern) */
+	.card-actions {
+		container-type: inline-size;
+	}
+
+	@container (width < 15rem) {
+		.card-actions > :global(*) {
+			--dc-button-padding-inline: 12px;
+			--dc-button-mark-gap: 0.25em;
+			/* A little less tracking, so CONTINUE stays whole at 320px with 200% text */
+			--dc-button-tracking: 0.06em;
+		}
+	}
+
 	.secondary-actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -336,10 +364,12 @@
 		color: var(--color-danger);
 	}
 
+	/* 6px further in than the card's spacing, so its focus marks stand clear of the frame's cut
+	   corner (14px chamfer, 2px border) */
 	.remove-custom-btn {
 		position: absolute;
-		top: var(--space-sm);
-		right: var(--space-sm);
+		top: calc(var(--space-sm) + 6px);
+		right: calc(var(--space-sm) + 6px);
 		z-index: 2;
 		display: flex;
 		align-items: center;
@@ -373,6 +403,19 @@
 
 		.card-body {
 			padding: var(--space-md) var(--space-md) var(--space-lg);
+		}
+	}
+
+	/* Large text on a phone (15em is 480px at 200%; after the 600px rule, which it overrides):
+	   a narrower inset and a smaller title, so the title's longest word is not cut at the card's
+	   edge */
+	@media (max-width: 15em) {
+		.card-body {
+			padding-inline: min(var(--space-sm), 8px);
+		}
+
+		.game-card-title {
+			font-size: 1.25rem;
 		}
 	}
 
