@@ -72,16 +72,28 @@ test.describe('External Resource Loading Issues', () => {
 		await expect(page.locator('link[href*="fonts.googleapis.com"]')).toHaveCount(0);
 		expect(fontHosts).toEqual([]);
 
-		// The text faces load from the app itself
+		// The brand's faces (from @dimm-city/ui) load from the app itself
 		const loaded = await page.evaluate(async () => {
 			await Promise.all([
-				document.fonts.load('600 16px "Inter Variable"'),
+				document.fonts.load('16px "Titillium Web"'),
+				document.fonts.load('700 16px Tomorrow'),
+				document.fonts.load('32px Creaturepunk'),
 				document.fonts.load('16px "Share Tech Mono"'),
-				document.fonts.load('900 32px lixdu')
+				document.fonts.load('32px lixdu')
 			]);
-			return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
+			return [...document.fonts]
+				.filter((f) => f.status === 'loaded')
+				.map((f) => f.family.replace(/["']/g, ''));
 		});
-		expect(loaded).toEqual(expect.arrayContaining(['Inter Variable', 'Share Tech Mono', 'lixdu']));
+		expect(loaded).toEqual(
+			expect.arrayContaining([
+				'Titillium Web',
+				'Tomorrow',
+				'Creaturepunk',
+				'Share Tech Mono',
+				'lixdu'
+			])
+		);
 	});
 
 	test('should handle missing augmented-ui CSS gracefully', async ({ page }) => {
@@ -117,7 +129,7 @@ test.describe('External Resource Loading Issues', () => {
 		// ...and the game can still be reached and started with no CDN at all
 		await page.getByRole('button', { name: /^Play/ }).click();
 		await expect(page.getByTestId('home-page')).toBeVisible();
-		await page.locator('.start-btn').first().click();
+		await page.getByTestId('start-btn').first().click();
 		await expect(page).toHaveURL(/\/game\/[a-z0-9-]+$/);
 		await expect(page.getByTestId('screen-showIntro')).toBeVisible();
 	});

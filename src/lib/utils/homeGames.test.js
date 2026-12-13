@@ -3,6 +3,7 @@ import {
 	gameSlug,
 	gameSubtitle,
 	homeGameList,
+	newestSaveFirst,
 	formatTimeAgo,
 	saveSummaryParts,
 	saveRoundLabel
@@ -117,5 +118,18 @@ describe('saveRoundLabel', () => {
 		expect(saveRoundLabel({ round: 3 })).toBe('Round 3');
 		expect(saveRoundLabel({ round: 0 })).toBe('');
 		expect(saveRoundLabel(null)).toBe('');
+	});
+});
+
+describe('newestSaveFirst', () => {
+	const list = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }, { slug: 'd' }];
+
+	it('moves the game saved last to the top and keeps the others in order', () => {
+		expect(newestSaveFirst(list, 'c').map(gameSlug)).toEqual(['c', 'a', 'b', 'd']);
+	});
+
+	it('keeps the list as it is with no save, or when the save is the first game', () => {
+		expect(newestSaveFirst(list, null)).toBe(list);
+		expect(newestSaveFirst(list, 'a').map(gameSlug)).toEqual(['a', 'b', 'c', 'd']);
 	});
 });

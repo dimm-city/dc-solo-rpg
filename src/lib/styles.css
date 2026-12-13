@@ -6,13 +6,14 @@
 /* Everything ships with the app: augmented-ui and the fonts are bundled through Vite (no CDN,
    no Google Fonts). The Dimm City core (@dimm-city/ui) brings the brand's tokens and faces
    (Creaturepunk, Titillium Web, Tomorrow, lixdu), and its game layer the number faces (Share
-   Tech Mono, and DSEG7 Classic for the HUD's last roll). */
+   Tech Mono, and DSEG7 Classic for the HUD's last roll) and the game theme, which also brings
+   augmented-ui. */
 @import '@dimm-city/ui/tokens.css';
 @import '@dimm-city/ui/focus.css';
 @import '@dimm-city/ui/fonts.css';
 @import '@dimm-city/ui/game/fonts.css';
+@import '@dimm-city/ui/game/theme.css';
 @import './solo-theme.css';
-@import 'augmented-ui/augmented-ui.min.css';
 
 /* ============================================
    CSS CUSTOM PROPERTIES - DIMM CITY SYSTEM

@@ -21,7 +21,7 @@
 	import { saveGame } from '../stores/indexedDBStorage.js';
 	import { useRuleCaptions } from '../composables/useRuleCaptions.svelte.js';
 
-	import LoadScreen from './LoadScreen.svelte';
+	import { Loading } from '@dimm-city/ui/game';
 	import GameOver from './GameOver.svelte';
 	import JournalEntry from './JournalEntry.svelte';
 	import DrawCard from './DrawCard.svelte';
@@ -956,7 +956,7 @@
 			data-testid="screen-loadGame"
 			transition:fade={{ duration: TRANSITION_DURATION }}
 		>
-			<LoadScreen />
+			<Loading />
 		</div>
 	{:else if currentScreen == 'gameOver'}
 		<div

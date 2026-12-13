@@ -8,6 +8,8 @@
 	 * "Round 3 · 5 min ago"), New game (the page confirms the overwrite) and a small Delete save
 	 * link. Every primary button is the same height, so a row of cards lines up.
 	 */
+	import { on } from 'svelte/events';
+	import { Button } from '@dimm-city/ui';
 	import GameKeyArt from './GameKeyArt.svelte';
 	import {
 		gameSlug,
@@ -21,6 +23,8 @@
 		index = 0,
 		/** getSaveMetadata() for this game, or null */
 		save = null,
+		/** This card holds the most recent save: its Continue is the screen's one yellow button */
+		latest = false,
 		onplay,
 		oncontinue,
 		onnewgame,
@@ -71,27 +75,34 @@
 
 			<div class="card-actions">
 				{#if save}
-					<button
-						data-dc-focus
-						class="card-btn card-btn-primary resume-btn"
-						onclick={() => oncontinue(game)}
+					<!-- The card's main action, 60px like Play: yellow on the most recent save (the
+					     screen's one primary), magenta on the others. Where the save stands is its
+					     second line, and the Button's mark follows it -->
+					<Button
+						variant={latest ? 'primary' : 'secondary'}
+						--dc-button-height="60px"
+						data-testid="resume-btn"
 						aria-label={['Continue', ...saveParts].join(', ')}
 						aria-describedby={titleId}
+						{@attach (button) => on(button, 'click', () => oncontinue(game))}
+						>Continue{#if saveParts.length}<br /><span class="btn-detail"
+								>{#each saveParts as part, i (part)}<span class="btn-detail-part"
+										>{part}{i < saveParts.length - 1 ? '\u00a0·' : ''}</span
+									>{i < saveParts.length - 1 ? ' ' : ''}{/each}</span
+							>{/if}</Button
 					>
-						<span class="btn-label">Continue</span>
-						{#if saveParts.length}
-							<span class="btn-detail">{saveParts.join(' · ')}</span>
-						{/if}
-					</button>
 					<div class="secondary-actions">
-						<button
-							data-dc-focus
-							class="card-btn card-btn-secondary new-game-btn"
-							onclick={() => onnewgame(game)}
-							aria-describedby={titleId}
-						>
-							New game
-						</button>
+						<!-- The alternative beside Continue (magenta). Its slot never shrinks below the
+						     button's width (up to the row's), so with large text the button wraps its
+						     label and Delete save goes to the next line -->
+						<div class="new-game-slot">
+							<Button
+								variant="secondary"
+								data-testid="new-game-btn"
+								aria-describedby={titleId}
+								{@attach (button) => on(button, 'click', () => onnewgame(game))}>New game</Button
+							>
+						</div>
 						<button
 							data-dc-focus
 							class="text-link delete-btn"
@@ -102,24 +113,15 @@
 						</button>
 					</div>
 				{:else}
-					<button
-						data-dc-focus
-						class="card-btn card-btn-primary start-btn"
-						onclick={() => onplay(game)}
+					<!-- The repeated action of a row of cards: the shared Button's magenta variant, as
+					     tall as Continue -->
+					<Button
+						variant="secondary"
+						--dc-button-height="60px"
+						data-testid="start-btn"
 						aria-describedby={titleId}
+						{@attach (button) => on(button, 'click', () => onplay(game))}>Play</Button
 					>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="currentColor"
-							stroke="none"
-							aria-hidden="true"
-						>
-							<polygon points="6 4 20 12 6 20 6 4"></polygon>
-						</svg>
-						<span class="btn-label">Play</span>
-					</button>
 				{/if}
 			</div>
 		</div>
@@ -222,9 +224,12 @@
 		background: #05070d;
 	}
 
+	/* One column as wide as the card, never wider: at 200% text a long word or the source badge
+	   would otherwise widen it past the frame and push Play out of the card */
 	.card-body {
 		grid-row: 2 / -1;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: subgrid;
 		row-gap: var(--space-sm);
 		padding: var(--space-lg);
@@ -241,6 +246,8 @@
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-transform: uppercase;
 		text-wrap: balance;
+		/* A word wider than the card breaks rather than being cut at the frame (320px, 200% text) */
+		overflow-wrap: break-word;
 		color: var(--color-brand-yellow);
 		text-shadow: none;
 	}
@@ -297,72 +304,54 @@
 		gap: var(--space-sm);
 	}
 
-	.card-btn {
-		/* Its border counts: the focus marks stand 3px off it */
-		--dc-focus-host-edge: 1px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: 2px 6px;
-		min-height: 48px;
-		padding: 8px var(--space-lg);
-		border-radius: 4px;
-		font: var(--dc-type-button);
-		letter-spacing: var(--dc-button-tracking);
-		text-transform: uppercase;
-		cursor: pointer;
-		transition:
-			transform 120ms ease-out,
-			background-color 120ms ease-out,
-			border-color 120ms ease-out,
-			opacity 120ms ease-out;
-	}
-
-	/* One height for every primary button (Play, and the two-line Continue) */
-	.card-btn-primary {
-		width: 100%;
-		min-height: 60px;
-		background: linear-gradient(135deg, #831d98, #6d22c7);
-		border: 1px solid var(--color-cyber-magenta);
-		color: var(--color-brand-yellow);
-	}
-
-	.card-btn-primary:hover {
-		transform: translateY(-1px);
-		opacity: 0.94;
-	}
-
-	/* Continue's second line: where the save stands, in sentence case */
-	.resume-btn {
-		flex-direction: column;
-		flex-wrap: nowrap;
-	}
-
+	/* Continue's second line: where the save stands, in sentence case, in the button's own
+	   text colour */
 	.btn-detail {
 		font-size: 0.875rem;
 		font-weight: 400;
 		letter-spacing: 0;
 		text-transform: none;
-		color: #fde68a;
+	}
+
+	/* Each part of the save line stays whole ("5 min ago"); the line breaks only after a dot */
+	.btn-detail-part {
+		white-space: nowrap;
+	}
+
+	/* Large text (15rem is 480px at 200%, never reached at the default size): the card's buttons
+	   take less side padding, so a label keeps whole words and its mark (the R2-4 pattern) */
+	.card-actions {
+		container-type: inline-size;
+	}
+
+	@container (width < 15rem) {
+		.card-actions > :global(*) {
+			/* Solo's step button's value (design.md §5.1 Mark), so "38 min ago »" fits beside the
+			   card's 14px inset */
+			--dc-button-padding-inline: var(--dc-space-xs);
+			--dc-button-mark-gap: 0.25em;
+			/* A little less tracking, so CONTINUE stays whole at 320px with 200% text */
+			--dc-button-tracking: 0.06em;
+		}
+
+		/* The save line a step smaller, so its last part and the mark ("45 min ago »") share a
+		   line at 320px with 200% text */
+		.btn-detail {
+			font-size: 0.75rem;
+		}
 	}
 
 	.secondary-actions {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-md);
 	}
 
-	.card-btn-secondary {
-		background: transparent;
-		border: 1px solid rgba(0, 255, 255, 0.55);
-		color: var(--color-neon-cyan);
-	}
-
-	.card-btn-secondary:hover {
-		background: rgba(0, 255, 255, 0.1);
-		border-color: var(--color-neon-cyan);
+	.new-game-slot {
+		flex: none;
+		max-width: 100%;
 	}
 
 	.text-link {
@@ -383,10 +372,12 @@
 		color: var(--color-danger);
 	}
 
+	/* 6px further in than the card's spacing, so its focus marks stand clear of the frame's cut
+	   corner (14px chamfer, 2px border) */
 	.remove-custom-btn {
 		position: absolute;
-		top: var(--space-sm);
-		right: var(--space-sm);
+		top: calc(var(--space-sm) + 6px);
+		right: calc(var(--space-sm) + 6px);
 		z-index: 2;
 		display: flex;
 		align-items: center;
@@ -423,18 +414,33 @@
 		}
 	}
 
+	/* Large text on a phone (15em is 480px at 200%; after the 600px rule, which it overrides):
+	   a narrower inset, still wide enough for the buttons' focus marks to stand clear of the
+	   frame, and a smaller title with no tracking, so a word like DISTRICT fits whole */
+	@media (max-width: 15em) {
+		.card-body {
+			padding-inline: 14px;
+		}
+
+		.game-card-title {
+			font-size: 1.125rem;
+			letter-spacing: 0;
+		}
+
+		/* The Custom chip goes under the session time when both do not fit (320px), so it keeps
+		   the inset instead of running to the frame */
+		.game-meta {
+			flex-wrap: wrap;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.game-card {
 			animation: none;
 		}
 
-		.card-btn,
 		.remove-custom-btn {
 			transition: none;
-		}
-
-		.card-btn-primary:hover {
-			transform: none;
 		}
 	}
 </style>

@@ -39,6 +39,18 @@ export function homeGameList(...groups) {
 	return groups.flat().sort((a, b) => a.title.localeCompare(b.title));
 }
 
+/**
+ * The list with the game saved last first, so its Continue (the one primary button) is the first
+ * thing seen; every other game keeps its place
+ * @param {Array<object>} list
+ * @param {string|null} latestSlug
+ * @returns {Array<object>}
+ */
+export function newestSaveFirst(list, latestSlug) {
+	const latest = list.find((game) => gameSlug(game) === latestSlug);
+	return latest ? [latest, ...list.filter((game) => game !== latest)] : list;
+}
+
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;

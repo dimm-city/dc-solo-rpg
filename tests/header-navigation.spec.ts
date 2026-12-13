@@ -98,13 +98,15 @@ test.describe('Header and Navigation', () => {
 		expect(filter).toContain('drop-shadow');
 	});
 
-	test('should set header labels in Inter, uppercase (not the display face)', async ({ page }) => {
+	test('should set header labels in the body face (Titillium Web), uppercase (not the display face)', async ({
+		page
+	}) => {
 		const style = await page.locator('.version-text').evaluate((el) => {
 			const cs = window.getComputedStyle(el);
 			return { transform: cs.textTransform, family: cs.fontFamily };
 		});
 		expect(style.transform).toBe('uppercase');
-		expect(style.family).toContain('Inter');
+		expect(style.family).toContain('Titillium Web');
 		expect(style.family).not.toContain('lixdu');
 	});
 

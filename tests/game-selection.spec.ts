@@ -106,14 +106,22 @@ test.describe('Game Selection Screen', () => {
 	});
 
 	test('should show hover feedback on the play button', async ({ page }) => {
+		const canHover = await page.evaluate(() => matchMedia('(hover: hover)').matches);
+		test.skip(
+			!canHover,
+			'a touch screen has no hover: the Button changes its fill only for (hover: hover)'
+		);
 		const play = page.locator('.game-card').first().getByRole('button', { name: 'Play' });
-		const before = await play.evaluate((el) => window.getComputedStyle(el).transform);
+		// The shared Button answers the pointer by changing its face's fill
+		const fill = () =>
+			play.evaluate(
+				(el) => window.getComputedStyle(el.querySelector('.dc-button__face')!).backgroundColor
+			);
+		const before = await fill();
 
 		await play.hover();
 
-		await expect
-			.poll(() => play.evaluate((el) => window.getComputedStyle(el).transform))
-			.not.toBe(before);
+		await expect.poll(fill).not.toBe(before);
 	});
 
 	test('should line cards up: equal heights and actions pinned to the bottom', async ({ page }) => {
@@ -205,7 +213,7 @@ test.describe('Game Selection Screen', () => {
 		await page.keyboard.press('Tab');
 
 		const focused = page.locator(':focus');
-		await expect(focused).toHaveClass(/start-btn/);
+		await expect(focused).toHaveAttribute('data-testid', 'start-btn');
 		await expect(focused).toHaveAccessibleName('Play');
 
 		// Enter starts the game

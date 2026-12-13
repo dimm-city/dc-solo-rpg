@@ -46,9 +46,10 @@
 		if (restoreFocus) opener?.focus();
 	}
 
-	/** Run a menu or header action, closing the menu first */
+	/** Run a menu or header action, closing the menu first; focus goes back to Menu/More, so a
+	 *  dialog, the file picker or a toast the action opens returns it there */
 	const act = (handler) => (event) => {
-		closeMenu();
+		closeMenu({ restoreFocus: true });
 		handler?.(event);
 	};
 

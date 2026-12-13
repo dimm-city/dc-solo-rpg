@@ -108,9 +108,9 @@ test.describe('DC Solo RPG - Smoke Test', () => {
 			const card = gameCards.nth(i);
 			await expect(card.locator('.game-card-title')).not.toBeEmpty();
 			await expect(card.locator('.game-subtitle')).not.toBeEmpty();
-			await expect(card.locator('.start-btn')).toBeVisible();
+			await expect(card.getByTestId('start-btn')).toBeVisible();
 			// A fresh browser has no saves and no custom games
-			await expect(card.locator('.resume-btn')).toHaveCount(0);
+			await expect(card.getByTestId('resume-btn')).toHaveCount(0);
 			await expect(card.locator('.delete-btn')).toHaveCount(0);
 			await expect(card.locator('.custom-badge')).toHaveCount(0);
 		}
@@ -160,7 +160,7 @@ test.describe('DC Solo RPG - Smoke Test', () => {
 		// Start the first game
 		const gameCard = page.locator('.game-card').first();
 		const gameTitle = (await gameCard.locator('.game-card-title').textContent()).trim();
-		await gameCard.locator('.start-btn').click();
+		await gameCard.getByTestId('start-btn').click();
 
 		await expect(page).toHaveURL(/\/game\/[a-z0-9-]+$/);
 
@@ -207,7 +207,7 @@ test.describe('DC Solo RPG - Smoke Test', () => {
 	test('should report all console errors and warnings', async ({ page }) => {
 		// Run through the main flow
 		await skipToGameSelection(page);
-		await page.locator('.start-btn').first().click();
+		await page.getByTestId('start-btn').first().click();
 		await expect(page.getByTestId('screen-showIntro')).toBeVisible();
 
 		// Report findings
