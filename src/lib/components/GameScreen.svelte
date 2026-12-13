@@ -379,6 +379,34 @@
 	const ACTION_COLUMN_QUERY = '(max-height: 500px) and (orientation: landscape)';
 	let gameScreenEl = $state();
 	let stepSlotEl = $state();
+
+	// The readout ends where the step anchor starts, so with large text the button never
+	// covers its last line (the readout's text scrolls instead)
+	let mainScreenEl = $state();
+	let stepAnchorEl = $state();
+	let anchorReserve = $state(0);
+	function measureAnchor() {
+		if (!mainScreenEl || !stepAnchorEl) return;
+		const reserve = Math.max(
+			0,
+			Math.round(
+				mainScreenEl.getBoundingClientRect().bottom - stepAnchorEl.getBoundingClientRect().top
+			)
+		);
+		if (reserve !== anchorReserve) anchorReserve = reserve;
+	}
+	$effect(() => {
+		if (!mainScreenEl || !stepAnchorEl) {
+			anchorReserve = 0;
+			return;
+		}
+		measureAnchor();
+		if (typeof ResizeObserver === 'undefined') return;
+		const observer = new ResizeObserver(measureAnchor);
+		observer.observe(mainScreenEl);
+		observer.observe(stepAnchorEl);
+		return () => observer.disconnect();
+	});
 	let introInset = $state({ bottom: 0, right: 0 });
 	function measureIntroInset() {
 		if (!gameScreenEl || !stepSlotEl) return;
@@ -997,7 +1025,12 @@
 				{/if}
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
-				<div class="main-screen-area dc-table-bg" onclick={handleScreenClick}>
+				<div
+					class="main-screen-area dc-table-bg"
+					bind:this={mainScreenEl}
+					style:--anchor-reserve="{anchorReserve}px"
+					onclick={handleScreenClick}
+				>
 					<!-- The readout: card tab, title, stakes or result, notice tab, every slot reserved (OWN-4) -->
 					<ContextBackground {contextText} {resultLine} />
 
@@ -1039,7 +1072,7 @@
 						>
 							<!-- The step anchor: the hint line and the button. A rule caption docks above
 						     it, beside the action it explains (DP-1-09). -->
-							<div class="step-anchor">
+							<div class="step-anchor" bind:this={stepAnchorEl}>
 								<RuleCaption {captions} />
 								<StepAction
 									id="step-action"
@@ -1406,6 +1439,11 @@
 		transition: opacity 300ms ease-out 300ms;
 	}
 
+	/* Portrait: the readout ends at the step anchor's top, and its text scrolls if it must */
+	.main-screen-area > :global(.context-text-background) {
+		bottom: var(--anchor-reserve, 0px);
+	}
+
 	.behind-intro .status-display-area :global(:is(.dock-toolbar, .dock-hud)),
 	.behind-intro .main-screen-area > :global(.context-text-background) {
 		opacity: 0;
@@ -1425,9 +1463,9 @@
 	}
 
 	.main-screen-area {
-		/* The step anchor's height: the hint line (20px + 4px), the 48px button and the
-		   button bar's padding. The reduced-motion roll stops 12px above it. */
-		--step-anchor-h: calc(24px + 48px + 2 * var(--space-md, 1rem));
+		/* The step anchor's height: the hint line (20px + 4px), the 48px button and the room
+		   under it. The reduced-motion roll stops 12px above it. */
+		--step-anchor-h: calc(24px + 48px + var(--space-md, 1rem));
 		grid-area: main-screen-area;
 		cursor: pointer;
 		width: 100%;
@@ -1521,6 +1559,8 @@
 		/* The readout takes the table left of the button column: its left edge on the HUD's,
 		   8px clear of the column */
 		.main-screen-area :global(.context-text-background) {
+			/* Beside the action column, not above it */
+			bottom: auto;
 			right: var(--action-col);
 			width: auto;
 			padding-inline: 0 0.5rem;

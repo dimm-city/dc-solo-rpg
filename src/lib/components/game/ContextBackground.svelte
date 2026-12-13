@@ -142,7 +142,10 @@
 		right: 0;
 		display: flex;
 		justify-content: center;
+		/* The readout keeps its own height; GameScreen may end this box at the step anchor */
+		align-items: flex-start;
 		padding-top: var(--readout-top);
+		box-sizing: border-box;
 		text-align: center;
 		pointer-events: none;
 		user-select: none;
@@ -161,6 +164,11 @@
 		max-width: var(--readout-max);
 		padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
 		container-type: inline-size;
+		/* With large text on a short screen it fits the box above the step anchor, and its
+		   text scrolls inside the frame (the tabs on its edges stay whole) */
+		display: flex;
+		flex-direction: column;
+		max-height: 100%;
 	}
 
 	.readout-frame {
@@ -223,6 +231,10 @@
 
 	.context-stack {
 		display: grid;
+		min-height: 0;
+		overflow-y: auto;
+		/* The panel lets clicks through to the table; its text takes them, to scroll */
+		pointer-events: auto;
 	}
 
 	.context-block {
