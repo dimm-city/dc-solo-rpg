@@ -137,7 +137,6 @@
 		--value-color: rgba(255, 255, 255, 0.6);
 		--label-color: rgba(255, 255, 255, 0.72);
 		--max-color: rgba(255, 255, 255, 0.5);
-		--value-glow: none;
 	}
 	.lock {
 		display: block;

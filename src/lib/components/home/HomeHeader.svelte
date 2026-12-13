@@ -249,7 +249,6 @@
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--color-brand-yellow);
-		text-shadow: var(--text-glow-yellow);
 	}
 
 	/* The maker line: 12px, and light enough to hold 4.5:1 even over the logo's glow */

@@ -120,9 +120,6 @@
 	/* Neon Glow Shadows */
 	--glow-yellow: 0 0 10px rgba(255, 215, 0, 0.3);
 
-	/* Text Shadows */
-	--text-glow-yellow: 0 0 8px rgba(255, 215, 0, 0.4), 0 0 16px rgba(255, 215, 0, 0.2);
-
 	/* === MOTION ===
 	   Durations and easings (--dur-*, --ease-*, and the older --transition-* and --anim-*
 	   names) come from src/lib/constants/animations.js, rendered on :root by AppShell.svelte.
@@ -464,7 +461,6 @@ a {
 
 a:hover {
 	color: var(--color-brand-yellow);
-	text-shadow: var(--text-glow-yellow);
 	text-decoration-thickness: 2px;
 }
 

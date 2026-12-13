@@ -131,11 +131,10 @@
 	}
 
 	/* urgent (3-4): the strongest tint in the HUD (.16, through the shared tint layer) and a
-	   red count with the HUD's one strong glow: the loudest thing on the row */
+	   a red count: the loudest thing on the row */
 	.urgent {
 		--tint-alpha: 0.16;
 		--value-color: var(--color-danger);
-		--value-glow: 0 0 10px color-mix(in srgb, var(--color-danger) 80%, transparent);
 	}
 
 	.skull {
