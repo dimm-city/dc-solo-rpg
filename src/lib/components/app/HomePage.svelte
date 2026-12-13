@@ -132,8 +132,11 @@
 		return latest;
 	});
 
-	/** The cards as shown: the game saved last first (the owner's "newest save first") */
-	const shownGames = $derived(newestSaveFirst(allGames, latestSaveSlug));
+	/** The cards as shown: the game saved last first (the owner's "newest save first"). The order
+	 *  is set when the list loads, not on every save change, so Delete save leaves its card (and
+	 *  focus) in place; the next visit to home puts the newest save first again */
+	let firstSlug = $state(null);
+	const shownGames = $derived(newestSaveFirst(allGames, firstSlug));
 
 	// A toast is about the home page: opening a dialog clears it, so it never lies over the
 	// dialog's buttons (the library draws it in the top layer, above Solo's dialogs)
@@ -221,6 +224,7 @@
 		const list = homeGameList(getCustomGames(), getSourceGames(), games);
 		gameSaveData = await readSaveData(list);
 		allGames = list;
+		firstSlug = latestSaveSlug;
 	}
 
 	async function updateSaveData() {

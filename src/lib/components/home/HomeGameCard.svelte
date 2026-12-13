@@ -326,7 +326,9 @@
 
 	@container (width < 15rem) {
 		.card-actions > :global(*) {
-			--dc-button-padding-inline: 12px;
+			/* Solo's step button's value (design.md §5.1 Mark), so "38 min ago »" fits beside the
+			   card's 14px inset */
+			--dc-button-padding-inline: var(--dc-space-xs);
 			--dc-button-mark-gap: 0.25em;
 			/* A little less tracking, so CONTINUE stays whole at 320px with 200% text */
 			--dc-button-tracking: 0.06em;

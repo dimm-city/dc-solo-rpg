@@ -2,7 +2,7 @@
 // seed: tests/seed.spec.ts
 
 import { test, expect, type Page } from '@playwright/test';
-import { openHomePage } from './helpers';
+import { addSecondGameCard, openHomePage } from './helpers';
 
 const SLUG = 'ghost-in-the-machine';
 const GAME_TITLE = 'Locked in the Tech District';
@@ -257,5 +257,61 @@ test.describe('Game start, saves and confirmations', () => {
 
 		// ...and it goes away by itself
 		await expect(toast).toHaveCount(0, { timeout: 5000 });
+	});
+
+	test('should put the newest save first when home loads, and keep the cards in place while there', async ({
+		page
+	}) => {
+		await openHomePage(page);
+		await addSecondGameCard(page);
+		const slugs = await page
+			.locator('[data-testid^="game-card-"]')
+			.evaluateAll((cards) => cards.map((c) => c.getAttribute('data-testid')!.slice(10)));
+		const other = slugs.find((slug) => slug !== SLUG)!;
+
+		/** Save a game in progress through the app's own storage module, then reload home */
+		const saveThenReload = async (slug: string) => {
+			await page.evaluate(async (slug) => {
+				const storageModule = '/src/lib/stores/indexedDBStorage.js';
+				const { saveGame } = await import(/* @vite-ignore */ storageModule);
+				await new Promise((resolve) => setTimeout(resolve, 20));
+				await saveGame({
+					state: 'rollForTasks',
+					config: { slug, title: slug },
+					journalEntries: [],
+					round: 3,
+					tower: 20,
+					tokens: 10,
+					playerName: 'Test Player',
+					deck: [],
+					discard: []
+				});
+			}, slug);
+			await page.goto('/');
+			await expect(page.locator('.game-card')).toHaveCount(2);
+		};
+		const order = () =>
+			page
+				.locator('[data-testid^="game-card-"]')
+				.evaluateAll((cards) => cards.map((c) => c.getAttribute('data-testid')!.slice(10)));
+
+		// A, then B, then A again: the game saved last comes first each time home loads
+		await saveThenReload(SLUG);
+		expect((await order())[0]).toBe(SLUG);
+		await saveThenReload(other);
+		expect((await order())[0]).toBe(other);
+		await saveThenReload(SLUG);
+		expect(await order()).toEqual([SLUG, other]);
+
+		// Delete save on the first card: it stays first, focus stays on it, the page does not jump
+		const scrollBefore = await page.evaluate(() => window.scrollY);
+		await card(page).getByRole('button', { name: 'Delete save' }).click();
+		const modal = await confirmation(page, 'Delete save');
+		await modal.getByRole('button', { name: 'Delete save', exact: true }).click();
+		await expect(card(page).getByRole('button', { name: 'Play' })).toBeVisible();
+
+		expect(await order()).toEqual([SLUG, other]);
+		await expect(card(page).getByRole('button', { name: 'Play' })).toBeFocused();
+		expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
 	});
 });
