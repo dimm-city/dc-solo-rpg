@@ -226,6 +226,7 @@
 			class:igniting={i === igniting}
 			class:dimming={i >= dimFrom && i < dimTo}
 			class:finale
+			data-pulse={kings}
 			style="--i: {i}; --finale-delay: {FINALE_DELAY}ms; --finale-stagger: {FINALE_STAGGER}ms"
 			src={skull}
 			alt=""
@@ -308,6 +309,7 @@
 			fraction={Math.max(0, Math.min(1, stability / MAX_STABILITY))}
 			data-testid="hud-stability"
 			data-hud-fx={hit ? 'hit' : undefined}
+			data-hud-state={stability <= 4 ? 'critical' : undefined}
 		/>
 		<HudCell
 			label={kingsLabel}
@@ -436,7 +438,6 @@
 		animation: hud-pop var(--dc-dur-beat) var(--dc-ease-enter);
 	}
 
-	.skull.lit.igniting,
 	.pip.lit.igniting,
 	.mod.on.igniting {
 		animation: hud-ignite var(--dc-dur-beat) var(--dc-ease-enter);
@@ -445,12 +446,6 @@
 	/* A King back in the deck: the ignite in reverse */
 	.skull.dimming {
 		animation: hud-ignite var(--dc-dur-beat) var(--dc-ease-enter) reverse;
-	}
-
-	/* The fourth King: after the hold, each skull flares in turn */
-	.skull.finale.lit {
-		animation: hud-ignite var(--dc-dur-beat) var(--dc-ease-enter)
-			calc(var(--finale-delay) + var(--i) * var(--finale-stagger)) backwards;
 	}
 
 	@keyframes hud-hit-wash {
@@ -545,15 +540,107 @@
 		}
 	}
 
+	/* The alert loops, slower than a beat (the library's ambient time scaled): the lit skulls pulse
+	   harder and faster with each King; at 4 Stability or less the bar and the cell's tint breathe */
+	.skull.lit {
+		--pulse-scale: 1;
+		--pulse-time: 0s;
+	}
+
+	.skull.lit[data-pulse='1'] {
+		--pulse-scale: 1.04;
+		--pulse-time: calc(var(--dcg-dur-ambient) * 0.375);
+	}
+
+	.skull.lit[data-pulse='2'] {
+		--pulse-scale: 1.08;
+		--pulse-time: calc(var(--dcg-dur-ambient) * 0.275);
+	}
+
+	.skull.lit[data-pulse='3'] {
+		--pulse-scale: 1.12;
+		--pulse-time: calc(var(--dcg-dur-ambient) * 0.175);
+	}
+
+	.skull.lit[data-pulse='4'] {
+		--pulse-scale: 1.16;
+		--pulse-time: calc(var(--dcg-dur-ambient) * 0.1125);
+	}
+
+	.skull.lit {
+		animation: hud-pulse var(--pulse-time) ease-in-out infinite;
+	}
+
+	/* A newly lit skull flares for a beat, then joins the pulse */
+	.skull.lit.igniting {
+		animation:
+			hud-ignite var(--dc-dur-beat) var(--dc-ease-enter),
+			hud-pulse var(--pulse-time) ease-in-out var(--dc-dur-beat) infinite;
+	}
+
+	.skull.finale.lit {
+		animation:
+			hud-ignite var(--dc-dur-beat) var(--dc-ease-enter)
+				calc(var(--finale-delay) + var(--i) * var(--finale-stagger)) backwards,
+			hud-pulse var(--pulse-time) ease-in-out
+				calc(var(--finale-delay) + 3 * var(--finale-stagger) + var(--dc-dur-beat)) infinite;
+	}
+
+	:global(.dcg-hud-cell[data-hud-state='critical']::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: var(--dc-danger);
+		opacity: 0.14;
+		animation: hud-critical-tint calc(var(--dcg-dur-ambient) * 0.2) ease-in-out infinite;
+	}
+
+	:global(.dcg-hud-cell[data-hud-state='critical'] .dcg-hud-cell__fill) {
+		animation: hud-critical-bar calc(var(--dcg-dur-ambient) * 0.2) ease-in-out infinite;
+	}
+
+	@keyframes hud-pulse {
+		0%,
+		100% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(var(--pulse-scale));
+		}
+	}
+
+	@keyframes hud-critical-tint {
+		0%,
+		100% {
+			opacity: 0.14;
+		}
+		50% {
+			opacity: 0.07;
+		}
+	}
+
+	@keyframes hud-critical-bar {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.55;
+		}
+	}
+
 	/* Reduced motion: no movement. Damage and the unlock show as a plain highlight for the beat */
 	@media (prefers-reduced-motion: reduce) {
 		:global(.dcg-hud-cell[data-hud-fx='hit'] .dcg-hud-cell__readout),
 		:global(.dcg-hud-cell[data-hud-fx='unlock'] .dcg-hud-cell__readout),
 		:global(.dcg-hud-cell[data-hud-fx='unlock']::before),
 		:global(.dcg-hud-cell[data-hud-fx='gained'] .dcg-hud-cell__lit),
+		.skull.lit,
 		.skull.lit.igniting,
 		.skull.dimming,
 		.skull.finale.lit,
+		:global(.dcg-hud-cell[data-hud-state='critical'] .dcg-hud-cell__fill),
 		.pip.lit.igniting,
 		.mod.on.igniting {
 			animation: none;
@@ -562,6 +649,11 @@
 		:global(.dcg-hud-cell[data-hud-fx='hit']::after) {
 			animation: none;
 			opacity: 0.3;
+		}
+
+		:global(.dcg-hud-cell[data-hud-state='critical']::before) {
+			animation: none;
+			opacity: 0.1;
 		}
 
 		:global(.dcg-hud-cell[data-hud-fx='unlock']::after) {
@@ -590,8 +682,13 @@
 
 		/* The feedback is colour and movement: a Canvas wash would dim the digits */
 		:global(.dcg-hud-cell[data-hud-fx]::before),
-		:global(.dcg-hud-cell[data-hud-fx]::after) {
+		:global(.dcg-hud-cell[data-hud-fx]::after),
+		:global(.dcg-hud-cell[data-hud-state='critical']::before) {
 			display: none;
+		}
+
+		:global(.dcg-hud-cell[data-hud-state='critical'] .dcg-hud-cell__fill) {
+			animation: none;
 		}
 
 		.pip:not(.lit),
