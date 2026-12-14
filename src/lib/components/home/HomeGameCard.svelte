@@ -6,10 +6,11 @@
 	 *
 	 * Without a save: Play. With a save: Continue, a two-line button by design ("Continue" over
 	 * "Round 3 · 5 min ago"), New game (the page confirms the overwrite) and a small Delete save
-	 * link. Every primary button is the same height, so a row of cards lines up.
+	 * link. Continue is yellow on the most recently played save and magenta on the rest (every other button is
+	 * magenta, the cards being a set of equal items); all are the same height, so a row of cards lines up.
 	 */
 	import { on } from 'svelte/events';
-	import { Button } from '@dimm-city/ui';
+	import { Button, ButtonRow, Card } from '@dimm-city/ui';
 	import GameKeyArt from './GameKeyArt.svelte';
 	import {
 		gameSlug,
@@ -20,10 +21,9 @@
 
 	let {
 		game,
-		index = 0,
 		/** getSaveMetadata() for this game, or null */
 		save = null,
-		/** This card holds the most recent save: its Continue is the screen's one yellow button */
+		/** The most recently played save: its Continue is the screen's one primary */
 		latest = false,
 		onplay,
 		oncontinue,
@@ -32,14 +32,6 @@
 		onremove
 	} = $props();
 
-	const AUG_PATTERNS = [
-		'tl-clip tr-clip-x br-clip-x border',
-		'tl-clip-y tr-clip br-clip-x border',
-		'tl-clip-y tr-clip-x br-clip border',
-		'tl-clip tr-clip-y br-clip-x bl-clip border',
-		'tl-clip-x tr-clip br-clip-y bl-clip border'
-	];
-
 	const uid = $props.id();
 	const titleId = `game-title-${uid}`;
 	const slug = $derived(gameSlug(game));
@@ -47,85 +39,80 @@
 	const saveParts = $derived(saveSummaryParts(save));
 </script>
 
-<article class="game-card-wrapper">
-	<div
-		class="game-card game-card-{(index % 5) + 1}"
-		class:has-custom={game.isCustom}
-		data-augmented-ui={AUG_PATTERNS[index % 5]}
-		data-testid="game-card-{slug}"
-	>
-		<div class="key-art">
-			<GameKeyArt seed={slug} />
+<div class="game-card-wrapper" data-testid="game-card-{slug}">
+	<!-- What each button describes: the game's name (the Card's own title carries no id) -->
+	<span id={titleId} hidden>{game.title}</span>
+	<Card title={game.title} tagline={subtitle}>
+		{#snippet media()}
+			<!-- Decorative: hidden in forced colours -->
+			<div class="key-art">
+				<GameKeyArt seed={slug} />
+			</div>
+		{/snippet}
+
+		<div class="game-meta">
+			<span>{SESSION_ESTIMATE}</span>
+			{#if game.source}
+				<span class="custom-badge source-badge" title="Loaded from GitHub">
+					{game.source.owner}/{game.source.repo}
+				</span>
+			{:else if game.isCustom}
+				<span class="custom-badge">Custom</span>
+			{/if}
 		</div>
 
-		<div class="card-body">
-			<h3 class="game-card-title" id={titleId}>{game.title}</h3>
-			<!-- Always rendered: each part of the card is a row shared with the cards beside it -->
-			<p class="game-subtitle">{subtitle}</p>
-			<p class="game-meta">
-				<span>{SESSION_ESTIMATE}</span>
-				{#if game.source}
-					<span class="custom-badge source-badge" title="Loaded from GitHub">
-						{game.source.owner}/{game.source.repo}
-					</span>
-				{:else if game.isCustom}
-					<span class="custom-badge">Custom</span>
-				{/if}
-			</p>
-
+		{#snippet actions()}
 			<div class="card-actions">
 				{#if save}
-					<!-- The card's main action, 60px like Play: yellow on the most recent save (the
-					     screen's one primary), magenta on the others. Where the save stands is its
-					     second line, and the Button's mark follows it -->
-					<Button
-						variant={latest ? 'primary' : 'secondary'}
-						--dc-button-height="60px"
-						data-testid="resume-btn"
-						aria-label={['Continue', ...saveParts].join(', ')}
-						aria-describedby={titleId}
-						{@attach (button) => on(button, 'click', () => oncontinue(game))}
-						>Continue{#if saveParts.length}<br /><span class="btn-detail"
-								>{#each saveParts as part, i (part)}<span class="btn-detail-part"
-										>{part}{i < saveParts.length - 1 ? '\u00a0·' : ''}</span
-									>{i < saveParts.length - 1 ? ' ' : ''}{/each}</span
-							>{/if}</Button
-					>
-					<div class="secondary-actions">
-						<!-- The alternative beside Continue (magenta). Its slot never shrinks below the
-						     button's width (up to the row's), so with large text the button wraps its
-						     label and Delete save goes to the next line -->
-						<div class="new-game-slot">
-							<Button
-								variant="secondary"
-								data-testid="new-game-btn"
-								aria-describedby={titleId}
-								{@attach (button) => on(button, 'click', () => onnewgame(game))}>New game</Button
-							>
-						</div>
-						<button
-							data-dc-focus
-							class="text-link delete-btn"
-							onclick={() => ondeletesave(game)}
+					<ButtonRow>
+						<!-- The card's main action, 60px like Play. Where the save stands is its second
+						     line, and the Button's mark follows it. Yellow on the newest save only, magenta
+						     on the rest: the cards are a set of equal items -->
+						<Button
+							variant={latest ? 'primary' : 'secondary'}
+							--dc-button-height="60px"
+							data-testid="resume-btn"
+							aria-label={['Continue', ...saveParts].join(', ')}
 							aria-describedby={titleId}
+							{@attach (button) => on(button, 'click', () => oncontinue(game))}
+							>Continue{#if saveParts.length}<br /><span class="btn-detail"
+									>{#each saveParts as part, i (part)}<span class="btn-detail-part"
+											>{part}{i < saveParts.length - 1 ? '\u00a0·' : ''}</span
+										>{i < saveParts.length - 1 ? ' ' : ''}{/each}</span
+								>{/if}</Button
 						>
-							Delete save
-						</button>
-					</div>
+						<Button
+							variant="secondary"
+							--dc-button-height="60px"
+							data-testid="new-game-btn"
+							aria-describedby={titleId}
+							{@attach (button) => on(button, 'click', () => onnewgame(game))}>New game</Button
+						>
+					</ButtonRow>
+					<button
+						data-dc-focus
+						class="text-link delete-btn"
+						onclick={() => ondeletesave(game)}
+						aria-describedby={titleId}
+					>
+						Delete save
+					</button>
 				{:else}
 					<!-- The repeated action of a row of cards: the shared Button's magenta variant, as
 					     tall as Continue -->
-					<Button
-						variant="secondary"
-						--dc-button-height="60px"
-						data-testid="start-btn"
-						aria-describedby={titleId}
-						{@attach (button) => on(button, 'click', () => onplay(game))}>Play</Button
-					>
+					<ButtonRow>
+						<Button
+							variant="secondary"
+							--dc-button-height="60px"
+							data-testid="start-btn"
+							aria-describedby={titleId}
+							{@attach (button) => on(button, 'click', () => onplay(game))}>Play</Button
+						>
+					</ButtonRow>
 				{/if}
 			</div>
-		</div>
-	</div>
+		{/snippet}
+	</Card>
 
 	<!-- A game from a GitHub source goes when its repository is removed in Settings -->
 	{#if game.isCustom && !game.source}
@@ -150,41 +137,18 @@
 			</svg>
 		</button>
 	{/if}
-</article>
+</div>
 
 <style>
-	/*
-	 * Line cards up with subgrid: each card spans five rows of the page grid (art, title,
-	 * subtitle, meta, actions), so a row is as tall as its tallest card and every subtitle and
-	 * button sits on the same line, whatever the title length. Without subgrid support the
-	 * cards simply stack their parts.
-	 */
+	/* The card fills the wrapper (a one-track grid stretches its row), so the cards of a row are
+	   level; the title takes the heading role, fluid 20 to 28px, in place of Solo's fixed
+	   subheading size */
 	.game-card-wrapper {
 		position: relative;
 		display: grid;
-		grid-row: span 5;
-		grid-template-rows: subgrid;
-		row-gap: 0;
 		min-width: 0;
-	}
-
-	.game-card {
-		grid-row: 1 / -1;
-		display: grid;
-		grid-template-rows: subgrid;
-		row-gap: 0;
-		min-width: 0;
-		background: linear-gradient(160deg, rgba(10, 14, 26, 0.82), rgba(14, 12, 28, 0.74));
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		border: none;
 		animation: card-in 250ms ease-out both;
-
-		--aug-border-all: 2px;
-		--aug-tl: 14px;
-		--aug-tr: 14px;
-		--aug-br: 14px;
-		--aug-bl: 14px;
+		--dc-type-subheading: var(--dc-type-heading);
 	}
 
 	@keyframes card-in {
@@ -198,90 +162,32 @@
 		}
 	}
 
-	/* Rotating frame gradients (one per card, five variants) */
-	.game-card-1 {
-		--aug-border-bg: linear-gradient(135deg, var(--dc-link), var(--dc-accent-alt));
-	}
-	.game-card-2 {
-		--aug-border-bg: linear-gradient(135deg, var(--dc-accent-alt), var(--dc-accent));
-	}
-	.game-card-3 {
-		--aug-border-bg: linear-gradient(135deg, var(--dc-accent), var(--dc-link));
-	}
-	.game-card-4 {
-		--aug-border-bg: linear-gradient(135deg, var(--dc-link), var(--dc-accent));
-	}
-	.game-card-5 {
-		--aug-border-bg: linear-gradient(135deg, var(--dc-accent-alt), var(--dc-link));
-	}
-
-	/* 16:9 key-art band, full bleed under the clipped frame */
+	/* 16:9 key-art band across the top of the card */
 	.key-art {
-		grid-row: 1;
 		aspect-ratio: 16 / 9;
 		overflow: hidden;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-		background: #05070d;
-	}
-
-	/* One column as wide as the card, never wider: at 200% text a long word or the source badge
-	   would otherwise widen it past the frame and push Play out of the card */
-	.card-body {
-		grid-row: 2 / -1;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: subgrid;
-		row-gap: var(--dc-space-sm);
-		padding: var(--dc-space-lg);
-	}
-
-	/* Display face at 28px */
-	.game-card-title {
-		margin: 0;
-		font-family: var(--dc-font-title);
-		font-size: 1.75rem;
-		font-weight: 400;
-		line-height: 1.15;
-		letter-spacing: var(--dc-type-heading-tracking);
-		word-spacing: var(--dc-type-heading-word-spacing);
-		text-transform: uppercase;
-		text-wrap: balance;
-		/* A word wider than the card breaks rather than being cut at the frame (320px, 200% text) */
-		overflow-wrap: break-word;
-		color: var(--dc-accent);
-		text-shadow: none;
-	}
-
-	.game-subtitle {
-		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
-		line-height: 1.5;
-		text-wrap: balance;
-		color: #d5dfeb;
+		border-bottom: var(--dc-hairline-width) solid
+			color-mix(in srgb, var(--dc-text-strong) 12%, transparent);
+		background: var(--dc-surface-page);
 	}
 
 	.game-meta {
 		display: flex;
 		align-items: center;
 		gap: var(--dc-space-sm);
-		margin: 0;
-		font-family: var(--dcg-font-mono);
-		font-size: 0.75rem;
-		letter-spacing: 0.06em;
+		font: var(--dcg-type-mono-small);
+		letter-spacing: var(--dcg-type-mono-small-tracking);
 		text-transform: uppercase;
-		color: #9fb3c8;
+		color: var(--dc-text-muted);
 	}
 
 	.custom-badge {
-		padding: 2px 8px;
+		padding: 2px var(--dc-space-sm);
 		border: 1px solid var(--dc-accent-alt);
 		border-radius: 3px;
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		color: #f0abfc;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		color: var(--dc-text-body);
 	}
 
 	/* The repository's own spelling, and no break inside the name */
@@ -292,16 +198,6 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-	}
-
-	/* Actions start at the top of their shared row, so every card's primary button (Play or
-	   Continue) sits on the same line */
-	.card-actions {
-		align-self: start;
-		padding-top: var(--dc-space-md);
-		display: flex;
-		flex-direction: column;
-		gap: var(--dc-space-sm);
 	}
 
 	/* Continue's second line: where the save stands, in sentence case, in the button's own
@@ -327,7 +223,7 @@
 	@container (width < 15rem) {
 		.card-actions > :global(*) {
 			/* Solo's step button's value (design.md §5.1 Mark), so "38 min ago »" fits beside the
-			   card's 14px inset */
+			   card's inset */
 			--dc-button-padding-inline: var(--dc-space-xs);
 			--dc-button-mark-gap: 0.25em;
 			/* A little less tracking, so CONTINUE stays whole at 320px with 200% text */
@@ -341,30 +237,15 @@
 		}
 	}
 
-	.secondary-actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--dc-space-md);
-	}
-
-	.new-game-slot {
-		flex: none;
-		max-width: 100%;
-	}
-
 	.text-link {
-		min-height: 44px;
+		min-height: var(--dc-target-min);
 		padding: 0 var(--dc-space-xs);
 		background: none;
 		border: none;
-		font-family: var(--dc-font-body);
-		font-size: 0.875rem;
-		font-weight: 400;
+		font: var(--dc-type-small);
 		color: var(--dc-danger);
 		text-decoration: underline;
-		text-underline-offset: 3px;
+		text-underline-offset: var(--dc-link-underline-offset);
 		cursor: pointer;
 	}
 
@@ -372,25 +253,24 @@
 		color: var(--dc-danger);
 	}
 
-	/* 6px further in than the card's spacing, so its focus marks stand clear of the frame's cut
-	   corner (14px chamfer, 2px border) */
+	/* On the card's top right corner, over the key art */
 	.remove-custom-btn {
 		position: absolute;
-		top: calc(var(--dc-space-sm) + 6px);
-		right: calc(var(--dc-space-sm) + 6px);
+		top: var(--dc-space-sm);
+		right: var(--dc-space-sm);
 		z-index: 2;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
+		width: var(--dc-target-min);
+		height: var(--dc-target-min);
 		padding: 0;
-		background: rgba(5, 7, 13, 0.82);
+		background: color-mix(in srgb, var(--dc-surface-page) 82%, transparent);
 		border: 1px solid color-mix(in srgb, var(--dc-danger) 70%, transparent);
 		border-radius: 50%;
 		color: var(--dc-danger);
 		cursor: pointer;
-		transition: background-color 120ms ease-out;
+		transition: background-color var(--dc-dur-state) ease-out;
 	}
 
 	.remove-custom-btn:hover {
@@ -408,34 +288,17 @@
 		.key-art {
 			aspect-ratio: 2 / 1;
 		}
-
-		.card-body {
-			padding: var(--dc-space-md) var(--dc-space-md) var(--dc-space-lg);
-		}
 	}
 
-	/* Large text on a phone (15em is 480px at 200%; after the 600px rule, which it overrides):
-	   a narrower inset, still wide enough for the buttons' focus marks to stand clear of the
-	   frame, and a smaller title with no tracking, so a word like DISTRICT fits whole */
-	@media (max-width: 15em) {
-		.card-body {
-			padding-inline: 14px;
-		}
-
-		.game-card-title {
-			font-size: 1.125rem;
-			letter-spacing: 0;
-		}
-
-		/* The Custom chip goes under the session time when both do not fit (320px), so it keeps
-		   the inset instead of running to the frame */
-		.game-meta {
-			flex-wrap: wrap;
+	/* The art is decorative: gone in forced colours */
+	@media (forced-colors: active) {
+		.key-art {
+			display: none;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.game-card {
+		.game-card-wrapper {
 			animation: none;
 		}
 

@@ -24,21 +24,20 @@
 
 <style>
 	.ending {
-		padding: 24px 0 8px;
+		padding: var(--dc-space-lg) 0 var(--dc-space-sm);
 		border-top: 1px solid color-mix(in srgb, var(--dc-danger) 45%, transparent);
 	}
 
 	.ending.won {
-		border-top-color: rgba(255, 215, 0, 0.5);
+		border-top-color: color-mix(in srgb, var(--dc-accent) 50%, transparent);
 	}
 
 	.ending-kicker {
-		margin: 0 0 4px;
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: #aebbcc;
+		margin: 0 0 var(--dc-space-xs);
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
+		color: var(--dc-text-muted);
 	}
 
 	/* Under 28px, so Inter rather than the display face (MN-07) */
@@ -58,8 +57,7 @@
 	.ending-message {
 		max-width: var(--dc-measure);
 		margin: 0;
-		font-size: 1.125rem;
-		line-height: 1.7;
+		font: var(--dc-type-lead);
 		font-style: italic;
 		color: var(--dc-text-body);
 	}

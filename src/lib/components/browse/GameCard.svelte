@@ -1,9 +1,9 @@
 <!--
- * GameCard - One finished run in the Story Library (an <li> of the library's list)
+ * GameCard - One finished run in the Story Library (a Card in the library's grid)
  *
  * Title, how it ended in the Guide's verbs ("Escaped", "Taken by the fourth King", "Fell when
- * Stability reached 0"), rounds and date. The whole card opens the story; Delete lives in an
- * overflow menu, away from that tap, and asks for confirmation (the parent owns the
+ * Stability reached 0"), rounds and date. Read story opens the story; Delete lives in an
+ * overflow menu, away from the Read story button, and asks for confirmation (the parent owns the
  * confirmation dialog).
  *
  * @component
@@ -13,6 +13,8 @@
 
 <script>
 	import { fly } from 'svelte/transition';
+	import { on } from 'svelte/events';
+	import { Button, ButtonRow, Card } from '@dimm-city/ui';
 	import { quintOut } from 'svelte/easing';
 	import { ANIMATION_DURATION } from '#lib/constants/animations.js';
 	import { getStoryOutcome, formatRounds } from '#lib/utils/storyOutcome.js';
@@ -81,12 +83,11 @@
 
 <svelte:window onpointerdown={handleWindowPointer} />
 
-<li
+<div
 	class="story-card"
 	class:won={outcome.won}
 	data-outcome={outcome.kind}
 	data-testid="story-card"
-	data-augmented-ui="tl-clip br-clip border"
 	in:fly={{
 		y: 20,
 		duration: reducedMotion() ? 0 : ANIMATION_DURATION.SLOW,
@@ -94,9 +95,8 @@
 		easing: quintOut
 	}}
 >
-	<button type="button" class="card-open" onclick={() => onSelect(game)}>
-		<span class="card-title">{title}</span>
-		<span class="card-outcome">
+	<Card {title}>
+		<div class="card-outcome">
 			{#if outcome.kind === 'escaped'}
 				<svg viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M14 4h5v16h-5" />
@@ -114,119 +114,82 @@
 				</svg>
 			{/if}
 			{outcome.label}
-		</span>
-		<span class="card-meta">
+		</div>
+		<div class="card-meta">
 			{formatRounds(game.roundsSurvived)} · {formatDate(game.lastPlayed || game.savedAt)}
-		</span>
-		<span class="card-read" aria-hidden="true">
-			Read story
-			<svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6" /></svg>
-		</span>
-	</button>
+		</div>
 
-	<div class="card-menu">
-		<button
-			bind:this={menuButton}
-			type="button"
-			class="menu-button"
-			aria-label="More options for {title}"
-			aria-haspopup="menu"
-			aria-expanded={menuOpen}
-			aria-controls={menuOpen ? menuId : undefined}
-			onclick={toggleMenu}
-			onkeydown={handleMenuKeydown}
-		>
-			<svg viewBox="0 0 24 24" aria-hidden="true">
-				<circle cx="5" cy="12" r="1.6" />
-				<circle cx="12" cy="12" r="1.6" />
-				<circle cx="19" cy="12" r="1.6" />
-			</svg>
-		</button>
+		{#snippet actions()}
+			<div class="card-actions">
+				<ButtonRow>
+					<Button
+						variant="secondary"
+						{@attach (button) => on(button, 'click', () => onSelect(game))}
+						>Read story<span class="unseen">: {title}</span></Button
+					>
+				</ButtonRow>
 
-		{#if menuOpen}
-			<div
-				bind:this={menuElement}
-				id={menuId}
-				class="menu"
-				role="menu"
-				tabindex="-1"
-				aria-label="Options for {title}"
-				onkeydown={handleMenuKeydown}
-			>
-				<button type="button" class="menu-item danger" role="menuitem" onclick={chooseDelete}>
-					Delete story…
-				</button>
+				<div class="card-menu">
+					<button
+						bind:this={menuButton}
+						data-dc-focus
+						type="button"
+						class="menu-button"
+						aria-label="More options for {title}"
+						aria-haspopup="menu"
+						aria-expanded={menuOpen}
+						aria-controls={menuOpen ? menuId : undefined}
+						onclick={toggleMenu}
+						onkeydown={handleMenuKeydown}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<circle cx="5" cy="12" r="1.6" />
+							<circle cx="12" cy="12" r="1.6" />
+							<circle cx="19" cy="12" r="1.6" />
+						</svg>
+					</button>
+
+					{#if menuOpen}
+						<div
+							bind:this={menuElement}
+							id={menuId}
+							class="menu"
+							role="menu"
+							tabindex="-1"
+							aria-label="Options for {title}"
+							onkeydown={handleMenuKeydown}
+						>
+							<button
+								data-dc-focus
+								type="button"
+								class="menu-item danger"
+								role="menuitem"
+								onclick={chooseDelete}
+							>
+								Delete story…
+							</button>
+						</div>
+					{/if}
+				</div>
 			</div>
-		{/if}
-	</div>
-</li>
+		{/snippet}
+	</Card>
+</div>
 
 <style>
+	/* The card fills the wrapper (a one-track grid stretches its row), so the cards of a row are
+	   level */
 	.story-card {
-		position: relative;
-		display: flex;
-		margin: 0;
-		background: linear-gradient(135deg, rgba(100, 50, 200, 0.16), rgba(20, 30, 50, 0.4));
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		transition: background-color 150ms ease-out;
-		--aug-tl: 14px;
-		--aug-br: 14px;
-		--aug-border-all: 1px;
-		--aug-border-bg: rgba(186, 85, 211, 0.55);
-	}
-
-	.story-card.won {
-		background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(20, 30, 50, 0.4));
-		--aug-border-bg: rgba(255, 215, 0, 0.55);
-	}
-
-	.card-open {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 8px;
+		display: grid;
 		min-width: 0;
-		padding: 20px 24px;
-		background: none;
-		border: 0;
-		color: inherit;
-		font-family: var(--dc-font-body);
-		text-align: left;
-		cursor: pointer;
-	}
-
-	.story-card:hover {
-		background-color: rgba(138, 43, 226, 0.12);
-	}
-
-	.card-open:focus-visible {
-		outline: 3px solid var(--dc-focus);
-		outline-offset: -6px;
-		box-shadow: none;
-	}
-
-	/* Display face is for titles of 28px and up; card titles use Inter (MN-07) */
-	.card-title {
-		font-size: 1.25rem;
-		font-weight: 600;
-		line-height: 1.3;
-		letter-spacing: 0.02em;
-		color: #fff;
-		overflow-wrap: anywhere;
-		/* Only the title shares a row with the overflow button (top 8px, 44px tall, 8px from the
-		   right): it keeps clear of it, and is tall enough (28px on phones) that the outcome line
-		   below starts under the button, so that line can use the card's full width */
-		align-self: stretch;
-		padding-right: 40px;
+		margin: 0;
 	}
 
 	.card-outcome {
 		display: inline-flex;
 		align-items: center;
-		gap: 8px;
-		font-size: 1rem;
+		gap: var(--dc-space-sm);
+		font: var(--dc-type-body);
 		font-weight: 600;
 		color: var(--dc-danger);
 	}
@@ -247,56 +210,39 @@
 	}
 
 	.card-meta {
-		font-size: 0.875rem;
-		color: #b8c5d6;
+		font: var(--dc-type-small);
+		color: var(--dc-text-body);
 		font-variant-numeric: tabular-nums;
 	}
 
-	.card-read {
-		display: inline-flex;
+	/* Read story, and the overflow menu at the row's end */
+	.card-actions {
+		display: flex;
 		align-items: center;
-		gap: 4px;
-		margin-top: 8px;
-		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--dc-link);
+		justify-content: space-between;
+		gap: var(--dc-space-md);
 	}
 
-	.card-read svg {
-		width: 16px;
-		height: 16px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		transition: transform 150ms ease-out;
-	}
-
-	.card-open:hover .card-read svg {
-		transform: translateX(3px);
+	.card-actions > :global([data-dc='button-row']) {
+		margin-block-start: 0;
 	}
 
 	.card-menu {
-		position: absolute;
-		top: 8px;
-		right: 8px;
+		position: relative;
 	}
 
 	.menu-button {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
-		min-height: 44px;
+		width: var(--dc-target-min);
+		height: var(--dc-target-min);
+		min-height: var(--dc-target-min);
 		padding: 0;
 		background: transparent;
 		border: 1px solid transparent;
 		border-radius: 4px;
-		color: #d5dfeb;
+		color: var(--dc-text-body);
 		cursor: pointer;
 	}
 
@@ -309,35 +255,34 @@
 
 	.menu-button:hover,
 	.menu-button[aria-expanded='true'] {
-		border-color: rgba(255, 255, 255, 0.35);
-		background: rgba(0, 0, 0, 0.35);
+		border-color: color-mix(in srgb, var(--dc-text-strong) 35%, transparent);
+		background: color-mix(in srgb, var(--dc-surface-page) 35%, transparent);
 	}
 
-	/* Opens inside the card: the clipped frame would cut off anything outside it */
+	/* Opens upward inside the card: the card clips anything outside it */
 	.menu {
 		position: absolute;
-		top: 48px;
+		bottom: calc(100% + var(--dc-space-xs));
 		right: 0;
 		z-index: 2;
 		min-width: 180px;
-		padding: 4px;
-		background: #0b1622;
-		border: 1px solid rgba(255, 255, 255, 0.25);
+		padding: var(--dc-space-xs);
+		background: var(--dcg-dialog-surface);
+		border: 1px solid color-mix(in srgb, var(--dc-text-strong) 25%, transparent);
 		border-radius: 4px;
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+		box-shadow: var(--dcg-dialog-shadow);
 	}
 
 	.menu-item {
 		display: block;
 		width: 100%;
-		min-height: 44px;
-		padding: 8px 12px;
+		min-height: var(--dc-target-min);
+		padding: var(--dc-space-sm) 12px;
 		background: none;
 		border: 0;
 		border-radius: 2px;
-		color: #fff;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
+		color: var(--dc-text-strong);
+		font: var(--dc-type-body);
 		font-weight: 600;
 		text-align: left;
 		cursor: pointer;
@@ -347,32 +292,17 @@
 		color: var(--dc-danger);
 	}
 
-	.menu-item:hover,
-	.menu-item:focus-visible {
+	.menu-item:hover {
 		background: color-mix(in srgb, var(--dc-danger) 16%, transparent);
-		outline: none;
-		box-shadow: inset 0 0 0 2px var(--dc-danger);
 	}
 
-	@media (max-width: 640px) {
-		.card-open {
-			padding: 16px 20px;
-		}
-
-		.card-title {
-			min-height: 28px;
-			font-size: 1.125rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.story-card,
-		.card-read svg {
-			transition: none;
-		}
-
-		.card-open:hover .card-read svg {
-			transform: none;
-		}
+	/* Read to a screen reader, not shown: the name tells which story the button opens */
+	.unseen {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		white-space: nowrap;
+		clip-path: inset(50%);
 	}
 </style>

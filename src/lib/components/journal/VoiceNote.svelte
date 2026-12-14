@@ -9,6 +9,7 @@
 	 * @component
 	 */
 	import { onMount } from 'svelte';
+	import { Toast } from '@dimm-city/ui/game';
 	import { logger } from '../../utils/logger.js';
 	import { micErrorMessage } from './micError.js';
 
@@ -31,6 +32,14 @@
 	let audioURL = $state(null);
 	let isPlaying = $state(false);
 	let error = $state('');
+	let errorTimer = null;
+
+	/** An error toast stays at least 10 seconds (the Toast's contract); the caller owns the timer */
+	function showError(message) {
+		clearTimeout(errorTimer);
+		error = message;
+		errorTimer = setTimeout(() => (error = ''), 10000);
+	}
 
 	/** "0:07" */
 	function formatDuration(total) {
@@ -40,6 +49,7 @@
 
 	async function start() {
 		onstart();
+		clearTimeout(errorTimer);
 		error = '';
 		try {
 			stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -65,7 +75,7 @@
 		} catch (err) {
 			logger.error('[VoiceNote] Could not start recording:', err);
 			releaseStream();
-			error = micErrorMessage(err);
+			showError(micErrorMessage(err));
 		}
 	}
 
@@ -109,6 +119,7 @@
 
 	onMount(() => () => {
 		clearInterval(tickTimer);
+		clearTimeout(errorTimer);
 		audioElement?.pause();
 		if (audioURL) URL.revokeObjectURL(audioURL);
 		if (isRecording) {
@@ -122,6 +133,7 @@
 <div class="voice-note" data-testid="voice-note">
 	{#if isRecording}
 		<button
+			data-dc-focus
 			type="button"
 			class="vn-btn recording"
 			onclick={stop}
@@ -135,6 +147,7 @@
 		</button>
 	{:else if audioURL}
 		<button
+			data-dc-focus
 			type="button"
 			class="vn-btn"
 			onclick={togglePlay}
@@ -152,6 +165,7 @@
 		</button>
 		{#if !disabled}
 			<button
+				data-dc-focus
 				type="button"
 				class="vn-btn quiet"
 				onclick={remove}
@@ -173,6 +187,7 @@
 		{/if}
 	{:else}
 		<button
+			data-dc-focus
 			type="button"
 			class="vn-btn"
 			onclick={start}
@@ -203,14 +218,11 @@
 		</button>
 	{/if}
 
-	{#if error}
-		<p class="vn-error" role="alert">{error}</p>
-	{/if}
+	<Toast message={error} tone="error" ondismiss={() => (error = '')} />
 </div>
 
 <style>
 	.voice-note {
-		position: relative;
 		display: flex;
 		align-items: center;
 		gap: var(--dc-space-xs);
@@ -221,8 +233,8 @@
 		align-items: center;
 		justify-content: center;
 		gap: var(--dc-space-sm);
-		min-width: 44px;
-		min-height: 44px;
+		min-width: var(--dc-target-min);
+		min-height: var(--dc-target-min);
 		padding: 0 var(--dc-space-md);
 		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
@@ -235,8 +247,8 @@
 		border-radius: 4px;
 		cursor: pointer;
 		transition:
-			color 120ms ease-out,
-			border-color 120ms ease-out;
+			color var(--dc-dur-state) ease-out,
+			border-color var(--dc-dur-state) ease-out;
 	}
 
 	.vn-btn svg {
@@ -248,11 +260,6 @@
 	.vn-btn:focus-visible {
 		color: var(--dc-link);
 		border-color: var(--dc-link);
-	}
-
-	.vn-btn:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	.vn-btn:disabled {
@@ -292,21 +299,6 @@
 		50% {
 			opacity: 0.35;
 		}
-	}
-
-	.vn-error {
-		position: absolute;
-		left: 0;
-		bottom: calc(100% + var(--dc-space-xs));
-		width: max-content;
-		max-width: min(80vw, 28rem);
-		margin: 0;
-		padding: var(--dc-space-xs) var(--dc-space-sm);
-		font-family: var(--dc-font-body);
-		font-size: 0.8125rem;
-		color: var(--dc-danger);
-		background: rgba(40, 6, 14, 0.95);
-		border: 1px solid var(--dc-danger);
 	}
 
 	.phone-only {

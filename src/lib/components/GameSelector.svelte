@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { on } from 'svelte/events';
-	import { Button } from '@dimm-city/ui';
+	import { Button, ButtonRow, Card } from '@dimm-city/ui';
 	import { hasSavedGame, getSaveMetadata } from '../stores/indexedDBStorage.js';
 	import { resumeGame, deleteSavedGame } from '../stores/gameActions.svelte.js';
 	import { getCustomGames, addCustomGame, removeCustomGame } from '../stores/customGames.js';
@@ -236,8 +236,7 @@
 	</div>
 
 	{#if savedGameExists && saveMetadata}
-		<div class="saved-game-panel">
-			<h4>Saved Game Found</h4>
+		<Card title="Saved Game Found" headingLevel={4}>
 			<div class="save-info">
 				<p><strong>Player:</strong> {saveMetadata.playerName}</p>
 				<p><strong>Round:</strong> {saveMetadata.round}</p>
@@ -252,13 +251,15 @@
 					{formatTimeAgo(saveMetadata.timestamp)}
 				</p>
 			</div>
-			<div class="button-group">
-				<Button {@attach (button) => on(button, 'click', handleResumeGame)}>Resume Game</Button>
-				<Button variant="secondary" {@attach (button) => on(button, 'click', handleDeleteSave)}
-					>Delete Save</Button
-				>
-			</div>
-		</div>
+			{#snippet actions()}
+				<ButtonRow>
+					<Button {@attach (button) => on(button, 'click', handleResumeGame)}>Resume Game</Button>
+					<Button variant="secondary" {@attach (button) => on(button, 'click', handleDeleteSave)}
+						>Delete Save</Button
+					>
+				</ButtonRow>
+			{/snippet}
+		</Card>
 	{/if}
 
 	{#if !savedGameExists}
@@ -275,7 +276,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		padding: var(--solo-default-padding);
+		padding: var(--dc-space-md);
 		overflow: visible; /* Allow button glows to extend beyond bounds */
 	}
 
@@ -302,26 +303,6 @@
 		margin: 0.5rem 0;
 	}
 
-	.saved-game-panel {
-		background: linear-gradient(135deg, rgba(0, 20, 40, 0.5), rgba(10, 10, 30, 0.7));
-		border: 2px solid var(--dc-link);
-		border-radius: 8px;
-		padding: 1rem;
-		margin: 0.5rem 0;
-		box-shadow:
-			0 0 20px rgba(0, 255, 255, 0.2),
-			inset 0 0 20px rgba(0, 255, 255, 0.05);
-	}
-
-	.saved-game-panel h4 {
-		margin: 0 0 0.75rem 0;
-		color: var(--dc-link);
-		text-align: center;
-		font-size: 1.1rem;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-	}
-
 	.save-info {
 		margin-bottom: 1rem;
 		font-size: 0.9rem;
@@ -341,15 +322,9 @@
 	.save-time {
 		margin-top: 0.75rem;
 		padding-top: 0.75rem;
-		border-top: 1px solid rgba(0, 255, 255, 0.2);
+		border-top: 1px solid var(--dcg-dialog-divider);
 		font-size: 0.8rem;
 		opacity: 0.8;
-	}
-
-	.button-group {
-		display: flex;
-		gap: 0.5rem;
-		flex-wrap: wrap;
 	}
 
 	.status-message {

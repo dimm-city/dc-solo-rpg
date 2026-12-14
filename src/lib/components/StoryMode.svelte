@@ -18,6 +18,8 @@
 	import { untrack } from 'svelte';
 	import { scale } from 'svelte/transition';
 	import { cubicIn, cubicOut } from 'svelte/easing';
+	import { Button } from '@dimm-city/ui';
+	import { on } from 'svelte/events';
 	import StoryRound from './StoryRound.svelte';
 	import StoryGenerationPanel from './StoryGenerationPanel.svelte';
 	import StoryProgressBar from './story/StoryProgressBar.svelte';
@@ -130,9 +132,15 @@
 		out:scale={modeTransition(true)}
 	>
 		<header class="story-header">
-			<button class="back-button" onclick={onExit} aria-label="Back to Story Library">
-				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7" /></svg>
-			</button>
+			<div class="back-slot">
+				<Button
+					variant="secondary"
+					back
+					aria-label="Back to Story Library"
+					data-testid="story-back-button"
+					{@attach (button) => on(button, 'click', onExit)}>Library</Button
+				>
+			</div>
 
 			<h1 class="game-title" title={gameTitle}>{gameTitle}</h1>
 
@@ -216,9 +224,9 @@
 		   (visual-layout-s-08) */
 		background: linear-gradient(
 			180deg,
-			rgba(10, 10, 10, 0.85),
+			color-mix(in srgb, var(--dc-surface-page) 85%, transparent),
 			rgba(20, 22, 28, 0.85),
-			rgba(10, 10, 10, 0.85)
+			color-mix(in srgb, var(--dc-surface-page) 85%, transparent)
 		);
 		font-family: var(--dc-font-body);
 	}
@@ -236,49 +244,17 @@
 		padding: var(--dc-space-xl) var(--dc-space-xl) 0;
 	}
 
-	.back-button {
+	.back-slot {
 		grid-area: 1 / 1;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 48px;
-		height: 48px;
-		min-height: 48px;
-		padding: 0;
-		background: rgba(138, 43, 226, 0.2);
-		border: 1px solid rgba(217, 70, 239, 0.6);
-		border-radius: 50%;
-		color: #f3d9fb;
-		cursor: pointer;
-		transition:
-			background-color 150ms ease-out,
-			border-color 150ms ease-out;
-	}
-
-	.back-button svg {
-		flex-shrink: 0;
-		width: 24px;
-		height: 24px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2.25;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.back-button:hover {
-		background: rgba(138, 43, 226, 0.35);
-		border-color: var(--dc-accent-alt);
 	}
 
 	/* 28px and up: the display face (MN-07) */
 	.game-title {
 		grid-area: 1 / 2 / 2 / 4;
 		margin: 0;
-		font-family: var(--dc-font-title);
-		font-size: clamp(1.75rem, 4.5vw, 2.5rem);
-		font-weight: 400;
-		line-height: 1.15;
+		font: var(--dc-type-heading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		text-transform: var(--dc-type-heading-case);
 		color: var(--dc-text-title);
 		text-shadow: var(--dcg-glow-title);
 		overflow-wrap: break-word;
@@ -291,7 +267,7 @@
 		gap: var(--dc-space-xs) var(--dc-space-sm);
 		margin: 0;
 		font-size: 1rem;
-		color: #b8c5d6;
+		color: var(--dc-text-body);
 	}
 
 	.header-ai {
@@ -306,34 +282,6 @@
 
 	.outcome.won {
 		color: var(--dc-text-title);
-	}
-
-	/* Wide screens: the back button hangs in the margin, left of the reading column */
-	@media (min-width: 900px) {
-		.story-header {
-			position: relative;
-			grid-template-columns: minmax(0, 1fr) auto;
-		}
-
-		/* Out of the grid, so it is placed against the header box, not a grid cell */
-		.back-button {
-			grid-area: auto;
-			position: absolute;
-			top: 32px;
-			left: -36px;
-		}
-
-		.game-title {
-			grid-area: 1 / 1 / 2 / 3;
-		}
-
-		.story-meta {
-			grid-area: 2 / 1;
-		}
-
-		.header-ai {
-			grid-area: 2 / 2;
-		}
 	}
 
 	/* The reading column */
@@ -361,21 +309,17 @@
 
 	.empty {
 		margin: 0;
-		color: #b8c5d6;
+		color: var(--dc-text-body);
 	}
 
 	/* Phones: back and the AI button share the top row; the title gets the full width */
 	@media (max-width: 640px) {
 		.story-header {
+			/* Back and the AI button share the top row: they trim their side padding to fit 320px */
+			--dc-button-padding-inline: var(--dc-space-sm);
 			grid-template-columns: auto minmax(0, 1fr);
 			padding: 12px var(--dc-space-md) 0;
 			gap: 12px;
-		}
-
-		.back-button {
-			width: 44px;
-			height: 44px;
-			min-height: 44px;
 		}
 
 		.header-ai {
@@ -413,17 +357,8 @@
 			gap: var(--dc-space-xs) var(--dc-space-md);
 		}
 
-		.back-button {
-			grid-area: 1 / 1;
-			position: static;
-			width: 44px;
-			height: 44px;
-			min-height: 44px;
-		}
-
 		.game-title {
 			grid-area: 1 / 2 / 2 / 4;
-			font-size: 1.75rem;
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -441,12 +376,6 @@
 		.reader {
 			padding-top: var(--dc-space-sm);
 			gap: var(--dc-space-sm);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.back-button {
-			transition: none;
 		}
 	}
 </style>

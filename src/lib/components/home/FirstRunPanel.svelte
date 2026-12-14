@@ -5,6 +5,9 @@
 	 * Primary: play now (the game teaches through rule tips). Secondary: read the Game Guide
 	 * first. Text link: play without tips (they can be turned back on in Settings).
 	 */
+	import { Button, ButtonRow } from '@dimm-city/ui';
+	import { on } from 'svelte/events';
+
 	let { onplay, onreadrules, onskiptips } = $props();
 </script>
 
@@ -18,14 +21,14 @@
 			<span class="pitch-sentence">Draw, roll, write.</span>
 		</p>
 
-		<!-- choice-card/skip-card: kept for the playthrough capture scripts that skip this screen -->
-		<button data-dc-focus class="first-run-play choice-card skip-card" onclick={onplay}>
-			<span class="play-label">Play</span>
-			<span class="play-detail">The game teaches you as you go.</span>
-		</button>
-
-		<button data-dc-focus class="first-run-rules" onclick={onreadrules}>Read the rules first</button
-		>
+		<ButtonRow align="center">
+			<Button {@attach (button) => on(button, 'click', onplay)}
+				>Play<br /><span class="play-detail">The game teaches you as you go.</span></Button
+			>
+			<Button variant="secondary" {@attach (button) => on(button, 'click', onreadrules)}
+				>Read the rules first</Button
+			>
+		</ButtonRow>
 
 		<button data-dc-focus class="first-run-skip" onclick={onskiptips}
 			>I know how to play: skip the tips</button
@@ -53,37 +56,38 @@
 		width: 100%;
 		max-width: 480px;
 		padding: clamp(var(--dc-space-lg), 5vw, var(--dc-space-2xl));
-		background: rgba(8, 12, 22, 0.9);
+		background: color-mix(in srgb, var(--dcg-dialog-surface) 90%, transparent);
 		text-align: center;
 
-		--aug-border-all: 2px;
+		--aug-border-all: var(--dcg-dialog-border-width);
 		--aug-border-bg: var(--dcg-frame-border);
-		--aug-tl: 16px;
-		--aug-br: 16px;
+		--aug-tl: var(--dcg-dialog-corner);
+		--aug-br: var(--dcg-dialog-corner);
 	}
 
 	.first-run-brand {
 		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: #b4c4d6;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
+		color: var(--dc-text-body);
 	}
 
-	/* Screen title: the display face at 28px and up */
 	.first-run-title {
 		margin: 0;
-		font-size: clamp(1.75rem, 7vw, 2.25rem);
-		letter-spacing: 0.04em;
+		font: var(--dc-type-title);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-transform: var(--dc-type-heading-case);
+		text-shadow: none;
+		color: var(--dc-text-title);
 	}
 
 	.first-run-pitch {
 		margin: 0 0 var(--dc-space-sm);
-		font-size: 1rem;
+		font: var(--dc-type-body);
 		text-wrap: balance;
-		color: #d5dfeb;
+		color: var(--dc-text-body);
 	}
 
 	.pitch-sentence {
@@ -91,95 +95,29 @@
 		white-space: nowrap;
 	}
 
-	.first-run-play,
-	.first-run-rules {
-		/* Its border counts: the focus marks stand 3px off it */
-		--dc-focus-host-edge: 1px;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 2px;
-		min-height: 56px;
-		/* 16px sides: the Play subtitle fits one line at 360px (VT-1-14) */
-		padding: 10px var(--dc-space-md);
-		border-radius: 4px;
-		font-family: var(--dc-font-body);
-		cursor: pointer;
-		transition:
-			transform 120ms ease-out,
-			opacity 120ms ease-out,
-			background-color 120ms ease-out;
-	}
-
-	.first-run-play {
-		background: linear-gradient(135deg, #831d98, #6d22c7);
-		border: 1px solid var(--dc-accent-alt);
-		color: var(--dc-accent);
-	}
-
-	.first-run-play:hover {
-		transform: translateY(-1px);
-		opacity: 0.94;
-	}
-
-	.play-label {
-		font-size: 1rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	/* Narrower than 360px it wraps, balanced: never one word on a line of its own */
+	/* Play's second line, in sentence case, in the button's own text colour. Narrower than 360px
+	   it wraps, balanced: never one word on a line of its own */
 	.play-detail {
-		font-size: 0.875rem;
+		font: var(--dc-type-small);
+		letter-spacing: 0;
+		text-transform: none;
 		text-wrap: balance;
-		text-align: center;
-		font-weight: 400;
-		color: #fde68a;
-	}
-
-	.first-run-rules {
-		min-height: 48px;
-		background: transparent;
-		border: 1px solid rgba(0, 255, 255, 0.55);
-		color: var(--dc-link);
-		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.first-run-rules:hover {
-		background: rgba(0, 255, 255, 0.1);
 	}
 
 	.first-run-skip {
 		align-self: center;
-		min-height: 44px;
+		min-height: var(--dc-target-min);
 		padding: 0 var(--dc-space-sm);
 		background: none;
 		border: none;
-		font-family: var(--dc-font-body);
-		font-size: 0.875rem;
-		color: #b8c5d6;
+		font: var(--dc-type-small);
+		color: var(--dc-text-muted);
 		text-decoration: underline;
-		text-underline-offset: 3px;
+		text-underline-offset: var(--dc-link-underline-offset);
 		cursor: pointer;
 	}
 
 	.first-run-skip:hover {
-		color: #fff;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.first-run-play,
-		.first-run-rules {
-			transition: none;
-		}
-
-		.first-run-play:hover {
-			transform: none;
-		}
+		color: var(--dc-text-strong);
 	}
 </style>

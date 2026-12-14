@@ -16,6 +16,8 @@
  -->
 
 <script>
+	import { Button } from '@dimm-city/ui';
+	import { on } from 'svelte/events';
 	import '../../settings-rows.css';
 	import {
 		CLAUDE_MODELS,
@@ -180,16 +182,14 @@
 	</div>
 
 	<div class="key-test">
-		<button
-			data-dc-focus
-			type="button"
-			class="cm-btn test-button"
-			onclick={testKey}
+		<Button
+			variant="secondary"
 			disabled={testing}
 			aria-describedby="ai-test-result"
+			{@attach (button) => on(button, 'click', testKey)}
 		>
 			{testing ? 'Testing…' : 'Test key'}
-		</button>
+		</Button>
 		<p
 			bind:this={resultElement}
 			id="ai-test-result"
@@ -216,16 +216,6 @@
 		margin-top: 8px;
 	}
 
-	.test-button {
-		flex: 0 0 auto;
-		min-width: 140px;
-	}
-
-	.test-button:disabled {
-		opacity: 0.6;
-		cursor: progress;
-	}
-
 	.test-result {
 		flex: 1 1 240px;
 		display: flex;
@@ -235,11 +225,11 @@
 		min-height: 1.5em;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: #d5dfeb;
+		color: var(--dc-text-body);
 	}
 
 	.test-result.ok {
-		color: #7dffb3;
+		color: var(--dc-success);
 	}
 
 	.test-result.failed {

@@ -8,6 +8,8 @@
 	 * itself, so it opens again on the summary.
 	 */
 	import { tick } from 'svelte';
+	import { on } from 'svelte/events';
+	import { Button } from '@dimm-city/ui';
 	import { Dialog } from '@dimm-city/ui/game';
 	import '../settings-rows.css';
 	import GeneratedStory from './story/GeneratedStory.svelte';
@@ -49,30 +51,12 @@
 	}
 </script>
 
-<button
-	data-dc-focus
-	type="button"
-	class="summary-trigger"
-	onclick={openDialog}
+<Button
+	variant="secondary"
 	aria-haspopup="dialog"
 	data-testid="ai-summary-button"
+	{@attach (button) => on(button, 'click', openDialog)}>{buttonLabel}</Button
 >
-	<svg
-		width="16"
-		height="16"
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="2"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-	>
-		<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
-		<path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
-	</svg>
-	<span>{buttonLabel}</span>
-</button>
 
 <Dialog bind:open title={view === 'settings' ? 'AI settings' : 'AI summary'} onclose={handleClose}>
 	<div bind:this={body}>
@@ -142,37 +126,6 @@
 </Dialog>
 
 <style>
-	.summary-trigger {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 44px;
-		padding: 0 16px;
-		background: rgba(0, 0, 0, 0.3);
-		border: 1px solid rgba(217, 70, 239, 0.55);
-		border-radius: 4px;
-		color: #f3d9fb;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		letter-spacing: 0.01em;
-		white-space: nowrap;
-		cursor: pointer;
-		transition:
-			background-color 150ms ease-out,
-			border-color 150ms ease-out;
-	}
-
-	.summary-trigger svg {
-		flex-shrink: 0;
-		color: var(--dc-accent-alt);
-	}
-
-	.summary-trigger:hover {
-		background: rgba(217, 70, 239, 0.14);
-		border-color: var(--dc-accent-alt);
-	}
-
 	.summary-intro {
 		margin: 0;
 		max-width: var(--dc-measure);
@@ -205,11 +158,5 @@
 		margin: 12px 0 0;
 		font-size: 0.875rem;
 		color: #aebbcc;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.summary-trigger {
-			transition: none;
-		}
 	}
 </style>

@@ -6,7 +6,6 @@
 	import { appPath } from '../configuration/appPath.js';
 	import { marked } from 'marked';
 	import { sanitizeHtml } from '../utils/sanitizeHtml.js';
-	import '../game.css';
 	import { getAudioSettings, getGameplaySettings, speak } from '../stores/audioStore.svelte.js';
 	import { autoAdvance, autoRoll } from '../utils/autoPlay.js';
 	import { ANIMATION_DURATION } from '../constants/animations.js';
@@ -1061,7 +1060,7 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div
-					class="main-screen-area dc-table-bg"
+					class="main-screen-area"
 					bind:this={mainScreenEl}
 					style:--anchor-reserve="{anchorReserve}px"
 					onclick={handleScreenClick}
@@ -1224,11 +1223,11 @@
 	/* AC-03: hidden until focused, then a visible chip at the top of the table */
 	.skip-link {
 		position: absolute;
-		top: 0.5rem;
-		left: max(0.5rem, env(safe-area-inset-left, 0px));
+		top: var(--dc-space-sm);
+		left: max(var(--dc-space-sm), env(safe-area-inset-left, 0px));
 		z-index: 300;
-		padding: 0.5rem 0.75rem;
-		background: #08080f;
+		padding: var(--dc-space-sm) 0.75rem;
+		background: var(--dc-surface-page);
 		color: var(--dc-link);
 		border: 2px solid var(--dc-link);
 		font-family: var(--dc-font-body);
@@ -1242,7 +1241,7 @@
 		outline: none;
 		/* It floats over the HUD, and no spot on a phone is clear of a border: a dark halo wider
 		   than its marks (5px out), so they stand on its own plate, never on the HUD's edge */
-		box-shadow: 0 0 0 calc(var(--dc-focus-room) + 4px) #08080f;
+		box-shadow: 0 0 0 calc(var(--dc-focus-room) + 4px) var(--dc-surface-page);
 	}
 
 	/* The step button sits at the bottom of the table, above the dice */
@@ -1434,10 +1433,11 @@
 	}
 
 	.intro-story-container .content h1 {
-		font-size: var(--text-2xl);
+		font: var(--dc-type-heading);
 		margin-bottom: var(--dc-space-md);
-		color: var(--dc-link);
+		color: var(--dc-text-label);
 		letter-spacing: var(--dc-type-heading-tracking);
+		text-transform: var(--dc-type-heading-case);
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-wrap: balance;
 		text-shadow: var(--dcg-glow-title);
@@ -1446,21 +1446,18 @@
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the
 	   display face, which misreads at small sizes */
 	.intro-story-container .content :global(:is(h2, h3)) {
-		font-family: var(--dc-font-label);
-		font-weight: var(--font-ui-weight, 600);
-		letter-spacing: var(--tracking-ui, 0.08em);
+		font: var(--dcg-type-dialog-title);
+		letter-spacing: var(--dcg-type-dialog-title-tracking);
 		text-transform: uppercase;
 		text-shadow: none;
 		margin-bottom: var(--dc-space-xs);
 	}
 
 	.intro-story-container .content :global(h2) {
-		font-size: var(--text-xl);
 		margin-top: var(--dc-space-lg);
 	}
 
 	.intro-story-container .content :global(h3) {
-		font-size: var(--dc-size-4);
 		margin-top: var(--dc-space-md);
 	}
 
@@ -1551,12 +1548,6 @@
 		position: relative; /* CRITICAL: Position context for content */
 		overflow: hidden; /* CRITICAL: Prevent scrolling */
 		align-items: center;
-	}
-
-	.dc-table-bg {
-		border-radius: var(--solo-default-border-radius);
-		/* Background removed to show neural network animation on all screens */
-		background: transparent;
 	}
 
 	/* The header and the one-row HUD. AN-05: the block fades in once (200ms) or,

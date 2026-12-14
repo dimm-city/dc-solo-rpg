@@ -30,37 +30,23 @@ export function stabilityTier(stability) {
 }
 
 /**
+ * Stability tone for the library's HudCell: success (16-20), warning (5-15), danger (4 or less).
+ * @param {number} stability
+ * @returns {'success'|'warning'|'danger'}
+ */
+export function stabilityTone(stability) {
+	if (stability <= 4) return 'danger';
+	if (stability <= 15) return 'warning';
+	return 'success';
+}
+
+/**
  * Kings tier: calm (0-2), urgent (3-4: one more ends the game, or it has ended).
  * @param {number} kings
  * @returns {'calm'|'urgent'}
  */
 export function kingsTier(kings) {
 	return kings >= 3 ? 'urgent' : 'calm';
-}
-
-/**
- * Roll tier: a pending modifier first (Lucid wins if a state has both), then a plain last
- * roll, else idle (no roll yet). Lucid comes on with a natural 20 and stays until the next
- * result lands, so "natural 20" and "Lucid pending" are one span of play.
- * @param {{ hasRolled?: boolean, isLucid?: boolean, isSurreal?: boolean }} state
- * @returns {'lucid'|'surreal'|'plain'|'idle'}
- */
-export function rollTier({ hasRolled = false, isLucid = false, isSurreal = false } = {}) {
-	if (isLucid) return 'lucid';
-	if (isSurreal) return 'surreal';
-	return hasRolled ? 'plain' : 'idle';
-}
-
-/**
- * Cards tier: the deck running out is pressure, never danger (no red).
- * full (13 and up), low (7-12), out (6 or fewer).
- * @param {number} cards Cards left in the deck
- * @returns {'full'|'low'|'out'}
- */
-export function cardsTier(cards) {
-	if (cards >= 13) return 'full';
-	if (cards >= 7) return 'low';
-	return 'out';
 }
 
 /**
@@ -207,46 +193,6 @@ export function rollModifiers({ isLucid, isSurreal }) {
 // SPOKEN TEXT AND TOOLTIPS (DP-1-03): the tile's visible label first, then its value, then
 // a word for its tier
 // ============================================
-
-const STABILITY_WORD = { caution: ', falling', danger: ', low', critical: ', critical' };
-
-/** "Stability 8 of 20, low" */
-export function stabilitySpoken(stability) {
-	return `Stability ${stability} of ${MAX_STABILITY}${STABILITY_WORD[stabilityTier(stability)] ?? ''}`;
-}
-
-/** "Kings 3 of 4, one more ends the game" (the label can be the game's own) */
-export function kingsSpoken(kings, label = 'Kings') {
-	const word = kings >= 4 ? ', all four revealed' : kings === 3 ? ', one more ends the game' : '';
-	return `${label} ${kings} of 4${word}`;
-}
-
-/**
- * "Roll: none yet", "Roll: rolling", "Roll 20, natural 20", "Roll 6, low of 6 and 15"
- * @param {{ inFlight?: boolean, value?: number, last?: {rolls:number[], isLucid:boolean,
- *   isSurreal:boolean, finalValue:number}|null }} state value is gameState.diceRoll (0 before
- *   the first roll); last is diceState.lastRoll, for a two-dice roll
- */
-export function rollSpoken({ inFlight = false, value = 0, last = null } = {}) {
-	if (inFlight) return 'Roll: rolling';
-	if (!value) return 'Roll: none yet';
-	const two =
-		last &&
-		last.rolls?.length === 2 &&
-		last.finalValue === value &&
-		(last.isLucid || last.isSurreal)
-			? `, ${last.isLucid ? 'high' : 'low'} of ${last.rolls[0]} and ${last.rolls[1]}`
-			: '';
-	const natural = value === 20 || value === 1 ? `, natural ${value}` : '';
-	return `Roll ${value}${two}${natural}`;
-}
-
-/** "Cards 9 of 52 left, running low" */
-export function cardsSpoken(cards) {
-	const tier = cardsTier(cards);
-	const word = tier === 'low' ? ', running low' : tier === 'out' ? ', running out' : '';
-	return `Cards ${cards} of ${DECK_SIZE} left${word}`;
-}
 
 /**
  * What the Aces tile says, by tier

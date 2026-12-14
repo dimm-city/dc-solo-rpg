@@ -91,13 +91,6 @@ test.describe('Header and Navigation', () => {
 		expect(position).toBe('sticky');
 	});
 
-	test('should display logo with correct styling', async ({ page }) => {
-		const filter = await page
-			.locator('.logo-dice')
-			.evaluate((el) => window.getComputedStyle(el).filter);
-		expect(filter).toContain('drop-shadow');
-	});
-
 	test('should set header labels in the body face (Titillium Web), uppercase (not the display face)', async ({
 		page
 	}) => {

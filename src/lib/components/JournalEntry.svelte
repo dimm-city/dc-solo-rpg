@@ -1,7 +1,7 @@
 <script>
 	import { gameState } from '../stores/gameStore.svelte.js';
 	import { on } from 'svelte/events';
-	import { Button } from '@dimm-city/ui';
+	import { Button, ButtonRow } from '@dimm-city/ui';
 	import GameTimeline from './journal/GameTimeline.svelte';
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
@@ -204,6 +204,7 @@
 			<button
 				type="button"
 				class="view-tab"
+				data-dc-focus
 				aria-pressed={view === 'timeline'}
 				onclick={() => (view = 'timeline')}
 				data-testid="journal-view-timeline"
@@ -213,6 +214,7 @@
 			<button
 				type="button"
 				class="view-tab"
+				data-dc-focus
 				aria-pressed={view === 'entry'}
 				onclick={() => (view = 'entry')}
 				data-testid="journal-view-entry"
@@ -352,24 +354,23 @@
 				>
 					Read your story
 				</Button>
-				<div class="text-actions">
-					<button
-						type="button"
-						class="text-action"
-						onclick={onRestart}
+				<ButtonRow align="center">
+					<Button
+						variant="secondary"
 						data-testid="journal-restart-button"
+						{@attach (button) => on(button, 'click', onRestart)}
 					>
 						{gameState.config?.labels?.journalEntryRestartButtonText ?? 'Play again'}
-					</button>
-					<button
-						type="button"
-						class="text-action"
-						onclick={onExit}
+					</Button>
+					<Button
+						variant="secondary"
+						back
 						data-testid="journal-exit-button"
+						{@attach (button) => on(button, 'click', onExit)}
 					>
 						Go home
-					</button>
-				</div>
+					</Button>
+				</ButtonRow>
 			</div>
 		{:else}
 			<!-- One slot: the button, then the saved beat in its place -->
@@ -387,14 +388,16 @@
 						Saved to your journal
 					</p>
 				{:else}
-					<Button
-						data-testid="journal-save-button"
-						{@attach (button) => on(button, 'click', recordEntry)}
-					>
-						{isFinal
-							? 'Record final log'
-							: (gameState.config?.labels?.journalEntrySaveButtonText ?? 'Record entry')}
-					</Button>
+					<ButtonRow>
+						<Button
+							data-testid="journal-save-button"
+							{@attach (button) => on(button, 'click', recordEntry)}
+						>
+							{isFinal
+								? 'Record final log'
+								: (gameState.config?.labels?.journalEntrySaveButtonText ?? 'Record entry')}
+						</Button>
+					</ButtonRow>
 				{/if}
 			</div>
 		{/if}
@@ -430,24 +433,24 @@
 		box-sizing: border-box;
 		padding: var(--dc-space-lg) var(--dc-space-xl);
 		overflow: hidden;
-		background: rgba(8, 10, 18, 0.97);
+		background: var(--dcg-dialog-surface);
 
 		/* Theme frame instead of the default white border */
-		--aug-border-all: 2px;
+		--aug-border-all: var(--dcg-dialog-border-width);
 		--aug-border-bg: var(--dcg-frame-border);
-		--aug-tl: 16px;
-		--aug-tr: 16px;
-		--aug-br: 16px;
-		--aug-bl: 16px;
+		--aug-tl: var(--dcg-dialog-corner);
+		--aug-tr: var(--dcg-dialog-corner);
+		--aug-br: var(--dcg-dialog-corner);
+		--aug-bl: var(--dcg-dialog-corner);
 	}
 
 	/* The ending: the frame takes the ending's colour */
 	.journal-sheet.final {
-		--aug-border-bg: linear-gradient(135deg, #ff2a6d, var(--dc-accent-alt));
+		--aug-border-bg: linear-gradient(135deg, var(--dc-danger), var(--dc-accent-alt));
 	}
 
 	.journal-sheet.final.won {
-		--aug-border-bg: linear-gradient(135deg, #ffe400, #00ff64);
+		--aug-border-bg: linear-gradient(135deg, var(--dc-accent), var(--dc-success));
 	}
 
 	/* Header */
@@ -460,7 +463,7 @@
 		gap: var(--dc-space-xs) var(--dc-space-md);
 		margin-bottom: var(--dc-space-md);
 		padding-bottom: var(--dc-space-md);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		border-bottom: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 	}
 
 	.sheet-heading {
@@ -472,14 +475,11 @@
 	.sheet-label,
 	.section-label {
 		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		line-height: 1.4;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 		text-shadow: none;
-		color: rgba(255, 255, 255, 0.72);
+		color: var(--dc-text-muted);
 	}
 
 	.sheet-label {
@@ -489,22 +489,19 @@
 	/* Display face only at 28px and up */
 	.sheet-title {
 		margin: 0;
-		font-family: var(--dc-font-title);
-		font-size: 2rem;
-		font-weight: normal;
-		line-height: 1.1;
-		letter-spacing: 0.04em;
+		font: var(--dc-type-heading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		text-transform: var(--dc-type-heading-case);
 		white-space: nowrap;
-		color: var(--dc-accent);
+		color: var(--dc-text-title);
 	}
 
 	.status-line {
 		margin: 0;
-		font-family: var(--dcg-font-mono);
+		font: var(--dcg-type-mono);
 		font-variant-numeric: tabular-nums;
-		font-size: 0.875rem;
 		letter-spacing: 0.05em;
-		color: rgba(255, 255, 255, 0.8);
+		color: var(--dc-text-body);
 	}
 
 	/* One clause of the status line, kept whole: the ' ·' ends a line, never starts one */
@@ -534,7 +531,7 @@
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: rgba(255, 255, 255, 0.82);
+		color: var(--dc-text-body);
 		background: transparent;
 		border: none;
 		cursor: pointer;
@@ -552,11 +549,6 @@
 		background: rgba(0, 255, 255, 0.12);
 	}
 
-	.view-tab:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: -2px;
-	}
-
 	/* What happened this round: every card of the round, with no scroller of its own (owner
 	   decision). A typical round (up to 6 cards) fits; past that the list scrolls. */
 	.round-log {
@@ -572,7 +564,7 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border: 1px solid rgba(255, 255, 255, 0.12);
+		border: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 		background: rgba(255, 255, 255, 0.03);
 	}
 
@@ -616,7 +608,7 @@
 		padding: var(--dc-space-sm) var(--dc-space-md);
 		font-size: 1rem;
 		line-height: 1.45;
-		color: rgba(255, 255, 255, 0.92);
+		color: var(--dc-text-strong);
 		border-left: 3px solid var(--round-accent, rgba(255, 255, 255, 0.3));
 	}
 
@@ -643,9 +635,9 @@
 	.round-card {
 		flex: none;
 		min-width: 2.5rem;
-		font-family: var(--dcg-font-mono);
+		font: var(--dcg-type-mono);
 		font-variant-numeric: tabular-nums;
-		color: var(--round-accent, rgba(255, 255, 255, 0.7));
+		color: var(--round-accent, var(--dc-text-body));
 	}
 
 	/* The final log's timeline: the whole run, scrolling inside its pane. On phones it is the
@@ -790,24 +782,22 @@
 		font-size: 1.25rem;
 		font-style: italic;
 		line-height: 1.7;
-		color: rgba(255, 255, 255, 0.95);
+		color: var(--dc-text-strong);
 		border-left: 3px solid var(--dc-link);
 		text-align: left;
 	}
 
 	.epitaph blockquote.empty {
-		color: rgba(255, 255, 255, 0.75);
+		color: var(--dc-text-body);
 	}
 
 	.epitaph-by {
 		margin: 0;
 		padding-left: var(--dc-space-lg);
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: rgba(255, 255, 255, 0.72);
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
+		color: var(--dc-text-muted);
 	}
 
 	/* Footer: the rule (and the auto-journal countdown) across the sheet, then one row with the
@@ -816,7 +806,7 @@
 		grid-area: timer;
 		margin-top: var(--dc-space-md);
 		padding-top: var(--dc-space-md);
-		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		border-top: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 	}
 
 	.timer-slot:has(:global(.auto-journal-timer)) {
@@ -871,47 +861,13 @@
 		stroke-linejoin: round;
 	}
 
-	/* The ending's actions: one primary, two quiet text buttons */
+	/* The ending's actions: one primary, two secondary */
 	.final-actions {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: var(--dc-space-sm);
 		width: 100%;
-	}
-
-	.text-actions {
-		display: flex;
-		justify-content: center;
-		gap: var(--dc-space-lg);
-	}
-
-	.text-action {
-		min-height: var(--dc-target-min);
-		padding: 0 var(--dc-space-md);
-		font-family: var(--dc-font-body);
-		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: rgba(255, 255, 255, 0.82);
-		background: none;
-		border: none;
-		cursor: pointer;
-		text-decoration: underline;
-		text-decoration-color: rgba(255, 255, 255, 0.3);
-		text-underline-offset: 0.3em;
-	}
-
-	.text-action:hover,
-	.text-action:focus-visible {
-		color: var(--dc-link);
-		text-decoration-color: currentColor;
-	}
-
-	.text-action:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -992,10 +948,6 @@
 			padding-bottom: var(--dc-space-sm);
 		}
 
-		.sheet-title {
-			font-size: 1.75rem;
-		}
-
 		textarea {
 			font-size: 1rem;
 			padding: var(--dc-space-md);
@@ -1011,17 +963,15 @@
 			padding-top: var(--dc-space-sm);
 		}
 
+		/* The button row fills the slot on a phone (it stacks and fills there) */
 		.save-slot {
-			justify-content: center;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: center;
 		}
 
-		/* The record button fills the slot on a phone */
-		.save-slot {
-			--dc-button-padding-inline: var(--dc-space-sm);
-		}
-
-		.save-slot :global([data-dc='button']) {
-			flex: 1;
+		.saved-beat {
+			justify-self: center;
 		}
 	}
 
@@ -1034,10 +984,6 @@
 		.sheet-header {
 			margin-bottom: var(--dc-space-sm);
 			padding-bottom: var(--dc-space-xs);
-		}
-
-		.sheet-title {
-			font-size: 1.75rem;
 		}
 
 		/* Landscape phones: the list rows tighten; every column keeps its 12px label, so the
@@ -1142,10 +1088,6 @@
 			forced-color-adjust: none;
 			background: Highlight;
 			color: HighlightText;
-		}
-
-		.view-tab[aria-pressed='true']:focus-visible {
-			outline-color: HighlightText;
 		}
 	}
 </style>

@@ -57,8 +57,8 @@
 		"!dist/**/*.spec.*"
 	],
 	"peerDependencies": {
-		"svelte": "^5.57.1",
-		"@sveltejs/kit": "^3.0.0"
+		"@sveltejs/kit": "^3.0.0",
+		"svelte": "^5.57.1"
 	},
 	"devDependencies": {
 		"@auth/core": "^0.41.3",
@@ -92,7 +92,7 @@
 	"type": "module",
 	"dependencies": {
 		"@3d-dice/dice-box-threejs": "^0.0.12",
-		"@dimm-city/ui": "github:dimm-city/ui#d036b8bb00fcfccbe70547ed0e4c21c5f7f9910b",
+		"@dimm-city/ui": "github:dimm-city/ui#0cf6c26d5eda673d0c1392860817b0e7027f96b2",
 		"dompurify": "^3.4.17",
 		"idb": "^8.0.3",
 		"marked": "^17.0.0"

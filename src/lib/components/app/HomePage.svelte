@@ -26,6 +26,7 @@
 	import HomeHeader from '#lib/components/home/HomeHeader.svelte';
 	import HomeGameCard from '#lib/components/home/HomeGameCard.svelte';
 	import FirstRunPanel from '#lib/components/home/FirstRunPanel.svelte';
+	import { Grid } from '@dimm-city/ui';
 	import { Toast } from '@dimm-city/ui/game';
 	import {
 		hasSeenInstructions,
@@ -551,12 +552,10 @@
 			<div class="games" data-testid="game-selector">
 				<!-- Takes focus (not by Tab) when the control that had it is gone -->
 				<h2 class="sr-only" tabindex="-1" bind:this={gamesHeading}>Games</h2>
-				<div class="game-cards-grid">
+				<Grid columns={2} roomy>
 					{#each shownGames as game (gameSlug(game))}
-						<!-- Each game keeps its own look (by its place in the list by title) when it moves up -->
 						<HomeGameCard
 							{game}
-							index={allGames.indexOf(game)}
 							save={gameSaveData[gameSlug(game)] ?? null}
 							latest={gameSlug(game) === latestSaveSlug}
 							onplay={handlePlay}
@@ -579,7 +578,7 @@
 							</p>
 						{/if}
 					{/each}
-				</div>
+				</Grid>
 			</div>
 		</div>
 	</section>
@@ -641,18 +640,15 @@
 			max(var(--dc-space-md), env(safe-area-inset-left, 0px));
 	}
 
-	/* The one-line pitch: Inter (a sentence, under 28px, so not the display face) */
+	/* The one-line pitch: the lead role (a sentence, so not the display face) */
 	.home-pitch {
 		margin: 0 0 clamp(var(--dc-space-lg), 4vw, var(--dc-space-2xl));
-		font-family: var(--dc-font-body);
-		font-size: 1.5rem;
-		font-weight: 400;
-		line-height: 1.35;
+		font: var(--dc-type-lead);
 		letter-spacing: 0;
 		text-transform: none;
 		text-shadow: none;
 		text-wrap: balance;
-		color: #e2e9f2;
+		color: var(--dc-text-body);
 	}
 
 	.pitch-sentence {
@@ -666,25 +662,6 @@
 		.pitch-sentence {
 			max-width: 100%;
 			white-space: normal;
-		}
-	}
-
-	@media (max-width: 600px) {
-		.home-pitch {
-			font-size: 1.25rem;
-		}
-	}
-
-	/* 2-up; equal heights per row come from the grid's stretch */
-	.game-cards-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: clamp(var(--dc-space-md), 3vw, var(--dc-space-xl));
-	}
-
-	@media (max-width: 640px) {
-		.game-cards-grid {
-			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 

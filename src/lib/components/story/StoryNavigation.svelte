@@ -1,4 +1,7 @@
 <script>
+	import { Button } from '@dimm-city/ui';
+	import { on } from 'svelte/events';
+
 	/**
 	 * StoryNavigation - Previous / Next for story mode, pinned to the bottom of the reader
 	 *
@@ -19,35 +22,31 @@
 </script>
 
 <nav class="story-navigation" aria-label="Rounds">
-	<button
-		type="button"
-		class="nav-button"
-		onclick={onPrevious}
-		disabled={!canGoPrevious}
-		aria-label="Previous round"
-	>
-		<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 16l-6-6 6-6" /></svg>
-		<span class="nav-label">Previous</span>
-	</button>
+	<div class="nav-start">
+		<Button
+			variant="secondary"
+			back
+			hint="←"
+			disabled={!canGoPrevious}
+			aria-label="Previous round"
+			{@attach (button) => on(button, 'click', onPrevious)}>Previous</Button
+		>
+	</div>
 
 	<p class="round-indicator" role="status" aria-live="polite">
 		Round <strong>{currentRound + 1}</strong> of {totalRounds}
 	</p>
 
-	<button
-		type="button"
-		class="nav-button"
-		onclick={onNext}
-		disabled={!canGoNext}
-		aria-label="Next round"
-	>
-		<span class="nav-label">Next</span>
-		<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" /></svg>
-	</button>
+	<div class="nav-end">
+		<Button
+			hint="→"
+			disabled={!canGoNext}
+			aria-label="Next round"
+			{@attach (button) => on(button, 'click', onNext)}>Next</Button
+		>
+	</div>
 
-	<p class="keyboard-hints" aria-hidden="true">
-		<kbd>←</kbd><kbd>→</kbd> turn the page · <kbd>Esc</kbd> back to the library
-	</p>
+	<p class="keyboard-hints" aria-hidden="true">Esc back to the library</p>
 </nav>
 
 <style>
@@ -58,69 +57,31 @@
 		display: grid;
 		grid-template-columns: 1fr auto 1fr;
 		align-items: center;
-		gap: 8px 16px;
+		gap: var(--dc-space-sm) var(--dc-space-md);
 		/* Full-width bar; its controls line up with the 640px reading column */
-		padding: 12px max(16px, calc((100% - 640px) / 2), env(safe-area-inset-right, 0px))
-			max(12px, env(safe-area-inset-bottom, 0px))
-			max(16px, calc((100% - 640px) / 2), env(safe-area-inset-left, 0px));
+		padding: var(--dc-space-sm)
+			max(var(--dc-space-md), calc((100% - 640px) / 2), env(safe-area-inset-right, 0px))
+			max(var(--dc-space-sm), env(safe-area-inset-bottom, 0px))
+			max(var(--dc-space-md), calc((100% - 640px) / 2), env(safe-area-inset-left, 0px));
 		background: rgba(8, 12, 18, 0.92);
-		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		border-top: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
 		font-family: var(--dc-font-body);
 	}
 
-	.nav-button {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 44px;
-		padding: 0 16px;
-		background: transparent;
-		border: 1px solid rgba(0, 255, 255, 0.6);
-		border-radius: 4px;
-		color: #fff;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		cursor: pointer;
-		transition:
-			background-color 150ms ease-out,
-			opacity 150ms ease-out;
-	}
-
-	.nav-button:first-child {
+	.nav-start {
 		justify-self: start;
 	}
 
-	.nav-button:nth-child(3) {
+	.nav-end {
 		justify-self: end;
-	}
-
-	.nav-button svg {
-		flex-shrink: 0;
-		width: 18px;
-		height: 18px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2.25;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.nav-button:hover:not(:disabled) {
-		background: rgba(0, 255, 255, 0.14);
-	}
-
-	.nav-button:disabled {
-		opacity: 0.35;
-		cursor: default;
 	}
 
 	.round-indicator {
 		margin: 0;
 		font-size: 0.875rem;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 	}
@@ -128,7 +89,7 @@
 	.round-indicator strong {
 		font-size: 1.125rem;
 		font-weight: 600;
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	.keyboard-hints {
@@ -136,52 +97,36 @@
 		justify-self: center;
 		margin: 0;
 		font-size: 0.75rem;
-		color: #8396ab;
+		color: var(--dc-text-muted);
 	}
 
-	kbd {
-		display: inline-block;
-		min-width: 1.6em;
-		margin-right: 2px;
-		padding: 0 4px;
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		border-radius: 3px;
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		text-align: center;
-		color: #d5dfeb;
-	}
-
-	/* Touch screens: no keyboard hints; icon-only buttons on narrow phones */
+	/* Touch screens and phones: no keyboard hints */
 	@media (hover: none), (max-width: 768px) {
 		.keyboard-hints {
 			display: none;
 		}
 	}
 
-	/* Landscape phones: a slimmer bar; the buttons keep their 44px */
+	/* Narrow phones: the round count takes a row of its own above the two buttons, which
+	   trim their side padding so both fit one row at 320px */
+	@media (max-width: 30rem) {
+		.story-navigation {
+			grid-template-columns: 1fr 1fr;
+			--dc-button-padding-inline: var(--dc-space-sm);
+		}
+
+		.round-indicator {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			justify-self: center;
+		}
+	}
+
+	/* Landscape phones: a slimmer bar */
 	@media (max-height: 500px) {
 		.story-navigation {
-			padding-top: 8px;
-			padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
-		}
-	}
-
-	@media (max-width: 360px) {
-		.nav-label {
-			display: none;
-		}
-
-		.nav-button {
-			width: 48px;
-			justify-content: center;
-			padding: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.nav-button {
-			transition: none;
+			padding-top: var(--dc-space-sm);
+			padding-bottom: max(var(--dc-space-sm), env(safe-area-inset-bottom, 0px));
 		}
 	}
 </style>

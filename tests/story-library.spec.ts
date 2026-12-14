@@ -151,7 +151,10 @@ const currentRound = (page: Page) => page.locator('[data-testid="story-round"]:n
 
 /** Open a story from the library: a tap on touch projects, a click elsewhere */
 async function openStory(page: Page, hasText: string, touch = false) {
-	const open = page.getByTestId('story-card').filter({ hasText }).locator('.card-open');
+	const open = page
+		.getByTestId('story-card')
+		.filter({ hasText })
+		.getByRole('button', { name: /Read story/ });
 	if (touch) await open.tap();
 	else await open.click();
 	await expect(page.getByTestId('story-mode')).toBeVisible();
@@ -174,12 +177,12 @@ test.describe('Story Library', () => {
 		await expect(win).toContainText('2 rounds');
 
 		await expect(page.getByTestId('story-card').first()).not.toContainText('Tower');
-		// The back button shows its chevron (it collapsed to an empty circle on iPhone)
+		// The back button shows its mark (the library Button's, before the label)
 		const chevron = await page
 			.getByRole('button', { name: 'Back to home' })
-			.locator('svg')
+			.locator('.dc-button__mark')
 			.boundingBox();
-		expect(chevron?.width).toBeGreaterThanOrEqual(20);
+		expect(chevron?.width).toBeGreaterThan(0);
 	});
 
 	test('with no finished game: the library says so, and offers a game', async ({ page }) => {

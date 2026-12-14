@@ -12,6 +12,8 @@
  -->
 
 <script>
+	import { Button, ButtonRow } from '@dimm-city/ui';
+	import { on } from 'svelte/events';
 	import '../../settings-rows.css';
 	import {
 		getAudioSettings,
@@ -308,19 +310,19 @@
 						>
 					</div>
 				</div>
-				<div class="add-service-actions">
-					<button data-dc-focus type="button" class="cm-btn" onclick={() => (adding = false)}
-						>Cancel</button
+				<ButtonRow>
+					<Button
+						variant="secondary"
+						{@attach (button) => on(button, 'click', () => (adding = false))}>Cancel</Button
 					>
-					<button
-						data-dc-focus
+					<Button
+						variant="secondary"
 						type="submit"
-						class="cm-btn"
 						disabled={!newKey.trim() || switchingTo !== null}
 					>
 						Save and use
-					</button>
-				</div>
+					</Button>
+				</ButtonRow>
 			</form>
 		{:else}
 			<button data-dc-focus type="button" class="add-service-link" onclick={openAddService}>
@@ -435,17 +437,5 @@
 
 	.add-service .cm-help {
 		margin-bottom: 4px;
-	}
-
-	.add-service-actions {
-		display: flex;
-		justify-content: flex-end;
-		gap: 8px;
-		margin-top: 8px;
-	}
-
-	.add-service-actions button:disabled {
-		opacity: 0.45;
-		cursor: not-allowed;
 	}
 </style>

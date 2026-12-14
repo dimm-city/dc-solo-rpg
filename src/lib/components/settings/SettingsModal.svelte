@@ -158,7 +158,7 @@
 
 	<details class="settings-advanced">
 		<summary data-dc-focus>
-			<span class="advanced-title">Advanced</span>
+			<span class="cm-section-title">Advanced</span>
 			<span class="advanced-desc">Voice, read-aloud details, auto-play timing</span>
 		</summary>
 		<AudioSettings />
@@ -175,7 +175,7 @@
 	.segmented {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		border: 1px solid #6a87a3;
+		border: 1px solid var(--dc-text-muted);
 		border-radius: 4px;
 	}
 
@@ -199,16 +199,14 @@
 		margin: 0;
 		white-space: nowrap;
 		font: var(--dc-type-label);
-		font-size: 0.75rem;
 		letter-spacing: var(--dc-type-label-tracking);
-		line-height: 1.2;
 		text-align: center;
 		text-transform: uppercase;
-		color: #d5dfeb;
+		color: var(--dc-text-body);
 		cursor: pointer;
 		transition:
-			background-color 120ms ease-out,
-			color 120ms ease-out;
+			background-color var(--dc-dur-state) ease-out,
+			color var(--dc-dur-state) ease-out;
 	}
 
 	/* Narrow: the brand's label tracking leaves no room for one line, so a label takes two */
@@ -219,7 +217,7 @@
 	}
 
 	.segment + .segment {
-		border-left: 1px solid #6a87a3;
+		border-left: 1px solid var(--dc-text-muted);
 	}
 
 	.segment input {
@@ -231,18 +229,18 @@
 	}
 
 	.segment:hover {
-		background: rgba(0, 255, 255, 0.08);
+		background: color-mix(in srgb, var(--dc-link) 8%, transparent);
 	}
 
 	.segment.selected {
 		background: var(--dc-link);
-		color: #04121a;
+		color: var(--dc-text-on-accent);
 	}
 
 	/* Advanced: one disclosure for every finer control */
 	.settings-advanced {
-		margin-top: 24px;
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
+		margin-top: var(--dc-space-lg);
+		border-top: 1px solid var(--dcg-dialog-divider);
 	}
 
 	.settings-advanced > summary {
@@ -268,25 +266,16 @@
 		border-right: 2px solid var(--dc-link);
 		border-bottom: 2px solid var(--dc-link);
 		transform: rotate(-45deg);
-		transition: transform 120ms ease-out;
+		transition: transform var(--dc-dur-state) ease-out;
 	}
 
 	.settings-advanced[open] > summary::before {
 		transform: rotate(45deg);
 	}
 
-	/* A section heading, like .cm-section-title */
-	.advanced-title {
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		line-height: 1.25;
-		color: var(--dc-link);
-	}
-
 	.advanced-desc {
 		font-size: 0.875rem;
-		color: #b8c5d6;
+		color: var(--dc-text-body);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,9 @@
 
 	import SortControls from './browse/SortControls.svelte';
 	import GameCard from './browse/GameCard.svelte';
-	import { ConfirmDialog } from '@dimm-city/ui/game';
+	import { Button, Grid } from '@dimm-city/ui';
+	import { ConfirmDialog, Loading } from '@dimm-city/ui/game';
+	import { on } from 'svelte/events';
 	import { useSavedGames } from '#lib/composables/useSavedGames.svelte.js';
 	import { getStoryOutcome } from '#lib/utils/storyOutcome.js';
 	import { fade, fly } from 'svelte/transition';
@@ -51,11 +53,9 @@
 	out:fade={{ duration: duration(ANIMATION_DURATION.STATE) }}
 >
 	<header class="browse-header">
-		<button class="back-button" onclick={onBack} aria-label="Back to home">
-			<svg viewBox="0 0 24 24" aria-hidden="true">
-				<path d="M15 19l-7-7 7-7" />
-			</svg>
-		</button>
+		<Button variant="secondary" back {@attach (button) => on(button, 'click', onBack)}
+			>Back to home</Button
+		>
 
 		<div class="title-section">
 			<h1 class="page-title">Story Library</h1>
@@ -72,13 +72,15 @@
 	<div class="browse-content">
 		{#if saves.isLoading}
 			<div class="loading-state" in:fade={{ duration: duration(ANIMATION_DURATION.NORMAL) }}>
-				<div class="loading-spinner"></div>
-				<p>Loading your stories…</p>
+				<Loading label="Loading your stories…" />
 			</div>
 		{:else if saves.error}
 			<div class="error-state" in:fade={{ duration: duration(ANIMATION_DURATION.NORMAL) }}>
 				<p class="error-message">{saves.error}</p>
-				<button class="text-button" onclick={saves.loadCompletedGames}>Try again</button>
+				<Button
+					variant="secondary"
+					{@attach (button) => on(button, 'click', saves.loadCompletedGames)}>Try again</Button
+				>
 			</div>
 		{:else if saves.sortedGames.length === 0}
 			<div class="empty-state" in:fade={{ duration: duration(ANIMATION_DURATION.NORMAL) }}>
@@ -89,15 +91,21 @@
 				{#if saves.completedGames.length === 0}
 					<h2>No stories yet</h2>
 					<p>Finish a game, win or lose, and its story is kept here to read again.</p>
-					<button class="text-button" onclick={onBack}>Choose a game</button>
+					<Button variant="secondary" {@attach (button) => on(button, 'click', onBack)}
+						>Choose a game</Button
+					>
 				{:else}
 					<h2>Nothing to show</h2>
 					<p>No stories match this filter.</p>
-					<button class="text-button" onclick={() => (saves.sortBy = 'recent')}>Show all</button>
+					<Button
+						variant="secondary"
+						{@attach (button) => on(button, 'click', () => (saves.sortBy = 'recent'))}
+						>Show all</Button
+					>
 				{/if}
 			</div>
 		{:else}
-			<ul class="games-grid">
+			<Grid>
 				{#each saves.sortedGames as game, index (game.id)}
 					<GameCard
 						{game}
@@ -107,7 +115,7 @@
 						formatDate={saves.formatDate}
 					/>
 				{/each}
-			</ul>
+			</Grid>
 		{/if}
 	</div>
 </div>
@@ -134,9 +142,9 @@
 		   (visual-layout-s-08) */
 		background: linear-gradient(
 			180deg,
-			rgba(10, 10, 10, 0.85),
-			rgba(26, 26, 26, 0.85),
-			rgba(10, 10, 10, 0.85)
+			color-mix(in srgb, var(--dc-surface-page) 85%, transparent),
+			color-mix(in srgb, var(--dc-surface-raised) 85%, transparent),
+			color-mix(in srgb, var(--dc-surface-page) 85%, transparent)
 		);
 		padding: var(--dc-space-xl) var(--dc-space-xl) var(--dc-space-2xl);
 		gap: var(--dc-space-lg);
@@ -154,59 +162,25 @@
 		margin: 0 auto;
 	}
 
-	.back-button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 48px;
-		height: 48px;
-		min-height: 48px;
-		/* No padding: the global phone button padding squeezed the chevron to nothing (SM-04) */
-		padding: 0;
-		background: rgba(138, 43, 226, 0.2);
-		border: 1px solid rgba(217, 70, 239, 0.6);
-		border-radius: 50%;
-		color: #f3d9fb;
-		cursor: pointer;
-		transition:
-			background-color 150ms ease-out,
-			border-color 150ms ease-out;
-	}
-
-	.back-button svg {
-		flex-shrink: 0;
-		width: 24px;
-		height: 24px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 2.25;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.back-button:hover {
-		background: rgba(138, 43, 226, 0.35);
-		border-color: var(--dc-accent-alt);
-	}
-
 	.title-section {
 		min-width: 0;
 	}
 
 	.page-title {
 		margin: 0;
-		font-family: var(--dc-font-title);
-		font-size: clamp(1.75rem, 6vw, 2.5rem);
-		font-weight: 400;
-		line-height: 1.15;
-		color: var(--dc-accent-alt);
+		font: var(--dc-type-title);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-transform: var(--dc-type-heading-case);
+		text-shadow: none;
+		color: var(--dc-text-title);
 		overflow-wrap: break-word;
 	}
 
 	.subtitle {
 		margin: var(--dc-space-xs) 0 0;
-		font-size: 1rem;
-		color: #b8c5d6;
+		font: var(--dc-type-body);
+		color: var(--dc-text-body);
 	}
 
 	.notice {
@@ -214,8 +188,8 @@
 		max-width: 1200px;
 		margin: 0 auto;
 		min-height: 0;
-		font-size: 0.875rem;
-		color: #b8c5d6;
+		font: var(--dc-type-small);
+		color: var(--dc-text-body);
 	}
 
 	.notice:empty {
@@ -244,29 +218,12 @@
 		text-align: center;
 	}
 
-	.loading-spinner {
-		width: 48px;
-		height: 48px;
-		border: 3px solid rgba(255, 255, 255, 0.1);
-		border-top-color: var(--dc-accent-alt);
-		border-radius: 50%;
-		animation: spin 1s linear infinite;
-	}
-
-	@keyframes spin {
-		to {
-			transform: rotate(360deg);
-		}
-	}
-
-	.loading-state p,
 	.error-message,
 	.empty-state p {
 		max-width: 420px;
 		margin: 0;
-		font-size: 1rem;
-		line-height: 1.5;
-		color: #b8c5d6;
+		font: var(--dc-type-body);
+		color: var(--dc-text-body);
 	}
 
 	.empty-icon {
@@ -279,44 +236,14 @@
 		stroke-linejoin: round;
 	}
 
-	/* Below 28px the display face is hard to read: Inter for small headings (MN-07) */
 	.empty-state h2 {
 		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 1.25rem;
-		font-weight: 600;
-		letter-spacing: 0.02em;
-		text-transform: none;
+		font: var(--dc-type-subheading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-transform: var(--dc-type-heading-case);
 		text-shadow: none;
-		color: #fff;
-	}
-
-	.text-button {
-		min-height: 44px;
-		margin-top: var(--dc-space-sm);
-		padding: 8px 20px;
-		background: transparent;
-		border: 1px solid var(--dc-link);
-		border-radius: 4px;
-		color: #fff;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		cursor: pointer;
-		transition: background-color 150ms ease-out;
-	}
-
-	.text-button:hover {
-		background: rgba(0, 255, 255, 0.14);
-	}
-
-	.games-grid {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-		gap: var(--dc-space-lg);
+		color: var(--dc-text-heading);
 	}
 
 	@media (max-width: 640px) {
@@ -325,33 +252,15 @@
 			gap: var(--dc-space-md);
 		}
 
-		/* Back and the sort control share the top row; the title gets the full width */
+		/* One column: the back button, the title, then the sort control (the plate Button is
+		   too wide to share a row with it) */
 		.browse-header {
-			grid-template-columns: auto minmax(0, 1fr);
-		}
-
-		.browse-header :global(.sort-controls) {
-			grid-area: 1 / 2;
-			justify-self: end;
-		}
-
-		.title-section {
-			grid-area: 2 / 1 / 3 / 3;
-		}
-
-		.back-button {
-			width: 44px;
-			height: 44px;
-			min-height: 44px;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
 		}
 
 		.subtitle {
 			font-size: 0.875rem;
-		}
-
-		.games-grid {
-			grid-template-columns: 1fr;
-			gap: var(--dc-space-md);
 		}
 	}
 
@@ -381,14 +290,6 @@
 			display: contents;
 		}
 
-		.back-button {
-			grid-area: 1 / 1;
-			width: 44px;
-			height: 44px;
-			min-height: 44px;
-			margin-block: calc(-1 * var(--overhang));
-		}
-
 		.page-title {
 			grid-area: 1 / 2 / 2 / 4;
 			font-size: 1.75rem;
@@ -408,17 +309,6 @@
 		.browse-header :global(.sort-controls) {
 			grid-area: 2 / 3;
 			justify-self: end;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.back-button,
-		.text-button {
-			transition: none;
-		}
-
-		.loading-spinner {
-			animation: none;
 		}
 	}
 </style>

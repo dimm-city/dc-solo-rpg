@@ -3,7 +3,7 @@
 	 * StepAction - The one primary button of a round step, always in the same slot
 	 *
 	 * GameScreen mounts it once, outside the per-screen {#key} block: moving to the next
-	 * step changes only its label (a 120ms crossfade), so the button never blinks out.
+	 * step changes only its label (the library Button's `crossfade`), so the button never blinks out.
 	 *
 	 * The button is one fixed frame (the library Button's, 44px at the least, 46px with a one-line label) with a one-line verb label (DP-1-05). Its text and its
 	 * accessible name are the label alone.
@@ -24,10 +24,8 @@
 	 * @component
 	 */
 
-	import { fade } from 'svelte/transition';
 	import { on } from 'svelte/events';
 	import { Button, ButtonRow } from '@dimm-city/ui';
-	import { ANIMATION_DURATION } from '../../constants/animations.js';
 
 	let {
 		text,
@@ -44,48 +42,13 @@
 		id = undefined
 	} = $props();
 
-	/** The label swap: a 120ms state change (shorter than FAST), or instant under reduced motion */
-	const LABEL_SWAP_MS = Math.min(120, ANIMATION_DURATION.FAST);
 	const reduceMotion =
 		typeof window !== 'undefined' &&
 		window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
-	const swap = { duration: reduceMotion ? 0 : LABEL_SWAP_MS };
 
 	/** The shown label: a trailing number stays with its word ("Begin round 1"); the
 	 *  aria-label keeps the plain text */
 	const shownText = $derived(text?.replace(/ (\d+)$/, '\u00a0$1'));
-
-	// During the swap the face keeps the height it had, so a shorter new label (with large text,
-	// fewer lines) never
-	// cuts off the outgoing one; it settles once the swap is over. The outgoing label also stays
-	// where it was: lifted out of the line, it would centre without the mark and move sideways
-	let actionEl = $state();
-	let heldText;
-	let heldCentre;
-	const releaseHeight = () =>
-		actionEl?.querySelector('.dc-button__face')?.style.removeProperty('min-height');
-	const centreOf = (el) => {
-		const r = el.getBoundingClientRect();
-		return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
-	};
-	$effect.pre(() => {
-		const next = text;
-		const face = actionEl?.querySelector('.dc-button__face');
-		const changedText = heldText !== undefined && next !== heldText;
-		heldText = next;
-		if (!face || !changedText || !swap.duration) return;
-		face.style.minHeight = `${face.offsetHeight}px`;
-		const main = actionEl.querySelector('.label:not([inert]) .label-main');
-		heldCentre = main ? centreOf(main) : undefined;
-	});
-	/** @param {Event} event the outgoing label's outrostart (it is inert, lifted out of the line) */
-	const holdPlace = (event) => {
-		const label = /** @type {HTMLElement} */ (event.currentTarget);
-		const main = label.querySelector('.label-main');
-		if (!heldCentre || !main) return;
-		const now = centreOf(main);
-		label.style.translate = `${heldCentre.x - now.x}px ${heldCentre.y - now.y}px`;
-	};
 
 	/** A plain space before the mark (Svelte would trim one written in the markup) */
 	const BREAK_SPACE = ' ';
@@ -122,7 +85,7 @@
 	});
 </script>
 
-<div class="step-action" class:changed {id} bind:this={actionEl}>
+<div class="step-action" class:changed {id}>
 	<!-- The modifier the roll will use: always a line, so it appearing moves nothing -->
 	<p
 		class="step-hint {hintKind ?? ''}"
@@ -145,24 +108,13 @@
 			{disabled}
 			{busy}
 			hint="Space"
+			crossfade={text}
 			aria-label={text}
 			aria-describedby={hint ? HINT_ID : undefined}
 			data-testid={testid}
 			{@attach (button) => on(button, 'click', (event) => onclick?.(event))}
 		>
-			<span class="label-stack" aria-hidden="true">
-				{#key text}
-					<span
-						class="label"
-						in:fade={swap}
-						out:fade={swap}
-						onoutrostart={holdPlace}
-						onoutroend={releaseHeight}
-					>
-						<span class="label-main">{shownText}</span>
-					</span>
-				{/key}
-			</span><span class="sp-break">{BREAK_SPACE}</span><span class="sp-glue">&nbsp;</span
+			{shownText}<span class="sp-break">{BREAK_SPACE}</span><span class="sp-glue">&nbsp;</span
 			>{#if advancing}
 				<span
 					class="advance-line"
@@ -244,35 +196,11 @@
 		height: calc(12em / 14);
 	}
 
-	/* The label is inline text, so with large text it wraps with the shared Button's mark and
-	   the » never takes a line of its own. During the swap the outgoing label (Svelte marks it
-	   inert) lies over the new one, so the crossfade has no layout jump */
-	.label-stack {
-		display: inline;
-	}
-
-	.label {
-		display: inline;
-	}
-
 	/* The space before the mark: one the line may break at, so the button keeps its row's width
 	   at the default size; under 15rem (large text) a no-break space, so the » never takes a
 	   line of its own (see the 15rem block) */
 	.sp-glue {
 		display: none;
-	}
-
-	/* Global: Svelte sets inert at run time, so the compiler would drop a scoped selector */
-	.label-stack > :global([inert]) {
-		position: absolute;
-		/* The whole face (its plate is the positioning box): the outgoing label keeps its own
-		   lines, centred where it was, however short the new label is */
-		inset: 0;
-		padding-inline: var(--dc-button-padding-inline);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-wrap: balance;
 	}
 
 	/* Large text on a phone (the row under 15rem, never at the default size: the narrowest row
@@ -364,7 +292,7 @@
 		}
 
 		.step-action {
-			--dc-button-padding-inline: 16px;
+			--dc-button-padding-inline: var(--dc-space-md);
 		}
 	}
 </style>

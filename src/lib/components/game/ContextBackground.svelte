@@ -194,20 +194,20 @@
 
 	.readout-frame {
 		--aug-border-all: var(--dcg-caption-border-width);
-		--aug-border-bg: linear-gradient(135deg, rgba(0, 255, 255, 0.55), rgba(217, 70, 239, 0.55));
+		--aug-border-bg: var(--dcg-caption-border);
 		--aug-tl: var(--dcg-caption-corner);
 		--aug-br: var(--dcg-caption-corner);
 		position: absolute;
 		inset: 0;
 		z-index: -1;
 		display: block;
-		background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(15, 15, 25, 0.85));
+		background: var(--dcg-caption-surface);
 	}
 
 	/* The tabs: small plates on the panel's top and bottom edges, with the frame's corners */
 	.readout-tab {
 		--aug-border-all: 1px;
-		--aug-border-bg: rgba(0, 255, 255, 0.6);
+		--aug-border-bg: color-mix(in srgb, var(--dc-link) 60%, transparent);
 		--aug-tl: 4px;
 		--aug-br: 4px;
 		position: absolute;
@@ -215,7 +215,7 @@
 		z-index: 1;
 		box-sizing: border-box;
 		margin: 0;
-		background: #08080f;
+		background: var(--dc-surface-page);
 		font-family: var(--dc-font-body);
 		font-weight: 600;
 	}
@@ -233,7 +233,7 @@
 		letter-spacing: 0.02em;
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	/* What a card modifier did: centred on the bottom edge, growing downward when it wraps. Its
@@ -303,7 +303,7 @@
 		font-size: var(--title-size);
 		font-weight: 400;
 		line-height: 1.15;
-		letter-spacing: 0.04em;
+		letter-spacing: var(--dc-type-heading-tracking);
 		text-transform: uppercase;
 		text-align: center;
 		color: #19c3c6;
@@ -330,7 +330,7 @@
 		min-height: calc(2 * 1.5 * var(--body-size));
 	}
 
-	/* The stakes: #b8b8c8 on the panel is above 9:1 */
+	/* The stakes */
 	.context-description {
 		max-width: 600px;
 		margin: 0;
@@ -338,7 +338,7 @@
 		font-size: var(--body-size);
 		font-weight: 400;
 		line-height: 1.5;
-		color: #b8b8c8;
+		color: var(--dc-text-body);
 		text-wrap: balance;
 	}
 
@@ -352,7 +352,7 @@
 		font-size: var(--body-size);
 		font-weight: 600;
 		line-height: 1.5;
-		color: #fff;
+		color: var(--dc-text-strong);
 		text-wrap: balance;
 	}
 

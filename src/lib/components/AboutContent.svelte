@@ -74,14 +74,20 @@
 	}
 
 	.about-content .about-lead {
-		font-size: 1.125rem;
-		margin-bottom: 8px;
+		font: var(--dc-type-lead);
+		margin-bottom: var(--dc-space-sm);
 	}
 
 	.about-section {
-		margin-top: 32px;
-		padding-top: 32px;
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
+		margin-top: var(--dc-space-xl);
+		padding-top: var(--dc-space-xl);
+		border-top: 1px solid var(--dcg-dialog-divider);
+	}
+
+	.about-content a {
+		color: var(--dc-link);
+		text-decoration: underline;
+		text-underline-offset: var(--dc-link-underline-offset);
 	}
 
 	/* A section heading in a reading column: the brand's subheading role */
@@ -90,24 +96,17 @@
 		font: var(--dc-type-subheading);
 		letter-spacing: var(--dc-type-heading-tracking);
 		word-spacing: var(--dc-type-heading-word-spacing);
-		text-transform: uppercase;
+		text-transform: var(--dc-type-heading-case);
 		text-shadow: none;
 		color: var(--dc-text-heading);
-	}
-
-	.about-content a {
-		color: var(--dc-link);
-		text-decoration: underline;
-		text-underline-offset: 3px;
 	}
 
 	.about-content .version-info {
 		max-width: none;
 		margin-top: 40px;
-		padding-top: 24px;
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
-		font-family: var(--dcg-font-mono);
-		font-size: 0.875rem;
-		color: #aebbcc;
+		padding-top: var(--dc-space-lg);
+		border-top: 1px solid var(--dcg-dialog-divider);
+		font: var(--dcg-type-mono);
+		color: var(--dc-text-muted);
 	}
 </style>

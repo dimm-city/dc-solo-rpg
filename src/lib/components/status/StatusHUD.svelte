@@ -1,424 +1,278 @@
 <script>
 	/**
-	 * StatusHUD - The game status in one row, at every width, mirrored around the middle:
+	 * StatusHUD - The game status in one row: Stability, Kings, Roll, Cards, Aces, Tokens.
 	 *
-	 *   Stability n/20 + bar | Kings n/4 + skulls | Roll | Cards + bar | Aces n/4 + suits | Tokens n/N + bar
+	 * The library's Hud and HudCell draw it (the frame, the LED numbers, the tones, the mark and
+	 * the hidden word for a tone). This file only works out each cell's value and tone from the
+	 * game state, and gives the cells that count marks (skulls, suits, the roll modifiers) their
+	 * own foot. The row stays mounted for the whole game, under the card and journal overlays.
 	 *
-	 * The outer pair are meters (a number over its bar), the next pair count four icons, and
-	 * the dice and the deck sit in the middle. One centred row, at most 960px wide and 64px
-	 * tall (52px on landscape phones). Each cell owns its feedback: the Stability tiers and
-	 * damage flash, the King ignite and its escalating pulse, an Ace lighting its suit, the
-	 * Salvation unlock. The row stays mounted for the whole game, under the card and journal
-	 * overlays too, so no cell misses the change it reacts to.
-	 *
-	 * Every number is on the seven-segment face (DP-1-01): the lit digits over faint unlit
-	 * "8"s, a mono slash and the max, all on one baseline. Every tile has tiers (DP-1-02, see
-	 * hudTiers.js): as its value moves into a new one, a tint layer behind the tile and the
-	 * value, label and bar colours ease to the tier's colours. Tiers change colour only.
-	 *
-	 * The text fits the row at any browser text size (visual-layout-s-01): the labels, values
-	 * and maxes are rem sizes capped by the HUD's own width (cqi; the HUD is a size container),
-	 * so at a larger root font no track's minimum outgrows its share of the half and the Roll
-	 * and Cards tiles never run into each other. The caps sit just above the sizes the default
-	 * root gives on phones (360-600px), so at 16px nothing changes.
+	 * The tones (hudTiers.js): Stability is success (16 and up), warning (5-15) or danger (4 or
+	 * less); Kings turn danger at 3.
 	 *
 	 * @component
 	 */
+	import { Hud, HudCell } from '@dimm-city/ui/game';
 	import { gameState } from '../../stores/gameStore.svelte.js';
-	import StabilityCell from './StabilityCell.svelte';
-	import KingsCell from './KingsCell.svelte';
-	import RollCell from './RollCell.svelte';
-	import CardsCell from './CardsCell.svelte';
-	import AcesCell from './AcesCell.svelte';
-	import TokensCell from './TokensCell.svelte';
+	import { diceState } from '../../stores/diceStore.svelte.js';
+	import { fourthAceWins } from '../../constants/difficulty.js';
+	import skull from '../../assets/skull-color-64.png';
+	import {
+		DECK_SIZE,
+		DEFAULT_STARTING_TOKENS,
+		MAX_STABILITY,
+		acesSpoken,
+		aceSuits,
+		acesSummary,
+		acesTooltip,
+		describeTwoDiceRoll,
+		fourAcesRule,
+		kingsTier,
+		rollModifiers,
+		stabilityTone,
+		tokenMeter,
+		tokensSpoken
+	} from './hudTiers.js';
+
+	// Stability
+	const stability = $derived(gameState.tower);
+
+	// Kings include one on screen but not yet confirmed
+	const kings = $derived(
+		Math.max(0, Math.min(4, gameState.kingsRevealed + (gameState.pendingUpdates.kingsChange || 0)))
+	);
+	const kingsLabel = $derived(gameState.config?.labels?.failureCounters ?? 'Kings');
+
+	// Roll: "--" before the first roll and while a roll is in flight
+	const hasRolled = $derived(gameState.diceRoll > 0);
+	const inFlight = $derived(diceState.isRolling || !!diceState.staticRoll);
+	const showRoll = $derived(hasRolled && !inFlight);
+	const detail = $derived(describeTwoDiceRoll(diceState.lastRoll, gameState.diceRoll));
+	const mods = $derived(rollModifiers(gameState));
+	const rollText = $derived.by(() => {
+		if (inFlight) return 'rolling';
+		if (!hasRolled) return 'none yet';
+		const natural = gameState.diceRoll === 20 || gameState.diceRoll === 1 ? ', natural' : '';
+		return `${gameState.diceRoll}${detail ? `, ${detail}` : ''}${natural}`;
+	});
+	const modText = $derived(
+		mods
+			.filter((mod) => mod.on)
+			.map((mod) => (mod.kind === 'lucid' ? 'Lucid' : 'Surreal'))
+			.join(', ')
+	);
+	const ARROW = {
+		lucid: 'M12 3.25 19.75 11h-4.9v9.75h-5.7V11H4.25z',
+		surreal: 'M12 20.75 4.25 13h4.9V3.25h5.7V13h4.9z'
+	};
+
+	// Cards
+	const cards = $derived(gameState.deck?.length || 0);
+
+	// Aces include one on screen but not yet confirmed
+	const aces = $derived(
+		acesSummary(gameState.acesRevealed + (gameState.pendingUpdates.aceChange || 0))
+	);
+	const suits = $derived(
+		aceSuits({
+			count: aces.count,
+			aceOfHeartsRevealed: gameState.aceOfHeartsRevealed,
+			log: gameState.log
+		})
+	);
+	const acesState = $derived({
+		count: aces.count,
+		heartsAce: gameState.aceOfHeartsRevealed,
+		fourthWins: fourthAceWins(gameState)
+	});
+
+	// Tokens: locked until the Ace of Hearts
+	const unlocked = $derived(gameState.aceOfHeartsRevealed);
+	const tokens = $derived(Math.max(0, gameState.tokens));
+	const start = $derived(gameState.config?.options?.startingTokens || DEFAULT_STARTING_TOKENS);
+	const meter = $derived(tokenMeter(tokens, start));
+	const tokensLabel = $derived(gameState.config?.labels?.successCounters ?? 'Tokens');
+
+	/** The words after the label ("8 of 20, low"), from the full spoken line */
+	const after = (spoken, label) => spoken.slice(label.length + 1);
 </script>
 
-<div
-	class="status-hud"
-	data-augmented-ui="tl-clip br-clip border"
-	data-testid="hud"
-	role="group"
-	aria-label="Game status"
->
-	<!-- Two halves, so the Roll|Cards hairline is always the row's centre, whatever each
-	     label needs (a custom Kings or Tokens label included) -->
-	<div class="hud-half">
-		<StabilityCell />
-		<KingsCell />
-		<RollCell />
-	</div>
-	<div class="hud-half">
-		<CardsCell count={gameState.deck?.length || 0} />
-		<AcesCell />
-		<TokensCell />
-	</div>
+{#snippet skulls()}
+	{#each [0, 1, 2, 3] as i (i)}
+		<img class="skull" class:lit={i < kings} src={skull} alt="" width="16" height="16" />
+	{/each}
+{/snippet}
+
+{#snippet arrows()}
+	{#each mods as mod (mod.kind)}
+		<svg
+			class="mod {mod.kind}"
+			class:on={mod.on}
+			viewBox="0 0 24 24"
+			fill="currentColor"
+			data-testid="roll-{mod.kind}"
+			aria-hidden="true"
+		>
+			<path d={ARROW[mod.kind]} />
+		</svg>
+	{/each}
+{/snippet}
+
+{#snippet suitPips()}
+	{#each suits as pip (pip.suit)}
+		<svg
+			class="pip {pip.suit}"
+			class:lit={pip.lit}
+			data-suit={pip.suit}
+			viewBox="0 0 24 24"
+			fill="currentColor"
+		>
+			{#if pip.suit === 'hearts'}
+				<path
+					d="M12 20.5S3.5 14.6 3.5 9.1C3.5 6.3 5.6 4.25 8.1 4.25c1.75 0 3.1.95 3.9 2.35.8-1.4 2.15-2.35 3.9-2.35 2.5 0 4.6 2.05 4.6 4.85 0 5.5-8.5 11.4-8.5 11.4z"
+				/>
+			{:else if pip.suit === 'spades'}
+				<path
+					d="M12 3c-2.4 3.4-8 6.9-8 11a3.9 3.9 0 0 0 7 2.35L9.8 20.75h4.4L13 16.35A3.9 3.9 0 0 0 20 14c0-4.1-5.6-7.6-8-11z"
+				/>
+			{:else if pip.suit === 'diamonds'}
+				<path d="M12 2.75 19 12l-7 9.25L5 12z" />
+			{:else}
+				<circle cx="12" cy="7.25" r="4.1" />
+				<circle cx="7.1" cy="13.6" r="4.1" />
+				<circle cx="16.9" cy="13.6" r="4.1" />
+				<path d="M12 10.5 14.4 20.75H9.6z" />
+			{/if}
+		</svg>
+	{/each}
+{/snippet}
+
+{#snippet lock()}
+	<svg
+		class="lock"
+		data-testid="tokens-lock"
+		xmlns="http://www.w3.org/2000/svg"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2.5"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
+		<rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+		<path d="M7 11V7a5 5 0 0 1 10 0v4" />
+	</svg>
+{/snippet}
+
+<div class="status-hud" data-testid="hud">
+	<Hud label="Game status">
+		<HudCell
+			label="Stability"
+			value={stability}
+			max={MAX_STABILITY}
+			tone={stabilityTone(stability)}
+			fraction={Math.max(0, Math.min(1, stability / MAX_STABILITY))}
+			data-testid="hud-stability"
+		/>
+		<HudCell
+			label={kingsLabel}
+			value={kings}
+			max={4}
+			tone={kingsTier(kings) === 'urgent' ? 'danger' : 'neutral'}
+			foot={skulls}
+			data-testid="hud-kings"
+		/>
+		<HudCell
+			label="Roll"
+			value={showRoll ? gameState.diceRoll : '--'}
+			digits={2}
+			valueText={rollText + (modText ? `. ${modText} pending` : '')}
+			foot={arrows}
+			data-testid="hud-roll"
+		/>
+		<HudCell
+			label="Cards"
+			value={cards}
+			digits={2}
+			fraction={Math.max(0, Math.min(1, cards / DECK_SIZE))}
+			valueText="{cards} of {DECK_SIZE} left"
+			data-testid="hud-cards"
+		/>
+		<HudCell
+			label="Aces"
+			value={aces.count}
+			max={4}
+			valueText={after(acesSpoken(acesState), 'Aces')}
+			foot={suitPips}
+			data-testid="hud-aces"
+			data-need={aces.need ?? ''}
+			title={acesTooltip(acesState, fourAcesRule(gameState))}
+		/>
+		<HudCell
+			label={tokensLabel}
+			value={tokens}
+			max={start}
+			valueText={after(tokensSpoken({ unlocked, tokens, start, label: tokensLabel }), tokensLabel)}
+			fraction={unlocked ? meter.fraction : undefined}
+			foot={unlocked ? undefined : lock}
+			data-testid="hud-tokens"
+		/>
+	</Hud>
 </div>
 
 <style>
-	/* ============================================
-	   THE ROW
-	   ============================================ */
-
-	.status-hud {
-		--aug-border-all: var(--dcg-dialog-border-width);
-		--aug-border-bg: var(--dcg-frame-border);
-		--aug-tl: 10px;
-		--aug-br: 10px;
-		--hud-height: 64px;
-		/* The three rows of every cell: the foot (bars, skulls, pips, modifiers) is a fixed
-		   height, and the value row takes what the label and the foot leave, so the labels,
-		   the values and the bottom line each sit on one line across the row */
-		--hud-foot: 16px;
-		--hud-pad-top: 3px;
-		--hud-pad-bottom: 3px;
-		/* The value sits this far above the foot row, which leaves at least as much again
-		   between the label and the value (VT-1-10: 4px, 2px in landscape) */
-		--value-gap: 4px;
-		/* The row's side padding lives in the outer cells, so their tints run frame to frame */
-		--hud-row-pad: 0.5rem;
-		/* The mirrored tracks of each half: outer, icon count, middle */
-		--hud-tracks: minmax(min-content, 1.3fr) minmax(min-content, 1.25fr) minmax(min-content, 1fr);
-		--hud-tracks-mirror: minmax(min-content, 1fr) minmax(min-content, 1.25fr)
-			minmax(min-content, 1.3fr);
-		/* The numbers (DP-1-01): one size family across the six tiles */
-		--value-size: 1.25rem;
-		--max-size: 0.75rem;
-		--label-size: 0.75rem;
-		/* visual-layout-s-01: each size capped by the row's width. At the default root the caps
-		   bind nowhere (18px values, 11px maxes and 12px labels in a 340-355px phone row: 5.3,
-		   3.25 and 3.4cqi are just above them); at a 125% root they hold the row to its width */
-		--value-fit: min(var(--value-size), 5.3cqi);
-		--max-fit: min(var(--max-size), 3.25cqi);
-		--label-fit: min(var(--label-size), 3.4cqi);
-		container-type: inline-size;
-		/* The neutral tier colours, inherited, so any cell's own tier rule wins */
-		--label-color: rgba(255, 255, 255, 0.72);
-		--value-color: #f2f4f8;
-
-		/* Two equal halves around the centre; inside each, the tracks mirror the other half's:
-		   the meters outside, the icon counts next, the dice and the deck in the middle. No
-		   column is narrower than its content. */
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		align-items: stretch;
-		width: 100%;
-		max-width: 960px;
-		height: var(--hud-height);
-		margin-inline: auto;
-		/* Only the frame's own width: the cells (and their tints) start at its inner edge */
-		padding: 0 var(--aug-border-all);
-		box-sizing: border-box;
-		/* Near-opaque instead of a backdrop blur, which would repaint with every frame behind it */
-		background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(15, 15, 25, 0.85));
-		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-		color: var(--dc-text-strong);
+	/* The game's own marks in a cell's foot: skulls, suits and the roll modifiers, unlit
+	   until they count */
+	.skull,
+	.pip,
+	.mod,
+	.lock {
+		flex: none;
+		width: 1rem;
+		height: 1rem;
 	}
 
-	/* ============================================
-	   SHARED CELL ANATOMY (used by every cell component)
-	   One grid per cell: the label row, then the readout, itself the value row over the
-	   foot row. The foot row is a fixed height and its content (a bar, four icons, the two
-	   modifiers) is pinned to its end, so a cell with a shorter value never pulls its bar up.
-	   Each cell sets its tier's colours as custom properties (--tint-color, --tint-alpha,
-	   --value-color, --label-color, --bar-color); the rules here read them.
-	   ============================================ */
-
-	.hud-half {
-		display: grid;
-		grid-template-columns: var(--hud-tracks);
-		grid-template-rows: 100%;
-		min-width: 0;
+	.skull,
+	.pip,
+	.mod {
+		opacity: 0.35;
 	}
 
-	/* The right half is the mirror image of the left: middle, icon count, outer */
-	.hud-half + .hud-half {
-		grid-template-columns: var(--hud-tracks-mirror);
+	.skull.lit,
+	.pip.lit,
+	.mod.on {
+		opacity: 1;
 	}
 
-	:global(.status-hud .hud-cell) {
-		--cell-pad: 0.375rem;
-		position: relative;
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
-		justify-items: center;
-		min-width: 0;
-		padding: var(--hud-pad-top) var(--cell-pad) var(--hud-pad-bottom);
-		overflow: hidden;
+	.pip.hearts,
+	.pip.diamonds {
+		color: var(--dc-danger);
 	}
 
-	/* The outer cells carry the row's side padding (inside their tints), on both sides so
-	   their labels stay centred, and clear of the frame and the hairline */
-	:global(.status-hud .hud-half:first-child > .hud-cell:first-child),
-	:global(.status-hud .hud-half:last-child > .hud-cell:last-child) {
-		padding-inline: calc(var(--cell-pad) + var(--hud-row-pad));
+	.mod.lucid.on {
+		color: var(--dc-success);
 	}
 
-	/* The tier tint: one layer per cell, its first child. The Kings look: the tier's alpha at
-	   the top, down to a quarter of it at the bottom. Colour and opacity ease between tiers. */
-	:global(.status-hud .tint) {
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-		pointer-events: none;
-		background-color: var(--tint-color, transparent);
-		opacity: var(--tint-alpha, 0);
-		-webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.25));
-		mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.25));
-		transition:
-			background-color var(--dc-dur-overlay) var(--dc-ease-enter),
-			opacity var(--dc-dur-overlay) var(--dc-ease-enter);
+	.mod.surreal.on {
+		color: var(--dc-accent-alt);
 	}
 
-	/* Hairline between cells, over the tints (the centre one opens the right half) */
-	:global(.status-hud .hud-cell + .hud-cell::before),
-	:global(.status-hud .hud-half + .hud-half > .hud-cell:first-child::before) {
-		content: '';
-		position: absolute;
-		z-index: 2;
-		left: 0;
-		top: 14%;
-		bottom: 14%;
-		width: 1px;
-		background: var(--dcg-dialog-divider);
-	}
-
-	/* Labels: the UI face at 12px (Inter 600, uppercase, 0.08em), one line box. Never
-	   clipped: a label's width is its column's minimum. */
-	:global(.status-hud .hud-label) {
-		position: relative;
-		z-index: 1;
-		display: flex;
-		align-items: center;
-		white-space: nowrap;
-		font-family: var(--dc-font-label);
-		font-size: var(--label-fit);
-		font-weight: var(--font-ui-weight, 600);
-		line-height: 1;
-		letter-spacing: var(--tracking-ui, 0.08em);
-		text-transform: uppercase;
-		color: var(--label-color);
-		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
-	}
-
-	/* The readout fills the cell under the label: the value row, then the foot row */
-	:global(.status-hud .hud-readout) {
-		position: relative;
-		z-index: 1;
-		display: grid;
-		grid-template-rows: minmax(0, 1fr) var(--hud-foot);
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: center;
-		align-items: center;
-		align-self: stretch;
-		width: 100%;
-		min-width: 0;
-	}
-
-	/* The value row: the number sits a fixed gap above the foot row, so every tile's value is
-	   on one baseline and the gaps to the label and the foot are the same in every tile */
-	:global(.status-hud .hud-readout > .hud-value) {
-		align-self: end;
-		margin-bottom: var(--value-gap);
-	}
-
-	/* ============================================
-	   THE NUMBERS (DP-1-01): the seven-segment face in every tile. The lit digits sit over
-	   faint unlit "8"s (a fixed digit field, so a value never shifts as it changes), then a
-	   mono slash and the max, on one baseline.
-	   ============================================ */
-
-	:global(.status-hud .hud-value) {
-		display: inline-flex;
-		align-items: baseline;
-		font-size: var(--value-fit);
-		line-height: 1;
-		white-space: nowrap;
-	}
-
-	:global(.status-hud .led-field) {
-		position: relative;
-		display: inline-block;
-		font-family: var(--dcg-font-led);
-		font-weight: 700;
-		line-height: 1;
-		white-space: nowrap;
-	}
-
-	:global(.status-hud .led-off) {
-		color: var(--value-color);
-		opacity: 0.1;
-		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
-	}
-
-	:global(.status-hud .led-on) {
-		position: absolute;
-		inset: 0;
-		text-align: right;
-		color: var(--value-color);
-		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
-	}
-
-	:global(.status-hud .hud-max) {
-		font-family: var(--dcg-font-led);
-		font-weight: 700;
-		font-size: var(--max-fit);
-		line-height: 1;
-		color: var(--max-color, var(--dc-text-muted));
-		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
-	}
-
-	/* A seven-segment "1" lights only its right-hand segments: a max that starts with one
-	   ("/10") closes up to its slash instead of leaving an unlit gap after it */
-	:global(.status-hud .hud-max.lead-one) {
-		margin-inline-start: var(--led-lead-one);
-	}
-
-	/* A declared mono slash, a little larger than the max; it never enlarges the line box */
-	:global(.status-hud .hud-slash) {
-		font-family: var(--dcg-font-mono);
-		font-size: calc(var(--max-fit) * 1.25);
-		line-height: 0;
-		margin-inline: 1px;
-		color: var(--max-color, var(--dc-text-muted));
-		transition: color var(--dc-dur-overlay) var(--dc-ease-enter);
-	}
-
-	/* The foot sits on the row's bottom line, whatever its own height */
-	:global(.status-hud .hud-foot) {
-		align-self: end;
-	}
-
-	/* The meter under a number: Stability, Cards and Tokens share it. A fixed track; only
-	   the fill's transform and colour change. Each cell sets --bar-color/--bar-glow. */
-	:global(.status-hud .bar) {
-		position: relative;
-		width: 56px;
-		height: 4px;
-		overflow: hidden;
-		border-radius: 2px;
-		background: var(--dcg-dialog-divider);
-	}
-
-	:global(.status-hud .fill) {
-		position: absolute;
-		inset: 0;
-		transform-origin: left center;
-		background: var(--bar-color, rgba(255, 255, 255, 0.8));
-		box-shadow: 0 0 6px var(--bar-glow, transparent);
-		transition:
-			transform var(--dc-dur-overlay) var(--dc-ease-enter),
-			background-color var(--dc-dur-overlay) var(--dc-ease-enter),
-			box-shadow var(--dc-dur-overlay) var(--dc-ease-enter);
-	}
-
-	/* Four icons under a count: the Kings' skulls and the Aces' suits. On the narrowest
-	   phones the four shrink a little to fit their tile rather than spill out of it. */
-	:global(.status-hud .hud-icons) {
-		display: flex;
-		align-items: center;
-		gap: 3px;
-		max-width: 100%;
-	}
-	:global(.status-hud .hud-icons > *) {
-		flex: 0 1 var(--hud-foot);
-		min-width: 0;
-		width: var(--hud-foot);
-		height: auto;
-		aspect-ratio: 1;
-	}
-
-	:global(.status-hud .sr-only) {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		margin: -1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-	}
-
-	/* ============================================
-	   PHONES (portrait): the same three rows, smaller
-	   ============================================ */
-
-	/* The row's width in rem (the screen less the layer's padding), so large text also steps
-	   down; at the default text size this is the 600px screen */
-	@container hud (max-width: 36.5rem) {
-		.status-hud {
-			--aug-tl: 8px;
-			--aug-br: 8px;
-			--hud-foot: 12px;
-			--hud-pad-top: 4px;
-			--hud-pad-bottom: 6px;
-			--value-gap: 5px;
-			--hud-row-pad: 0.125rem;
-			--value-size: 1.125rem;
-			--max-size: 0.6875rem;
-			/* Truly mirrored: the same weights either side of the Roll|Cards hairline */
-			--hud-tracks: minmax(min-content, 1.2fr) minmax(min-content, 1fr) minmax(min-content, 1fr);
-			--hud-tracks-mirror: minmax(min-content, 1fr) minmax(min-content, 1fr)
-				minmax(min-content, 1.2fr);
+	/* A mark that is off shows as a mark, not as colour alone: the lit ones are solid, the
+	   unlit ones faint; forced colours drop the fade and the skull art */
+	@media (forced-colors: active) {
+		.skull {
+			display: none;
 		}
 
-		:global(.status-hud .hud-cell) {
-			--cell-pad: 0.125rem;
+		.pip,
+		.mod {
+			opacity: 1;
+			color: CanvasText;
 		}
 
-		:global(.status-hud .hud-label) {
-			letter-spacing: 0.06em;
-		}
-
-		:global(.status-hud .bar) {
-			width: 40px;
-			height: 3px;
-		}
-
-		:global(.status-hud .hud-icons) {
-			gap: 2px;
-		}
-	}
-
-	/* Six labels share 360px: 11px with tighter tracking below 375px only (VT-1-10) */
-	@container hud (max-width: 22.375rem) {
-		.status-hud {
-			--label-size: 0.6875rem;
-		}
-
-		:global(.status-hud .hud-label) {
-			letter-spacing: 0.03em;
-		}
-	}
-
-	/* ============================================
-	   LANDSCAPE PHONES: a short row, the same three rows packed tighter
-	   ============================================ */
-
-	@media (max-height: 500px) and (min-width: 601px) {
-		.status-hud {
-			--hud-height: 52px;
-			--hud-foot: 14px;
-			--hud-pad-top: 1.5px;
-			--hud-pad-bottom: 3px;
-			--value-gap: 2px;
-			--value-size: 1rem;
-			--max-size: 0.625rem;
-		}
-
-		:global(.status-hud .bar) {
-			width: 44px;
-			height: 3px;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		:global(.status-hud .fill),
-		:global(.status-hud .tint),
-		:global(.status-hud .hud-label),
-		:global(.status-hud .led-off),
-		:global(.status-hud .led-on),
-		:global(.status-hud .hud-max),
-		:global(.status-hud .hud-slash) {
-			transition: none;
+		.pip:not(.lit),
+		.mod:not(.on) {
+			opacity: 0.4;
 		}
 	}
 </style>

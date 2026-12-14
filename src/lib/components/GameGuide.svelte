@@ -297,8 +297,8 @@
 <style>
 	/* Reading text: 18px on desktop, 16px on phones (below) */
 	.game-guide {
-		font-size: 1.125rem;
-		color: #fff;
+		font: var(--dc-type-lead);
+		color: var(--dc-text-strong);
 	}
 
 	/* Running text keeps the reading measure (visual-layout-s-17); the chips, tables and section
@@ -312,8 +312,6 @@
 	.game-guide p,
 	.game-guide ul {
 		margin: 0 0 var(--dc-space-md);
-		font-family: var(--dc-font-body);
-		line-height: 1.65;
 		color: var(--dc-text-body);
 	}
 
@@ -338,20 +336,20 @@
 	.guide-chip {
 		/* Its border counts: the focus marks stand 3px off it */
 		--dc-focus-host-edge: 1px;
-		min-height: 44px;
+		min-height: var(--dc-target-min);
 		padding: var(--dc-space-sm) var(--dc-space-md);
 		background: transparent;
-		border: 1px solid #6a87a3;
+		border: 1px solid var(--dc-text-muted);
 		border-radius: 22px;
-		color: #fff;
+		color: var(--dc-text-strong);
 		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		cursor: pointer;
-		transition: background-color 150ms ease-out;
+		transition: background-color var(--dc-dur-state) ease-out;
 	}
 
 	.guide-chip:hover {
-		background: rgba(0, 255, 255, 0.14);
+		background: color-mix(in srgb, var(--dc-link) 14%, transparent);
 		border-color: var(--dc-link);
 	}
 
@@ -359,7 +357,7 @@
 	.game-guide :global(.guide-section) {
 		margin-top: var(--dc-space-lg);
 		padding-top: var(--dc-space-xl);
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
+		border-top: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 	}
 
 	/* A section heading in a reading column: the brand's subheading role */
@@ -398,10 +396,10 @@
 	.guide-table th,
 	.guide-table td {
 		padding: 10px 12px;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		border-bottom: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 		text-align: left;
 		line-height: 1.5;
-		color: #e2e9f2;
+		color: var(--dc-text-strong);
 		/* A one-line label sits by the first line of a wrapped value (top, not baseline: the mono
 		   and body faces' baselines differ by 1px, and baseline alignment grows every row by it) */
 		vertical-align: top;
@@ -415,8 +413,8 @@
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
-		color: #aebbcc;
-		border-bottom-color: rgba(255, 255, 255, 0.3);
+		color: var(--dc-text-muted);
+		border-bottom-color: color-mix(in srgb, var(--dc-text-strong) 30%, transparent);
 	}
 
 	.guide-table tbody th {
@@ -439,7 +437,7 @@
 
 	@media (max-width: 640px) {
 		.game-guide {
-			font-size: 1rem;
+			font: var(--dc-type-body);
 		}
 
 		.guide-table tbody th {

@@ -169,13 +169,16 @@ test.describe('Game start, saves and confirmations', () => {
 	}) => {
 		const modal = await openDeleteConfirmation(page);
 
-		// The library's ConfirmDialog: the confirming answer takes the danger fill tokens
+		// The library's ConfirmDialog: the confirming answer takes the danger fill tokens (the
+		// pointer is moved off it first: under the pointer a Button changes its fill)
+		await page.mouse.move(0, 0);
+		await page.waitForTimeout(400);
 		const fills = await modal
 			.getByRole('button', { name: 'Delete save', exact: true })
 			.evaluate((el) => {
 				const face = el.querySelector('.dc-button__face')!;
 				const probe = document.createElement('span');
-				probe.style.backgroundColor = 'var(--dcg-button-danger-fill)';
+				probe.style.backgroundColor = 'var(--dcg-button-danger-fill, var(--dc-danger))';
 				el.append(probe);
 				const danger = getComputedStyle(probe).backgroundColor;
 				probe.remove();
@@ -291,7 +294,7 @@ test.describe('Game start, saves and confirmations', () => {
 				});
 			}, slug);
 			await page.goto('/');
-			await expect(page.locator('.game-card').first()).toBeVisible();
+			await expect(page.locator('[data-testid^="game-card-"]').first()).toBeVisible();
 		};
 		const order = () =>
 			page
@@ -309,6 +312,12 @@ test.describe('Game start, saves and confirmations', () => {
 		/** The page scrolls inside main, not the window */
 		const scrollTop = () => page.evaluate(() => document.querySelector('main')?.scrollTop ?? 0);
 		const firstTop = async () => (await card(page).boundingBox())!.y;
+		/** The most the page can scroll: deleting a save shortens its card, which may clamp the scroll */
+		const maxScroll = () =>
+			page.evaluate(() => {
+				const main = document.querySelector('main')!;
+				return main.scrollHeight - main.clientHeight;
+			});
 		/** Bring the first card's Delete save into view (as a click would) before measuring */
 		const showDeleteSave = () =>
 			card(page).getByRole('button', { name: 'Delete save' }).scrollIntoViewIfNeeded();
@@ -321,13 +330,16 @@ test.describe('Game start, saves and confirmations', () => {
 
 		// Delete save on the first card: it stays first, focus stays on it, the page does not jump
 		await showDeleteSave();
-		const scroll = await scrollTop();
-		const top = await firstTop();
+		let scroll = await scrollTop();
+		let top = await firstTop();
 		await deleteFirstSave();
 		expect(await order()).toEqual([SLUG, other]);
 		await expect(card(page).getByRole('button', { name: 'Play' })).toBeFocused();
-		expect(await scrollTop()).toBe(scroll);
-		expect(await firstTop()).toBe(top);
+		expect(await scrollTop()).toBe(Math.min(scroll, await maxScroll()));
+		if ((await scrollTop()) === scroll) expect(await firstTop()).toBe(top);
+		// The card is now shorter, so what follows is measured from here
+		scroll = await scrollTop();
+		top = await firstTop();
 
 		// ...then an upload in the same visit reloads the list: the cards keep their places
 		await page.locator('input[type="file"]').setInputFiles({
@@ -337,7 +349,7 @@ test.describe('Game start, saves and confirmations', () => {
 				BUILT_IN_GAME.replace('title: Locked in the Tech District', 'title: Third Game')
 			)
 		});
-		await expect(page.locator('.game-card')).toHaveCount(3);
+		await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(3);
 		const third = (await order()).find((slug) => slug !== SLUG && slug !== other)!;
 		expect((await order()).slice(0, 2)).toEqual([SLUG, other]);
 		expect(await scrollTop()).toBe(scroll);
@@ -346,12 +358,12 @@ test.describe('Game start, saves and confirmations', () => {
 		// Delete save on the first card, then Remove game in the same visit: the same
 		await saveThenReload(other);
 		await saveThenReload(SLUG);
-		await expect(page.locator('.game-card')).toHaveCount(3);
+		await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(3);
 		expect((await order())[0]).toBe(SLUG);
 		await deleteFirstSave();
 		// The × sits beside the last card, in its wrapper; clicking it scrolls that card into view
 		await page
-			.locator('.game-card-wrapper', { has: page.getByTestId(`game-card-${third}`) })
+			.getByTestId(`game-card-${third}`)
 			.getByRole('button', { name: 'Remove custom game' })
 			.click();
 		const remove = await confirmation(page, 'Remove game');
@@ -360,7 +372,7 @@ test.describe('Game start, saves and confirmations', () => {
 		const placeInList = async () => (await firstTop()) + (await scrollTop());
 		const place = await placeInList();
 		await remove.getByRole('button', { name: 'Remove game', exact: true }).click();
-		await expect(page.locator('.game-card')).toHaveCount(2);
+		await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(2);
 		expect(await order()).toEqual([SLUG, other]);
 		expect(await placeInList()).toBe(place);
 	});
