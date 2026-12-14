@@ -61,7 +61,7 @@ test.describe('Responsive Design', () => {
 		await page.setViewportSize({ width: 375, height: 667 });
 
 		// Starting a game works from the card's Play button
-		const firstCard = page.locator('.game-card').first();
+		const firstCard = page.locator('[data-testid^="game-card-"]').first();
 		await firstCard.getByRole('button', { name: 'Play' }).click();
 
 		await expect(page).toHaveURL(/\/game\/[a-z0-9-]+$/);
@@ -92,7 +92,7 @@ test.describe('Responsive Design', () => {
 		await page.setViewportSize({ width: 375, height: 667 });
 
 		// Check game card size
-		const firstCard = page.locator('.game-card').first();
+		const firstCard = page.locator('[data-testid^="game-card-"]').first();
 		const height = await firstCard.evaluate((el) => el.getBoundingClientRect().height);
 
 		// Should be at least 44px (accessibility guideline for touch targets)
@@ -126,7 +126,7 @@ test.describe('Responsive Design', () => {
 		await expect.poll(() => columnCount(page)).toBe(2);
 
 		// Cards should be visible and inside the viewport
-		const cards = page.locator('.game-card');
+		const cards = page.locator('[data-testid^="game-card-"]');
 		expect(await cards.count()).toBeGreaterThan(0);
 		for (let i = 0; i < (await cards.count()); i++) {
 			const box = await cards.nth(i).boundingBox();

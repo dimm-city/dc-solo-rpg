@@ -271,7 +271,7 @@ test.describe('Game start, saves and confirmations', () => {
 		await openHomePage(page);
 		await addSecondGameCard(page);
 		const slugs = await page
-			.locator('.game-card')
+			.locator('[data-testid^="game-card-"]')
 			.evaluateAll((cards) => cards.map((c) => c.getAttribute('data-testid')!.slice(10)));
 		const other = slugs.find((slug) => slug !== SLUG)!;
 
@@ -294,11 +294,11 @@ test.describe('Game start, saves and confirmations', () => {
 				});
 			}, slug);
 			await page.goto('/');
-			await expect(page.locator('.game-card').first()).toBeVisible();
+			await expect(page.locator('[data-testid^="game-card-"]').first()).toBeVisible();
 		};
 		const order = () =>
 			page
-				.locator('.game-card')
+				.locator('[data-testid^="game-card-"]')
 				.evaluateAll((cards) => cards.map((c) => c.getAttribute('data-testid')!.slice(10)));
 
 		// A, then B, then A again: the game saved last comes first each time home loads
@@ -349,7 +349,7 @@ test.describe('Game start, saves and confirmations', () => {
 				BUILT_IN_GAME.replace('title: Locked in the Tech District', 'title: Third Game')
 			)
 		});
-		await expect(page.locator('.game-card')).toHaveCount(3);
+		await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(3);
 		const third = (await order()).find((slug) => slug !== SLUG && slug !== other)!;
 		expect((await order()).slice(0, 2)).toEqual([SLUG, other]);
 		expect(await scrollTop()).toBe(scroll);
@@ -358,12 +358,12 @@ test.describe('Game start, saves and confirmations', () => {
 		// Delete save on the first card, then Remove game in the same visit: the same
 		await saveThenReload(other);
 		await saveThenReload(SLUG);
-		await expect(page.locator('.game-card')).toHaveCount(3);
+		await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(3);
 		expect((await order())[0]).toBe(SLUG);
 		await deleteFirstSave();
-		// The × sits beside the last card, in its wrapper; clicking it scrolls that card into view
+		// The × sits in the last card; clicking it scrolls that card into view
 		await page
-			.locator('.game-card-wrapper', { has: page.getByTestId(`game-card-${third}`) })
+			.getByTestId(`game-card-${third}`)
 			.getByRole('button', { name: 'Remove custom game' })
 			.click();
 		const remove = await confirmation(page, 'Remove game');
@@ -372,7 +372,7 @@ test.describe('Game start, saves and confirmations', () => {
 		const placeInList = async () => (await firstTop()) + (await scrollTop());
 		const place = await placeInList();
 		await remove.getByRole('button', { name: 'Remove game', exact: true }).click();
-		await expect(page.locator('.game-card')).toHaveCount(2);
+		await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(2);
 		expect(await order()).toEqual([SLUG, other]);
 		expect(await placeInList()).toBe(place);
 	});

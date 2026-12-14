@@ -673,6 +673,13 @@
 		gap: clamp(var(--dc-space-md), 3vw, var(--dc-space-xl));
 	}
 
+	/* What the page's global `article` rules gave a card before the library drew it: 32px under
+	   it, and a scroll if it is cut off */
+	.game-cards-grid > :global(.dcg-game-card) {
+		overflow-y: auto;
+		padding-bottom: var(--dc-space-xl);
+	}
+
 	@media (max-width: 640px) {
 		.game-cards-grid {
 			grid-template-columns: minmax(0, 1fr);
