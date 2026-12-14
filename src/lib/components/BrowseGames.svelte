@@ -259,6 +259,11 @@
 			justify-items: start;
 		}
 
+		/* The title and the line under it take the row, so large text wraps inside it */
+		.title-section {
+			justify-self: stretch;
+		}
+
 		.subtitle {
 			font-size: 0.875rem;
 		}

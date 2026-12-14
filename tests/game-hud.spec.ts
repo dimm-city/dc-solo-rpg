@@ -43,6 +43,25 @@ const lit = (page: Page, id: string) => page.getByTestId(id).locator('.dcg-hud-c
 const spoken = (page: Page, id: string) => page.getByTestId(id).locator('.dcg-hud-cell__spoken');
 
 test.describe('Game HUD', () => {
+	test('feedback: damage, a King, an Ace and the unlock each mark their cell for one beat, then clear', async ({
+		page
+	}) => {
+		await openTable(page);
+		await setState(page, 'g.tower = g.tower - 3');
+		await expect(page.getByTestId('hud-stability')).toHaveAttribute('data-hud-fx', 'hit');
+		await setState(page, 'g.kingsRevealed = 1');
+		await expect(page.getByTestId('hud-kings').locator('.skull.igniting')).toHaveCount(1);
+		await setState(page, 'g.acesRevealed = 1; g.log = [{ card: "A", suit: "spades" }]');
+		await expect(page.getByTestId('hud-aces')).toHaveAttribute('data-hud-fx', 'gained');
+		await expect(page.getByTestId('hud-aces').locator('.pip.igniting')).toHaveCount(1);
+		await setState(page, 'g.aceOfHeartsRevealed = true');
+		await expect(page.getByTestId('hud-tokens')).toHaveAttribute('data-hud-fx', 'unlock');
+		// Each clears itself (the unlock last, at beat + enter)
+		await expect(page.locator('[data-hud-fx], .skull.igniting, .pip.igniting')).toHaveCount(0, {
+			timeout: 3000
+		});
+	});
+
 	test('is the library HUD: one labelled group of six cells in order, inside the page', async ({
 		page
 	}) => {

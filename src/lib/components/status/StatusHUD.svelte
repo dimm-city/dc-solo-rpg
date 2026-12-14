@@ -7,12 +7,21 @@
 	 * game state, and gives the cells that count marks (skulls, suits, the roll modifiers) their
 	 * own foot. The row stays mounted for the whole game, under the card and journal overlays.
 	 *
+	 * The cells' feedback is Solo's own (the library draws none): a drop in Stability washes its cell
+	 * red and shakes the number for one beat; a new King lights its skull (a King sent back into the
+	 * deck runs it in reverse, the fourth flares all four in turn); a new Ace lights its suit and
+	 * pops the count; the Ace of Hearts unlocks Tokens with a gold wash and ring; a new Lucid or
+	 * Surreal lights its arrow. All run on the library's motion tokens and are instant (a colour
+	 * only, no movement) under reduced motion.
+	 *
 	 * The tones (hudTiers.js): Stability is success (16 and up), warning (5-15) or danger (4 or
 	 * less); Kings turn danger at 3.
 	 *
 	 * @component
 	 */
+	import { untrack } from 'svelte';
 	import { Hud, HudCell } from '@dimm-city/ui/game';
+	import { ANIMATION_DURATION } from '../../constants/animations.js';
 	import { gameState } from '../../stores/gameStore.svelte.js';
 	import { diceState } from '../../stores/diceStore.svelte.js';
 	import { fourthAceWins } from '../../constants/difficulty.js';
@@ -93,13 +102,136 @@
 	const meter = $derived(tokenMeter(tokens, start));
 	const tokensLabel = $derived(gameState.config?.labels?.successCounters ?? 'Tokens');
 
+	// ---- Feedback (one beat each; the timers clear the data hooks the CSS reads) ----
+	const BEAT = ANIMATION_DURATION.BEAT;
+	const FINALE_STAGGER = 250;
+	// The fourth King: a hold, then four flares 250ms apart; the whole sequence ends within the maximum
+	const FINALE_DELAY = ANIMATION_DURATION.SEQUENCE_MAX - 3 * FINALE_STAGGER - BEAT;
+
+	// Stability dropped: red wash and shake
+	let hit = $state(false);
+	let previousStability = untrack(() => stability);
+	let hitTimer;
+	$effect(() => {
+		const current = stability;
+		if (current < previousStability) {
+			hit = true;
+			clearTimeout(hitTimer);
+			hitTimer = setTimeout(() => (hit = false), BEAT);
+		}
+		previousStability = current;
+	});
+
+	// Kings: the skull that just lit, the skulls that just went dark, the fourth-King finale
+	let igniting = $state(-1);
+	let dimFrom = $state(-1);
+	let dimTo = $state(-1);
+	let finale = $state(false);
+	let previousKings = untrack(() => kings);
+	let kingsTimer;
+	$effect(() => {
+		const current = kings;
+		if (current === previousKings) return;
+		const rising = current > previousKings;
+		igniting = rising ? current - 1 : -1;
+		finale = rising && current === 4;
+		dimFrom = rising ? -1 : current;
+		dimTo = rising ? -1 : previousKings;
+		clearTimeout(kingsTimer);
+		kingsTimer = setTimeout(
+			() => {
+				igniting = -1;
+				dimFrom = dimTo = -1;
+				finale = false;
+			},
+			finale ? ANIMATION_DURATION.SEQUENCE_MAX : BEAT
+		);
+		previousKings = current;
+	});
+
+	// Aces: the count pops and the new suit lights
+	let gained = $state(false);
+	let igniteSuit = $state(null);
+	let previousSuits = untrack(() => suits.filter((pip) => pip.lit).map((pip) => pip.suit));
+	let previousAces = untrack(() => aces.count);
+	let acesTimer;
+	$effect(() => {
+		const litNow = suits.filter((pip) => pip.lit).map((pip) => pip.suit);
+		const count = aces.count;
+		if (count > previousAces) {
+			gained = true;
+			igniteSuit = litNow.find((suit) => !previousSuits.includes(suit)) ?? null;
+			clearTimeout(acesTimer);
+			acesTimer = setTimeout(() => {
+				gained = false;
+				igniteSuit = null;
+			}, BEAT);
+		}
+		previousAces = count;
+		previousSuits = litNow;
+	});
+
+	// Tokens: the Ace of Hearts unlocks them (the Salvation moment)
+	let unlocking = $state(false);
+	let wasUnlocked = untrack(() => unlocked);
+	let unlockTimer;
+	$effect(() => {
+		const now = unlocked;
+		if (now && !wasUnlocked) {
+			unlocking = true;
+			clearTimeout(unlockTimer);
+			unlockTimer = setTimeout(
+				() => (unlocking = false),
+				ANIMATION_DURATION.BEAT + ANIMATION_DURATION.ENTER
+			);
+		}
+		wasUnlocked = now;
+	});
+
+	// Roll: the modifier that just came on lights for one beat; one that is used up only dims
+	let igniteMod = $state(null);
+	let wasLucid = untrack(() => gameState.isLucid);
+	let wasSurreal = untrack(() => gameState.isSurreal);
+	let modTimer;
+	$effect(() => {
+		const lucid = gameState.isLucid;
+		const surreal = gameState.isSurreal && !lucid;
+		const on = lucid && !wasLucid ? 'lucid' : surreal && !wasSurreal ? 'surreal' : null;
+		wasLucid = lucid;
+		wasSurreal = surreal;
+		if (on) {
+			igniteMod = on;
+			clearTimeout(modTimer);
+			modTimer = setTimeout(() => (igniteMod = null), BEAT);
+		}
+	});
+
+	$effect(() => () => {
+		clearTimeout(hitTimer);
+		clearTimeout(kingsTimer);
+		clearTimeout(acesTimer);
+		clearTimeout(unlockTimer);
+		clearTimeout(modTimer);
+	});
+
 	/** The words after the label ("8 of 20, low"), from the full spoken line */
 	const after = (spoken, label) => spoken.slice(label.length + 1);
 </script>
 
 {#snippet skulls()}
 	{#each [0, 1, 2, 3] as i (i)}
-		<img class="skull" class:lit={i < kings} src={skull} alt="" width="16" height="16" />
+		<img
+			class="skull"
+			class:lit={i < kings}
+			class:igniting={i === igniting}
+			class:dimming={i >= dimFrom && i < dimTo}
+			class:finale
+			style="--i: {i}; --finale-delay: {FINALE_DELAY}ms; --finale-stagger: {FINALE_STAGGER}ms"
+			src={skull}
+			alt=""
+			width="16"
+			height="16"
+		/>
 	{/each}
 {/snippet}
 
@@ -108,6 +240,7 @@
 		<svg
 			class="mod {mod.kind}"
 			class:on={mod.on}
+			class:igniting={mod.on && igniteMod === mod.kind}
 			viewBox="0 0 24 24"
 			fill="currentColor"
 			data-testid="roll-{mod.kind}"
@@ -123,6 +256,7 @@
 		<svg
 			class="pip {pip.suit}"
 			class:lit={pip.lit}
+			class:igniting={pip.suit === igniteSuit}
 			data-suit={pip.suit}
 			viewBox="0 0 24 24"
 			fill="currentColor"
@@ -173,6 +307,7 @@
 			tone={stabilityTone(stability)}
 			fraction={Math.max(0, Math.min(1, stability / MAX_STABILITY))}
 			data-testid="hud-stability"
+			data-hud-fx={hit ? 'hit' : undefined}
 		/>
 		<HudCell
 			label={kingsLabel}
@@ -205,6 +340,7 @@
 			valueText={after(acesSpoken(acesState), 'Aces')}
 			foot={suitPips}
 			data-testid="hud-aces"
+			data-hud-fx={gained ? 'gained' : undefined}
 			data-need={aces.need ?? ''}
 			title={acesTooltip(acesState, fourAcesRule(gameState))}
 		/>
@@ -216,11 +352,19 @@
 			fraction={unlocked ? meter.fraction : undefined}
 			foot={unlocked ? undefined : lock}
 			data-testid="hud-tokens"
+			data-hud-fx={unlocking ? 'unlock' : undefined}
 		/>
 	</Hud>
 </div>
 
 <style>
+	/* Large text: never fewer than two cells to a row, so the six cells stay three rows tall
+	   and the step button stays on the screen (the game screen does not scroll). The library's own
+	   knob, a listed deviation. */
+	.status-hud {
+		--dcg-hud-cell-min: min(6.5rem, 46cqw);
+	}
+
 	/* The game's own marks in a cell's foot: skulls, suits and the roll modifiers, unlit
 	   until they count */
 	.skull,
@@ -255,6 +399,182 @@
 
 	.mod.surreal.on {
 		color: var(--dc-accent-alt);
+	}
+
+	/* ---- Feedback: one beat on the library's motion tokens ---- */
+
+	/* The cell's own layers (the library's cell has no pseudo-elements; it clips its content):
+	   the wash is ::after, the unlock ring ::before. These reach the library cell through the
+	   data-hud-fx hook, so they are a listed deviation. */
+	:global(.dcg-hud-cell[data-hud-fx='hit']::after),
+	:global(.dcg-hud-cell[data-hud-fx='unlock']::after),
+	:global(.dcg-hud-cell[data-hud-fx='unlock']::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	:global(.dcg-hud-cell[data-hud-fx='hit']::after) {
+		background: var(--dc-danger);
+		animation: hud-hit-wash var(--dc-dur-beat) var(--dc-ease-enter);
+	}
+
+	:global(.dcg-hud-cell[data-hud-fx='hit'] .dcg-hud-cell__readout) {
+		animation: hud-hit-shake var(--dc-dur-beat) var(--dc-ease-enter);
+	}
+
+	:global(.dcg-hud-cell[data-hud-fx='unlock']::after) {
+		background: var(--dc-accent);
+		animation: hud-unlock-wash var(--dc-dur-beat) var(--dc-ease-enter);
+	}
+
+	:global(.dcg-hud-cell[data-hud-fx='unlock']::before) {
+		border: var(--dc-hairline-width) solid var(--dc-accent);
+		animation: hud-unlock-ring var(--dc-dur-beat) var(--dc-ease-enter) var(--dc-dur-enter);
+	}
+
+	:global(.dcg-hud-cell[data-hud-fx='unlock'] .dcg-hud-cell__readout) {
+		animation: hud-unlock-strike var(--dc-dur-beat) var(--dc-ease-enter) backwards;
+	}
+
+	:global(.dcg-hud-cell[data-hud-fx='gained'] .dcg-hud-cell__lit) {
+		animation: hud-pop var(--dc-dur-beat) var(--dc-ease-enter);
+	}
+
+	.skull.lit.igniting,
+	.pip.lit.igniting,
+	.mod.on.igniting {
+		animation: hud-ignite var(--dc-dur-beat) var(--dc-ease-enter);
+	}
+
+	/* A King back in the deck: the ignite in reverse */
+	.skull.dimming {
+		animation: hud-ignite var(--dc-dur-beat) var(--dc-ease-enter) reverse;
+	}
+
+	/* The fourth King: after the hold, each skull flares in turn */
+	.skull.finale.lit {
+		animation: hud-ignite var(--dc-dur-beat) var(--dc-ease-enter)
+			calc(var(--finale-delay) + var(--i) * var(--finale-stagger)) backwards;
+	}
+
+	@keyframes hud-hit-wash {
+		from {
+			opacity: 0.5;
+		}
+		to {
+			opacity: 0;
+		}
+	}
+
+	@keyframes hud-hit-shake {
+		0%,
+		100% {
+			transform: translateX(0);
+		}
+		20% {
+			transform: translateX(-2px);
+		}
+		40% {
+			transform: translateX(2px);
+		}
+		60% {
+			transform: translateX(-2px);
+		}
+		80% {
+			transform: translateX(1px);
+		}
+	}
+
+	@keyframes hud-unlock-wash {
+		from {
+			opacity: 0.55;
+		}
+		to {
+			opacity: 0;
+		}
+	}
+
+	@keyframes hud-unlock-ring {
+		from {
+			opacity: 0;
+			transform: scale(1.4);
+		}
+		50% {
+			opacity: 0.9;
+		}
+		to {
+			opacity: 0;
+			transform: scale(1);
+		}
+	}
+
+	@keyframes hud-unlock-strike {
+		from {
+			opacity: 0;
+			transform: scale(0.4);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	@keyframes hud-pop {
+		0% {
+			transform: scale(0.6);
+			opacity: 0.3;
+		}
+		50% {
+			transform: scale(1.3);
+			opacity: 1;
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	@keyframes hud-ignite {
+		0% {
+			transform: scale(0.6);
+			opacity: 0.25;
+		}
+		40% {
+			transform: scale(1.45);
+			opacity: 1;
+			filter: brightness(1.8);
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	/* Reduced motion: no movement. Damage and the unlock show as a plain highlight for the beat */
+	@media (prefers-reduced-motion: reduce) {
+		:global(.dcg-hud-cell[data-hud-fx='hit'] .dcg-hud-cell__readout),
+		:global(.dcg-hud-cell[data-hud-fx='unlock'] .dcg-hud-cell__readout),
+		:global(.dcg-hud-cell[data-hud-fx='unlock']::before),
+		:global(.dcg-hud-cell[data-hud-fx='gained'] .dcg-hud-cell__lit),
+		.skull.lit.igniting,
+		.skull.dimming,
+		.skull.finale.lit,
+		.pip.lit.igniting,
+		.mod.on.igniting {
+			animation: none;
+		}
+
+		:global(.dcg-hud-cell[data-hud-fx='hit']::after) {
+			animation: none;
+			opacity: 0.3;
+		}
+
+		:global(.dcg-hud-cell[data-hud-fx='unlock']::after) {
+			animation: none;
+			opacity: 0.25;
+		}
 	}
 
 	/* A mark that is off shows as a mark, not as colour alone: the lit ones are solid, the

@@ -220,11 +220,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		flex-wrap: wrap;
 		gap: var(--dc-space-md);
 	}
 
 	.card-actions > :global([data-dc='button-row']) {
 		margin-block-start: 0;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.card-menu {

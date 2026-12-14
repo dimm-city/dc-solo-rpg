@@ -800,6 +800,9 @@
 	   line of its own under them, so the round's label never runs under it */
 	@container bar (max-width: 18rem) {
 		.player-round-bar {
+			/* The touch target stays 44px here: in rem it would double with the text and the two
+			   groups (2 x 88px + the round) would no longer fit the bar */
+			--dc-target-min: 44px;
 			grid-template-columns: max-content minmax(0, 1fr) max-content;
 			row-gap: 0;
 		}
