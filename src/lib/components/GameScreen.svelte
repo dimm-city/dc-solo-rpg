@@ -426,7 +426,13 @@
 		const readout = panel?.querySelector('.readout');
 		const stack = panel?.querySelector('.context-stack');
 		if (!panel || !readout || !stack) {
-			requestAnimationFrame(() => (tableMin = 0));
+			// No readout yet (the intro): the pinned step button still stands above the bar
+			const barOnly =
+				mainScreenEl?.parentElement?.querySelector('.dock-toolbar')?.offsetHeight ?? 0;
+			requestAnimationFrame(() => {
+				tableMin = 0;
+				if (barOnly !== barH) barH = barOnly;
+			});
 			return;
 		}
 		const style = getComputedStyle(panel);
@@ -1481,12 +1487,13 @@
 		cursor: pointer;
 	}
 
+	/* The intro's headings keep the look they had under Solo's old global heading rules */
 	.intro-story-container .content h1 {
-		font: var(--dc-type-heading);
-		margin-bottom: var(--dc-space-md);
-		color: var(--dc-text-label);
+		font: 400 var(--text-2xl) / 1.25 var(--dc-font-title);
+		margin: 0 0 var(--dc-space-md);
+		color: var(--dc-link);
 		letter-spacing: var(--dc-type-heading-tracking);
-		text-transform: var(--dc-type-heading-case);
+		text-transform: uppercase;
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-wrap: balance;
 		text-shadow: var(--dcg-glow-title);
@@ -1495,11 +1502,12 @@
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the
 	   display face, which misreads at small sizes */
 	.intro-story-container .content :global(:is(h2, h3)) {
-		font: var(--dcg-type-dialog-title);
-		letter-spacing: var(--dcg-type-dialog-title-tracking);
+		font: 600 var(--text-xl) / 1.25 var(--dc-font-label);
+		color: var(--dc-accent);
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		text-shadow: none;
-		margin-bottom: var(--dc-space-xs);
+		margin: 0 0 var(--dc-space-xs);
 	}
 
 	.intro-story-container .content :global(h2) {
@@ -1507,6 +1515,7 @@
 	}
 
 	.intro-story-container .content :global(h3) {
+		font-size: var(--dc-size-4);
 		margin-top: var(--dc-space-md);
 	}
 
