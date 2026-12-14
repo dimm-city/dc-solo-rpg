@@ -6,7 +6,7 @@
 
 	import SortControls from './browse/SortControls.svelte';
 	import GameCard from './browse/GameCard.svelte';
-	import { Button, Grid } from '@dimm-city/ui';
+	import { Button } from '@dimm-city/ui';
 	import { ConfirmDialog, Loading } from '@dimm-city/ui/game';
 	import { on } from 'svelte/events';
 	import { useSavedGames } from '#lib/composables/useSavedGames.svelte.js';
@@ -105,7 +105,7 @@
 				{/if}
 			</div>
 		{:else}
-			<Grid>
+			<ul class="games-grid">
 				{#each saves.sortedGames as game, index (game.id)}
 					<GameCard
 						{game}
@@ -115,7 +115,7 @@
 						formatDate={saves.formatDate}
 					/>
 				{/each}
-			</Grid>
+			</ul>
 		{/if}
 	</div>
 </div>
@@ -249,7 +249,21 @@
 		color: var(--dc-text-heading);
 	}
 
+	.games-grid {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: var(--dc-space-lg);
+	}
+
 	@media (max-width: 640px) {
+		.games-grid {
+			grid-template-columns: 1fr;
+			gap: var(--dc-space-md);
+		}
+
 		.browse-games {
 			padding: var(--dc-space-md) var(--dc-space-md) var(--dc-space-xl);
 			gap: var(--dc-space-md);

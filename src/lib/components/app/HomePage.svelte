@@ -26,7 +26,6 @@
 	import HomeHeader from '#lib/components/home/HomeHeader.svelte';
 	import HomeGameCard from '#lib/components/home/HomeGameCard.svelte';
 	import FirstRunPanel from '#lib/components/home/FirstRunPanel.svelte';
-	import { Grid } from '@dimm-city/ui';
 	import { Toast } from '@dimm-city/ui/game';
 	import {
 		hasSeenInstructions,
@@ -552,10 +551,12 @@
 			<div class="games" data-testid="game-selector">
 				<!-- Takes focus (not by Tab) when the control that had it is gone -->
 				<h2 class="sr-only" tabindex="-1" bind:this={gamesHeading}>Games</h2>
-				<Grid columns={2} roomy>
+				<div class="game-cards-grid">
 					{#each shownGames as game (gameSlug(game))}
+						<!-- Each game keeps its own look (by its place in the list by title) when it moves up -->
 						<HomeGameCard
 							{game}
+							index={allGames.indexOf(game)}
 							save={gameSaveData[gameSlug(game)] ?? null}
 							latest={gameSlug(game) === latestSaveSlug}
 							onplay={handlePlay}
@@ -578,7 +579,7 @@
 							</p>
 						{/if}
 					{/each}
-				</Grid>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -662,6 +663,19 @@
 		.pitch-sentence {
 			max-width: 100%;
 			white-space: normal;
+		}
+	}
+
+	/* 2-up; equal heights per row come from the grid's stretch */
+	.game-cards-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(var(--dc-space-md), 3vw, var(--dc-space-xl));
+	}
+
+	@media (max-width: 640px) {
+		.game-cards-grid {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 

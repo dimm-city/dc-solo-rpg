@@ -2,12 +2,12 @@
 // seed: tests/seed.spec.ts
 
 import { test, expect } from '@playwright/test';
-import { openHomePage, openContentModal, openHeaderMenu, addSecondGameCard } from './helpers';
+import { openHomePage, openContentModal, openHeaderMenu } from './helpers';
 
 const columnCount = async (page) =>
 	(
 		await page
-			.locator('.grid.two .tracks')
+			.locator('.game-cards-grid')
 			.evaluate((el) => window.getComputedStyle(el).gridTemplateColumns)
 	).split(' ').length;
 
@@ -18,19 +18,14 @@ test.describe('Responsive Design', () => {
 
 	test('should display 2 columns on desktop (1280px)', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 720 });
-		// The library Grid never leaves one card alone in a row, so two games are needed
-		await addSecondGameCard(page);
 
 		await expect.poll(() => columnCount(page)).toBe(2);
 	});
 
-	test('should display 1 column on tablet (768px): the cards are roomy, two across from 54rem', async ({
-		page
-	}) => {
+	test('should display 2 columns on tablet (768px)', async ({ page }) => {
 		await page.setViewportSize({ width: 768, height: 1024 });
-		await addSecondGameCard(page);
 
-		await expect.poll(() => columnCount(page)).toBe(1);
+		await expect.poll(() => columnCount(page)).toBe(2);
 	});
 
 	test('should display 1 column on mobile (375px)', async ({ page }) => {
@@ -66,7 +61,7 @@ test.describe('Responsive Design', () => {
 		await page.setViewportSize({ width: 375, height: 667 });
 
 		// Starting a game works from the card's Play button
-		const firstCard = page.locator('[data-testid^="game-card-"]').first();
+		const firstCard = page.locator('.game-card').first();
 		await firstCard.getByRole('button', { name: 'Play' }).click();
 
 		await expect(page).toHaveURL(/\/game\/[a-z0-9-]+$/);
@@ -97,7 +92,7 @@ test.describe('Responsive Design', () => {
 		await page.setViewportSize({ width: 375, height: 667 });
 
 		// Check game card size
-		const firstCard = page.locator('[data-testid^="game-card-"]').first();
+		const firstCard = page.locator('.game-card').first();
 		const height = await firstCard.evaluate((el) => el.getBoundingClientRect().height);
 
 		// Should be at least 44px (accessibility guideline for touch targets)
@@ -127,11 +122,11 @@ test.describe('Responsive Design', () => {
 		await page.setViewportSize({ width: 700, height: 1000 });
 
 		// Game grid should still be visible
-		await expect(page.locator('.grid.two')).toBeVisible();
-		await expect.poll(() => columnCount(page)).toBe(1);
+		await expect(page.locator('.game-cards-grid')).toBeVisible();
+		await expect.poll(() => columnCount(page)).toBe(2);
 
 		// Cards should be visible and inside the viewport
-		const cards = page.locator('[data-testid^="game-card-"]');
+		const cards = page.locator('.game-card');
 		expect(await cards.count()).toBeGreaterThan(0);
 		for (let i = 0; i < (await cards.count()); i++) {
 			const box = await cards.nth(i).boundingBox();

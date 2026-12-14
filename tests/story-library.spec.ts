@@ -151,10 +151,7 @@ const currentRound = (page: Page) => page.locator('[data-testid="story-round"]:n
 
 /** Open a story from the library: a tap on touch projects, a click elsewhere */
 async function openStory(page: Page, hasText: string, touch = false) {
-	const open = page
-		.getByTestId('story-card')
-		.filter({ hasText })
-		.getByRole('button', { name: /Read story/ });
+	const open = page.getByTestId('story-card').filter({ hasText }).locator('.card-open');
 	if (touch) await open.tap();
 	else await open.click();
 	await expect(page.getByTestId('story-mode')).toBeVisible();

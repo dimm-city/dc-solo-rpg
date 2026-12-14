@@ -29,12 +29,8 @@ test.describe('Accessibility', () => {
 	});
 
 	test('should have accessible names on game card buttons', async ({ page }) => {
-		const playButtons = page
-			.locator('[data-testid^="game-card-"]')
-			.getByRole('button', { name: 'Play' });
-		expect(await playButtons.count()).toBe(
-			await page.locator('[data-testid^="game-card-"]').count()
-		);
+		const playButtons = page.locator('.game-card').getByRole('button', { name: 'Play' });
+		expect(await playButtons.count()).toBe(await page.locator('.game-card').count());
 
 		// Each Play button is described by its game's title
 		for (const button of await playButtons.all()) {
@@ -68,10 +64,7 @@ test.describe('Accessibility', () => {
 		await last.focus();
 		await page.keyboard.press('Tab');
 
-		const playButton = page
-			.locator('[data-testid^="game-card-"]')
-			.first()
-			.getByRole('button', { name: 'Play' });
+		const playButton = page.locator('.game-card').first().getByRole('button', { name: 'Play' });
 		await expect(playButton).toBeFocused();
 		await expect(playButton).toHaveAttribute('data-dc-focus');
 
@@ -179,7 +172,7 @@ test.describe('Accessibility', () => {
 	});
 
 	test('should support keyboard navigation through all interactive elements', async ({ page }) => {
-		const cardCount = await page.locator('[data-testid^="game-card-"]').count();
+		const cardCount = await page.locator('.game-card').count();
 		const visited: string[] = [];
 		const headerStops =
 			page.viewportSize()!.width >= 900
@@ -209,8 +202,8 @@ test.describe('Accessibility', () => {
 		const headings = page.locator('h1, h2, h3, h4, h5, h6');
 		expect(await headings.count()).toBeGreaterThan(0);
 
-		const titles = page.locator('[data-testid^="game-card-"] h3');
-		expect(await titles.count()).toBe(await page.locator('[data-testid^="game-card-"]').count());
+		const titles = page.locator('.game-card h3.game-card-title');
+		expect(await titles.count()).toBe(await page.locator('.game-card').count());
 	});
 
 	test('should have alt text on logo image', async ({ page }) => {
@@ -223,7 +216,7 @@ test.describe('Accessibility', () => {
 
 	test('should respect reduced motion preference', async ({ page }) => {
 		// Without the preference the cards fade in with an animation
-		const firstCard = page.locator('[data-testid^="game-card-"]').first();
+		const firstCard = page.locator('.game-card').first();
 		await expect
 			.poll(() => firstCard.evaluate((el) => window.getComputedStyle(el).animationName))
 			.not.toBe('none');
@@ -236,9 +229,9 @@ test.describe('Accessibility', () => {
 		await expect(page.getByTestId('home-page')).toBeVisible();
 
 		// In reduced motion mode, animations should be 'none'
-		await expect(page.locator('[data-testid^="game-card-"]').first()).toBeVisible();
+		await expect(page.locator('.game-card').first()).toBeVisible();
 		const animationName = await page
-			.locator('[data-testid^="game-card-"]')
+			.locator('.game-card')
 			.first()
 			.evaluate((el) => window.getComputedStyle(el).animationName);
 		expect(animationName).toBe('none');

@@ -51,10 +51,7 @@ test.describe('Integration and Edge Cases', () => {
 	test('should handle starting a game, going back and starting again', async ({ page }) => {
 		await openHomePage(page);
 
-		const firstStart = page
-			.locator('[data-testid^="game-card-"]')
-			.first()
-			.getByRole('button', { name: 'Play' });
+		const firstStart = page.locator('.game-card').first().getByRole('button', { name: 'Play' });
 
 		// Start the game and come back via the browser's back button
 		await firstStart.click();
@@ -64,11 +61,7 @@ test.describe('Integration and Edge Cases', () => {
 		await expect(page.getByTestId('home-page')).toBeVisible();
 
 		// Start it again and it works normally
-		await page
-			.locator('[data-testid^="game-card-"]')
-			.first()
-			.getByRole('button', { name: 'Play' })
-			.click();
+		await page.locator('.game-card').first().getByRole('button', { name: 'Play' }).click();
 		await expect(page).toHaveURL(/\/game\/[a-z0-9-]+$/);
 		await expect(page.getByTestId('screen-showIntro')).toBeVisible();
 	});
@@ -125,14 +118,14 @@ test.describe('Integration and Edge Cases', () => {
 		await openHomePage(page);
 		await addSecondGameCard(page);
 
-		const cards = page.locator('[data-testid^="game-card-"]');
+		const cards = page.locator('.game-card');
 		expect(await cards.count()).toBeGreaterThanOrEqual(2);
 
 		// Clicking around the card bodies in quick succession does nothing (no selection,
 		// no confirmation); only the Play button acts.
-		await cards.nth(0).locator('h3').click();
-		await cards.nth(1).locator('h3').click();
-		await cards.nth(0).locator('h3').click();
+		await cards.nth(0).locator('.game-card-title').click();
+		await cards.nth(1).locator('.game-card-title').click();
+		await cards.nth(0).locator('.game-card-title').click();
 
 		await expect(page.getByRole('dialog')).toHaveCount(0);
 		await expect(page).toHaveURL(/\/$/);
@@ -143,7 +136,7 @@ test.describe('Integration and Edge Cases', () => {
 		await openHomePage(page);
 
 		// Verify games are loaded
-		const gameCards = page.locator('[data-testid^="game-card-"]');
+		const gameCards = page.locator('.game-card');
 		await expect(gameCards.first()).toBeVisible();
 		const count = await gameCards.count();
 
@@ -152,8 +145,8 @@ test.describe('Integration and Edge Cases', () => {
 		// Each card should have title and subtitle
 		for (let i = 0; i < count; i++) {
 			const card = gameCards.nth(i);
-			await expect(card.locator('h3')).toBeVisible();
-			await expect(card.locator('.tagline')).toBeVisible();
+			await expect(card.locator('.game-card-title')).toBeVisible();
+			await expect(card.locator('.game-subtitle')).toBeVisible();
 		}
 	});
 
@@ -192,7 +185,7 @@ test.describe('Integration and Edge Cases', () => {
 		});
 
 		await openHomePage(page);
-		await expect(page.locator('[data-testid^="game-card-"]').first()).toBeVisible();
+		await expect(page.locator('.game-card').first()).toBeVisible();
 
 		// ERR_TUNNEL_CONNECTION_FAILED is the Google Fonts stylesheet on networks that block it, not the app
 		const appErrors = errors.filter((text) => !text.includes('net::ERR_TUNNEL_CONNECTION_FAILED'));
