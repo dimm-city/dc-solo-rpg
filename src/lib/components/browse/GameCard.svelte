@@ -215,6 +215,13 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* The story's title: a word never breaks inside, and a long one is sized to fit the card at
+	   any text size (the library's card title breaks a word that is wider than the card) */
+	:global([data-dc='card'][data-dc='card'] .title) {
+		overflow-wrap: normal;
+		font-size: min(var(--dc-size-5), 7.5vw);
+	}
+
 	/* Read story, and the overflow menu at the row's end */
 	.card-actions {
 		display: flex;
@@ -226,8 +233,8 @@
 
 	.card-actions > :global([data-dc='button-row']) {
 		margin-block-start: 0;
-		min-width: 0;
-		max-width: 100%;
+		/* Wide enough for the longest word at any text size, so the label wraps at spaces */
+		min-width: 7rem;
 	}
 
 	.card-menu {

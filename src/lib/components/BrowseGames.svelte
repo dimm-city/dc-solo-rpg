@@ -174,7 +174,10 @@
 		text-transform: var(--dc-type-heading-case);
 		text-shadow: none;
 		color: var(--dc-text-title);
-		overflow-wrap: break-word;
+		/* The longest word fits the screen at any text size, so it never breaks inside */
+		font-size: min(var(--dc-size-8), 12vw);
+		overflow-wrap: normal;
+		word-break: normal;
 	}
 
 	.subtitle {
