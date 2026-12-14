@@ -56,9 +56,24 @@
 			min-width: 0;
 		}
 
+		/* Pinned to the foot of the screen when the screen scrolls (large text), on a plate (while it scrolls) so
+		   the HUD does not show through its gaps */
 		.dock-toolbar {
 			grid-area: toolbar-area;
 			min-width: 0;
+			position: sticky;
+			/* Measured from the scroll box's padding edge, which is the screen's inset already */
+			bottom: 0;
+			z-index: 3;
+		}
+
+		:global(.scrolls) .dock-toolbar::before {
+			content: '';
+			position: absolute;
+			inset: calc(-1 * var(--dc-space-sm)) calc(-1 * var(--dc-space-sm))
+				calc(-1 * max(var(--dc-space-sm), var(--safe-bottom, 0px)));
+			background: var(--dc-surface-page);
+			z-index: -1;
 		}
 
 		/* The frame alone is mirrored: the 18px bevels on top, facing the board */

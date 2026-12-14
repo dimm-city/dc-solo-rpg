@@ -358,13 +358,6 @@
 </div>
 
 <style>
-	/* Large text: never fewer than two cells to a row, so the six cells stay three rows tall
-	   and the step button stays on the screen (the game screen does not scroll). The library's own
-	   knob, a listed deviation. */
-	.status-hud {
-		--dcg-hud-cell-min: min(6.5rem, 46cqw);
-	}
-
 	/* The game's own marks in a cell's foot: skulls, suits and the roll modifiers, unlit
 	   until they count */
 	.skull,
@@ -585,9 +578,20 @@
 		}
 
 		.pip,
-		.mod {
+		.pip.hearts,
+		.pip.diamonds,
+		.mod,
+		.mod.lucid.on,
+		.mod.surreal.on {
 			opacity: 1;
 			color: CanvasText;
+			filter: none;
+		}
+
+		/* The feedback is colour and movement: a Canvas wash would dim the digits */
+		:global(.dcg-hud-cell[data-hud-fx]::before),
+		:global(.dcg-hud-cell[data-hud-fx]::after) {
+			display: none;
 		}
 
 		.pip:not(.lit),

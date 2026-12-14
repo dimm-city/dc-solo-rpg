@@ -795,16 +795,18 @@
 		}
 	}
 
-	/* Large text on a phone (the bar under 18rem, which it never is at the default size: 304px
-	   is 19rem): the controls on one line, each side as wide as its own, and the title on a
-	   line of its own under them, so the round's label never runs under it */
-	@container bar (max-width: 18rem) {
+	/* Large text, or a 320px phone (the bar under 21rem: 336px; 288px is 18rem, a 304px bar 19rem):
+	   the controls on one line, each side as wide as its own, and the title on a line of its own
+	   under them, so the round's label never runs under it */
+	@container bar (max-width: 21rem) {
 		.player-round-bar {
 			/* The touch target stays 44px here: in rem it would double with the text and the two
 			   groups (2 x 88px + the round) would no longer fit the bar */
 			--dc-target-min: 44px;
+			--hdr-inset: var(--dc-space-xs);
 			grid-template-columns: max-content minmax(0, 1fr) max-content;
 			row-gap: 0;
+			column-gap: 0;
 		}
 
 		.bar-start {
