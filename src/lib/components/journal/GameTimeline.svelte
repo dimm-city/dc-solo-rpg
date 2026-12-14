@@ -54,7 +54,7 @@
 		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: rgba(255, 255, 255, 0.88);
+		color: var(--dc-text-body);
 	}
 
 	/* Each round hangs off one rail */
@@ -62,7 +62,7 @@
 		position: relative;
 		margin: 0;
 		padding: 0 0 var(--dc-space-sm) var(--dc-space-md);
-		border-left: 2px solid rgba(255, 255, 255, 0.14);
+		border-left: 2px solid var(--dcg-dialog-divider);
 	}
 
 	.tl-round + .tl-round {
@@ -77,7 +77,7 @@
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		background: rgba(255, 255, 255, 0.4);
+		background: var(--dc-text-muted);
 	}
 
 	.tl-round + .tl-round::before {
@@ -86,14 +86,12 @@
 
 	.tl-title {
 		margin: 0 0 var(--dc-space-xs);
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
+		font: var(--dc-type-label);
 		line-height: 1.4;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 		text-shadow: none;
-		color: rgba(255, 255, 255, 0.72);
+		color: var(--dc-text-muted);
 	}
 
 	.tl-events {
@@ -113,7 +111,7 @@
 	.tl-label {
 		font-family: var(--dcg-font-mono);
 		font-size: 1rem;
-		color: var(--event-accent, rgba(255, 255, 255, 0.72));
+		color: var(--event-accent, var(--dc-text-muted));
 	}
 
 	/* One clause, kept whole: the separator ends its line, never starts the next */
@@ -129,7 +127,7 @@
 	}
 
 	.tl-sep {
-		color: rgba(255, 255, 255, 0.5);
+		color: var(--dc-text-muted);
 	}
 
 	/* The ending may be an author's own sentence: let it wrap like prose */
@@ -157,21 +155,19 @@
 		text-wrap: pretty;
 	}
 	.tl-event[data-kind='end'] .tl-label {
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 	}
 	/* A won run ends in the escape's colour */
 	:global(.journal-sheet.won) .tl-event[data-kind='end'] {
-		--event-accent: #00ff64;
+		--event-accent: var(--dc-success);
 	}
 
 	.tl-quiet {
 		margin: 0;
 		padding: 0.125rem 0;
 		font-style: italic;
-		color: rgba(255, 255, 255, 0.5);
+		color: var(--dc-text-muted);
 	}
 </style>

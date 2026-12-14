@@ -59,7 +59,7 @@
 		height: 100%;
 		background: linear-gradient(90deg, var(--dc-accent-alt), var(--dc-link));
 		transform-origin: left center;
-		transition: transform 200ms cubic-bezier(0.4, 0, 0.6, 1);
+		transition: transform var(--dc-dur-enter) cubic-bezier(0.4, 0, 0.6, 1);
 	}
 
 	.progress-markers {
@@ -77,22 +77,22 @@
 
 	.progress-marker {
 		position: relative;
-		min-width: 44px;
-		height: 44px;
-		min-height: 44px;
+		min-width: var(--dc-target-min);
+		height: var(--dc-target-min);
+		min-height: var(--dc-target-min);
 		padding: 0 6px;
 		background: rgba(255, 255, 255, 0.04);
 		border: 1px solid rgba(255, 255, 255, 0.2);
 		border-radius: 4px;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		cursor: pointer;
 		transition:
-			background-color 150ms ease-out,
-			border-color 150ms ease-out;
+			background-color var(--dc-dur-state) ease-out,
+			border-color var(--dc-dur-state) ease-out;
 	}
 
 	.progress-marker.written::after {
@@ -112,9 +112,9 @@
 	}
 
 	.progress-marker.active {
-		background: rgba(0, 255, 255, 0.16);
+		background: color-mix(in srgb, var(--dc-link) 16%, transparent);
 		border-color: var(--dc-link);
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	/* Phones, and landscape phones: the track is enough; Previous / Next sit at the bottom */

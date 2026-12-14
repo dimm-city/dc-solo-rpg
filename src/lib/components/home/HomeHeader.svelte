@@ -217,10 +217,10 @@
 			max(clamp(var(--dc-space-md), 3vw, var(--dc-space-xl)), env(safe-area-inset-right, 0px))
 			var(--dc-space-sm)
 			max(clamp(var(--dc-space-md), 3vw, var(--dc-space-xl)), env(safe-area-inset-left, 0px));
-		background: rgba(5, 7, 13, 0.55);
+		background: color-mix(in srgb, var(--dc-surface-page) 55%, transparent);
 		backdrop-filter: blur(16px);
 		-webkit-backdrop-filter: blur(16px);
-		border-bottom: 1px solid rgba(0, 255, 255, 0.12);
+		border-bottom: 1px solid color-mix(in srgb, var(--dc-link) 12%, transparent);
 	}
 
 	.header-logo {
@@ -233,7 +233,6 @@
 	.logo-dice {
 		width: 48px;
 		height: 48px;
-		filter: drop-shadow(0 0 10px rgba(217, 70, 239, 0.55));
 	}
 
 	.brand {
@@ -254,10 +253,9 @@
 	/* The maker line: 12px, and light enough to hold 4.5:1 even over the logo's glow */
 	.maker {
 		font: var(--dc-type-label);
-		font-size: 0.75rem;
 		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
-		color: #b4c4d6;
+		color: var(--dc-text-body);
 	}
 
 	.header-nav {
@@ -284,16 +282,15 @@
 		   further out to clear a border nobody sees */
 		border: 1px solid transparent;
 		border-radius: 4px;
-		color: #e2e9f2;
+		color: var(--dc-text-body);
 		font: var(--dc-type-label);
-		font-size: 0.75rem;
 		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		cursor: pointer;
 		transition:
-			color 120ms ease-out,
-			border-color 120ms ease-out,
-			background-color 120ms ease-out;
+			color var(--dc-dur-state) ease-out,
+			border-color var(--dc-dur-state) ease-out,
+			background-color var(--dc-dur-state) ease-out;
 	}
 
 	.header-button svg {
@@ -302,9 +299,9 @@
 
 	.header-button:hover,
 	.header-button[aria-expanded='true'] {
-		color: #fff;
-		border-color: rgba(0, 255, 255, 0.4);
-		background: rgba(0, 255, 255, 0.08);
+		color: var(--dc-text-strong);
+		border-color: color-mix(in srgb, var(--dc-link) 40%, transparent);
+		background: color-mix(in srgb, var(--dc-link) 8%, transparent);
 	}
 
 	.hamburger-button {
@@ -322,10 +319,6 @@
 		transition: transform var(--dc-dur-state) var(--dc-ease-enter);
 	}
 
-	.hamburger-button svg {
-		filter: drop-shadow(0 0 4px var(--dc-accent));
-	}
-
 	.hamburger-button:hover {
 		color: var(--dc-link);
 		transform: scale(1.1);
@@ -339,12 +332,10 @@
 		min-width: 220px;
 		/* 8px: the items' marks (5px out) keep 3px from the panel's border */
 		padding: calc(var(--dc-focus-room) + 3px);
-		background: rgba(8, 12, 22, 0.97);
-		border: 1px solid rgba(0, 255, 255, 0.5);
+		background: color-mix(in srgb, var(--dcg-dialog-surface) 97%, transparent);
+		border: 1px solid color-mix(in srgb, var(--dc-link) 50%, transparent);
 		border-radius: 6px;
-		box-shadow:
-			0 0 20px rgba(0, 255, 255, 0.18),
-			0 12px 32px rgba(0, 0, 0, 0.6);
+		box-shadow: var(--dcg-dialog-shadow);
 	}
 
 	.mobile-menu-item {
@@ -357,14 +348,14 @@
 		background: transparent;
 		border: none;
 		border-radius: 4px;
-		color: #e2e9f2;
+		color: var(--dc-text-body);
 		font: var(--dc-type-label);
 		font-size: 0.875rem;
 		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		text-align: left;
 		cursor: pointer;
-		transition: background-color 120ms ease-out;
+		transition: background-color var(--dc-dur-state) ease-out;
 	}
 
 	.mobile-menu-item svg {
@@ -373,8 +364,8 @@
 	}
 
 	.mobile-menu-item:hover:not(:disabled) {
-		background: rgba(0, 255, 255, 0.1);
-		color: #fff;
+		background: color-mix(in srgb, var(--dc-link) 10%, transparent);
+		color: var(--dc-text-strong);
 	}
 
 	.mobile-menu-item:disabled {

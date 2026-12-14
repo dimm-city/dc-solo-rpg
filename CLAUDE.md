@@ -63,7 +63,7 @@ npm run prepublishOnly   # Pre-publish checks (runs automatically)
   - **`parsers/`** - Markdown game file parser (markdownParser.js)
   - **`configuration/`** - Game configuration objects and constants, and `appPath.js` (the path the app is mounted at)
   - **`utils/`** - Utility functions (logger, timing)
-  - **`styles.css`**, **`game.css`** - The global stylesheet (imported by `AppShell`, exported as `@dimm-city/dc-solo-rpg/styles.css`) and the game container's custom properties (imported by `GameScreen`)
+  - **`styles.css`** - The global stylesheet (imported by `AppShell`, exported as `@dimm-city/dc-solo-rpg/styles.css`). The game screen takes its custom properties from the library's game theme (`@dimm-city/ui/game`), not a Solo file
   - **`assets/`** - Files the components and the stylesheet import, so they ship with the package: the logo (`d20-150.png`), the Kings skull and the dice theme previews (`dice-previews/`)
 
 - **`src/routes/`** - SvelteKit routes (the standalone app)

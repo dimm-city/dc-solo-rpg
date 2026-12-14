@@ -94,7 +94,9 @@ describe('StepAction', () => {
 		expect(line.classList.contains('paused')).toBe(false);
 		// Decorative only: the label and accessible name are unchanged
 		expect(getByTestId('c-button').getAttribute('aria-label')).toBe('Open your journal');
-		expect(container.querySelector('.label-main').textContent).toBe('Open your journal');
+		expect(container.querySelector('.dc-button__swapped').textContent.trim()).toBe(
+			'Open your journal'
+		);
 	});
 
 	it('shows a full, dim line while the hold waits for the voice', () => {

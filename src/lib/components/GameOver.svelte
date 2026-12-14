@@ -137,7 +137,7 @@
 			transparent 4px
 		);
 		pointer-events: none;
-		animation: scan 10s linear infinite;
+		animation: scan var(--dcg-dur-ambient) linear infinite;
 	}
 
 	@keyframes scan {
@@ -159,11 +159,9 @@
 	}
 
 	.drain-label {
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 	}
 
 	.drain-value {
@@ -202,10 +200,7 @@
 	/* The title arrives as one word: 400ms fade plus an 8px rise */
 	.game-over-title {
 		margin: 0;
-		font-family: var(--dc-font-title);
-		font-weight: normal;
-		font-size: clamp(2rem, 9vw, 4rem);
-		line-height: 1.1;
+		font: var(--dc-type-title);
 		max-inline-size: 100%;
 		overflow-wrap: break-word;
 		text-align: center;
@@ -213,14 +208,14 @@
 		letter-spacing: 0.05em;
 		color: var(--ending-accent);
 		text-shadow: var(--dcg-glow-title);
-		animation: rise-in 400ms cubic-bezier(0.33, 1, 0.68, 1) 100ms both;
+		animation: rise-in var(--dc-dur-beat) var(--dc-ease-enter) 100ms both;
 	}
 
 	.game-over-message,
 	.game-over-recap,
 	.afterword,
 	.game-over-button {
-		animation: rise-in 200ms cubic-bezier(0.33, 1, 0.68, 1) both;
+		animation: rise-in var(--dc-dur-enter) var(--dc-ease-enter) both;
 	}
 
 	.game-over-message {
@@ -257,9 +252,7 @@
 
 	.game-over-message p {
 		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 1.125rem;
-		line-height: 1.55;
+		font: var(--dc-type-lead);
 		color: var(--dc-text-body);
 		text-wrap: balance;
 	}
@@ -280,11 +273,9 @@
 		margin: 0;
 		max-width: 34rem;
 		text-align: center;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
+		font: var(--dc-type-body);
 		font-style: italic;
-		line-height: 1.6;
-		color: rgba(255, 255, 255, 0.8);
+		color: var(--dc-text-body);
 		text-wrap: balance;
 	}
 

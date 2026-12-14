@@ -16,7 +16,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { appPath } from '#lib/configuration/appPath.js';
-	import { ErrorScreen, GameLayout } from '@dimm-city/ui/game';
+	import { ErrorScreen, GameLayout, Loading } from '@dimm-city/ui/game';
 
 	/** @type {{ slug?: string, player?: { name: string } | null }} */
 	let { slug, player } = $props();
@@ -78,9 +78,7 @@
 			<Game systemSettings={{ player: who, availableDiceThemes }} />
 		</div>
 	{:else}
-		<div class="loading-screen">
-			<p>Loading the game…</p>
-		</div>
+		<Loading label="Loading the game…" />
 	{/if}
 </GameLayout>
 
@@ -90,16 +88,5 @@
 		height: 100%;
 		display: flex;
 		flex-direction: column;
-	}
-
-	.loading-screen {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		height: 100vh;
-		padding: var(--dc-space-xl);
-		text-align: center;
-		color: var(--dc-text-body);
 	}
 </style>

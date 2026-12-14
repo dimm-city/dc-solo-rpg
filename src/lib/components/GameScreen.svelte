@@ -6,7 +6,6 @@
 	import { appPath } from '../configuration/appPath.js';
 	import { marked } from 'marked';
 	import { sanitizeHtml } from '../utils/sanitizeHtml.js';
-	import '../game.css';
 	import { getAudioSettings, getGameplaySettings, speak } from '../stores/audioStore.svelte.js';
 	import { autoAdvance, autoRoll } from '../utils/autoPlay.js';
 	import { ANIMATION_DURATION } from '../constants/animations.js';
@@ -390,12 +389,12 @@
 		// Held at its largest for the step, so a button that loses a line mid-step ("Rolling…")
 		// never lets the panel grow down and back
 		const key = `${currentScreen}|${window.innerWidth}x${window.innerHeight}`;
-		const reserve = Math.max(
-			0,
-			Math.round(
-				mainScreenEl.getBoundingClientRect().bottom - stepAnchorEl.getBoundingClientRect().top
-			)
-		);
+		// On a portrait phone the slot is pinned (fixed) while the table scrolls, so the reserve is
+		// read from the slot, which ends where the table ends, not from the table's edge
+		const end = window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches
+			? (stepSlotEl ?? mainScreenEl).getBoundingClientRect().bottom
+			: mainScreenEl.getBoundingClientRect().bottom;
+		const reserve = Math.max(0, Math.round(end - stepAnchorEl.getBoundingClientRect().top));
 		// Written in the next frame, so the observer's own callback never resizes what it watches
 		requestAnimationFrame(() => {
 			const next = key === reserveFor ? Math.max(anchorReserve, reserve) : reserve;
@@ -414,6 +413,55 @@
 		observer.observe(mainScreenEl);
 		observer.observe(stepAnchorEl);
 		return () => observer.disconnect();
+	});
+	// The table's own height: the readout at its natural height (its text never scrolls inside)
+	// plus the step anchor's reserve under it. On a phone the screen scrolls, the bar and the step
+	// button pinned, so large text never squeezes the readout or pushes the button off the screen;
+	// the HUD scrolls away.
+	let tableMin = $state(0);
+	let barH = $state(0);
+	let scrolls = $state(false);
+	function measureTable() {
+		const panel = mainScreenEl?.querySelector('.context-text-background');
+		const readout = panel?.querySelector('.readout');
+		const stack = panel?.querySelector('.context-stack');
+		if (!panel || !readout || !stack) {
+			// No readout yet (the intro): the pinned step button still stands above the bar
+			const barOnly =
+				mainScreenEl?.parentElement?.querySelector('.dock-toolbar')?.offsetHeight ?? 0;
+			requestAnimationFrame(() => {
+				tableMin = 0;
+				if (barOnly !== barH) barH = barOnly;
+			});
+			return;
+		}
+		const style = getComputedStyle(panel);
+		const clipped = Math.max(0, stack.scrollHeight - stack.clientHeight);
+		const need = Math.ceil(
+			parseFloat(style.paddingTop) + readout.offsetHeight + clipped + parseFloat(style.bottom)
+		);
+		const layer = mainScreenEl.parentElement;
+		const bar = layer?.querySelector('.dock-toolbar')?.offsetHeight ?? 0;
+		const over = !!layer && layer.scrollHeight > layer.clientHeight + 1;
+		requestAnimationFrame(() => {
+			if (over !== scrolls) scrolls = over;
+			if (Math.abs(need - tableMin) > 1) tableMin = need;
+			if (bar !== barH) barH = bar;
+		});
+	}
+	$effect(() => {
+		if (!mainScreenEl) return;
+		measureTable();
+		if (typeof ResizeObserver === 'undefined') return;
+		const observer = new ResizeObserver(measureTable);
+		observer.observe(mainScreenEl);
+		const mutations = new MutationObserver(measureTable);
+		mutations.observe(mainScreenEl, { childList: true, subtree: true, characterData: true });
+		document.fonts?.ready.then(measureTable);
+		return () => {
+			observer.disconnect();
+			mutations.disconnect();
+		};
 	});
 	// The reduced-motion roll's band, measured as it appears: from 12px under the readout (and
 	// its notice tab) to 12px above the step anchor as it is now. With large text the readout
@@ -1040,7 +1088,13 @@
 			<!-- The table stays mounted under the intro, so the hand-off never goes through black.
 			     Under the intro all of it is hidden but the step slot, whose button begins the game. -->
 			<!-- UI Content Layer -->
-			<div class="ui-content-layer" class:behind-intro={currentScreen == 'showIntro'}>
+			<div
+				class="ui-content-layer"
+				class:behind-intro={currentScreen == 'showIntro'}
+				class:scrolls
+				style:--table-min="{tableMin}px"
+				style:--bar-h="{barH}px"
+			>
 				{#if step && currentScreen != 'showIntro'}
 					<!-- AC-03: the first tab stop skips the header and goes to the step button -->
 					<a class="skip-link" href="#step-action" onclick={skipToStep}>Skip to action</a>
@@ -1061,7 +1115,7 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<!-- svelte-ignore a11y_no_static_element_interactions -->
 				<div
-					class="main-screen-area dc-table-bg"
+					class="main-screen-area"
 					bind:this={mainScreenEl}
 					style:--anchor-reserve="{anchorReserve}px"
 					onclick={handleScreenClick}
@@ -1224,11 +1278,11 @@
 	/* AC-03: hidden until focused, then a visible chip at the top of the table */
 	.skip-link {
 		position: absolute;
-		top: 0.5rem;
-		left: max(0.5rem, env(safe-area-inset-left, 0px));
+		top: var(--dc-space-sm);
+		left: max(var(--dc-space-sm), env(safe-area-inset-left, 0px));
 		z-index: 300;
-		padding: 0.5rem 0.75rem;
-		background: #08080f;
+		padding: var(--dc-space-sm) 0.75rem;
+		background: var(--dc-surface-page);
 		color: var(--dc-link);
 		border: 2px solid var(--dc-link);
 		font-family: var(--dc-font-body);
@@ -1242,7 +1296,7 @@
 		outline: none;
 		/* It floats over the HUD, and no spot on a phone is clear of a border: a dark halo wider
 		   than its marks (5px out), so they stand on its own plate, never on the HUD's edge */
-		box-shadow: 0 0 0 calc(var(--dc-focus-room) + 4px) #08080f;
+		box-shadow: 0 0 0 calc(var(--dc-focus-room) + 4px) var(--dc-surface-page);
 	}
 
 	/* The step button sits at the bottom of the table, above the dice */
@@ -1433,11 +1487,13 @@
 		cursor: pointer;
 	}
 
+	/* The intro's headings keep the look they had under Solo's old global heading rules */
 	.intro-story-container .content h1 {
-		font-size: var(--text-2xl);
-		margin-bottom: var(--dc-space-md);
+		font: 400 var(--text-2xl) / 1.25 var(--dc-font-title);
+		margin: 0 0 var(--dc-space-md);
 		color: var(--dc-link);
 		letter-spacing: var(--dc-type-heading-tracking);
+		text-transform: uppercase;
 		word-spacing: var(--dc-type-heading-word-spacing);
 		text-wrap: balance;
 		text-shadow: var(--dcg-glow-title);
@@ -1446,16 +1502,15 @@
 	/* MN-07: section headings under 28px are the UI face (Inter 600, uppercase), not the
 	   display face, which misreads at small sizes */
 	.intro-story-container .content :global(:is(h2, h3)) {
-		font-family: var(--dc-font-label);
-		font-weight: var(--font-ui-weight, 600);
-		letter-spacing: var(--tracking-ui, 0.08em);
+		font: 600 var(--text-xl) / 1.25 var(--dc-font-label);
+		color: var(--dc-accent);
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		text-shadow: none;
-		margin-bottom: var(--dc-space-xs);
+		margin: 0 0 var(--dc-space-xs);
 	}
 
 	.intro-story-container .content :global(h2) {
-		font-size: var(--text-xl);
 		margin-top: var(--dc-space-lg);
 	}
 
@@ -1553,12 +1608,6 @@
 		align-items: center;
 	}
 
-	.dc-table-bg {
-		border-radius: var(--solo-default-border-radius);
-		/* Background removed to show neural network animation on all screens */
-		background: transparent;
-	}
-
 	/* The header and the one-row HUD. AN-05: the block fades in once (200ms) or,
 	   at game start, with the table as the intro leaves; nothing in it slides. */
 	.status-display-area {
@@ -1605,6 +1654,36 @@
 	@media (max-width: 600px) and (orientation: portrait) {
 		.ui-content-layer {
 			padding-top: max(var(--dc-space-sm), env(safe-area-inset-top, 0px));
+			/* The HUD as tall as it is, the table at least as tall as its readout at its natural
+			   height (and the step button); when they do not fit, the screen scrolls, the HUD
+			   away first, and the bar and the step button stay put */
+			grid-template-rows: min-content minmax(var(--table-min, 0px), 1fr) min-content;
+			overflow-x: hidden;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+
+		/* Pinned over the table, just above the bar, wherever the screen is scrolled to; the table
+		   keeps its reserve for it (--anchor-reserve) */
+		/* While the screen scrolls, the button and its hint stand on a plate, so the HUD or the
+		   readout does not show through them */
+		.scrolls .step-slot::before {
+			content: '';
+			position: absolute;
+			inset: -6px calc(-1 * var(--dc-space-sm)) 0;
+			background: var(--dc-surface-page);
+			z-index: -1;
+		}
+
+		.step-slot {
+			position: fixed;
+			left: max(var(--dc-space-sm), env(safe-area-inset-left, 0px));
+			right: max(var(--dc-space-sm), env(safe-area-inset-right, 0px));
+			bottom: calc(
+				max(var(--dc-space-sm), var(--safe-bottom, 0px)) + var(--bar-h, 0px) + var(--dc-space-sm)
+			);
+			width: auto;
+			z-index: 2;
 		}
 
 		.status-display-area {

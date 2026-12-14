@@ -20,13 +20,9 @@
    ============================================ */
 
 :root {
-	--color-text-secondary: rgba(255, 255, 255, 0.85);
-
 	/* === TYPOGRAPHY === */
 	/* The faces, the sizes and the spacing are the library's (--dc-font-*, --dc-size-*,
 	   --dc-space-*, --dcg-font-mono and -led); what stays here is the game's own */
-	--font-ui-weight: 600;
-	--tracking-ui: 0.08em;
 	/* A seven-segment "1" lights only its right-hand segments, so a number led by a 1 ("/10")
 	   leaves an unlit gap; it pulls in by this much (the HUD's .hud-max and RunRecap's .max).
 	   Measured: the slash-to-ink gap of "/10" then matches "/20" within 0.5px at 360-1440px. */
@@ -46,16 +42,6 @@
 	/* 40px */
 	--text-4xl: 3.5rem;
 	/* 56px */
-
-	/* Line Heights */
-	--line-height-tight: 1.25;
-	--line-height-base: 1.5;
-	--line-height-relaxed: 1.75;
-
-	/* Letter Spacing */
-	--letter-spacing-wide: 0.05em;
-	--letter-spacing-wider: 0.1em;
-	--letter-spacing-widest: 0.15em;
 
 	/* === BORDERS === */
 	--border-width-default: 2px;
@@ -99,9 +85,7 @@ html {
 }
 
 body {
-	font-family: var(--dc-font-body);
-	font-size: var(--dc-size-3);
-	line-height: var(--line-height-base);
+	font: var(--dc-type-body);
 	color: var(--dc-text-body);
 	background: var(--dc-surface-page);
 	margin: 0;
@@ -130,77 +114,16 @@ body {
 }
 
 /* ============================================
-   TYPOGRAPHY - DIMM CITY STYLE
+   CONTROLS
    ============================================ */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	font-family: var(--dc-font-title);
-	font-weight: 400;
-	color: var(--dc-accent);
-	text-transform: uppercase;
-	letter-spacing: var(--letter-spacing-wider);
-	margin: 0;
-	/* FIX #2: Reset */
-	line-height: var(--line-height-tight);
-}
-
-h1 {
-	font-size: var(--text-4xl);
-	letter-spacing: var(--letter-spacing-widest);
-	margin-bottom: var(--dc-space-lg);
-	/* FIX #2 */
-}
-
-h2 {
-	font-size: var(--text-3xl);
-	margin-top: var(--dc-space-2xl);
-	/* FIX #2 */
-	margin-bottom: var(--dc-space-md);
-}
-
-h3 {
-	font-size: var(--text-2xl);
-	letter-spacing: var(--letter-spacing-wide);
-	margin-top: var(--dc-space-xl);
-	/* FIX #2 */
-	margin-bottom: var(--dc-space-md);
-}
-
-/* ============================================
-   CONTROLS AND SMALL TITLES
-   The display face is for screen titles of 28px and up. Buttons, labels and titles below
-   that use the UI face: Inter 600, uppercase, 0.08em.
-   ============================================ */
-
-h4,
-h5,
-h6 {
-	font-family: var(--dc-font-label);
-	font-weight: var(--font-ui-weight);
-	letter-spacing: var(--tracking-ui);
-}
 
 /* Buttons take the UI face instead of the browser's control font */
 button {
 	font-family: var(--dc-font-label);
 }
 
-h4 {
-	font-size: var(--text-xl);
-	color: var(--dc-text-body);
-	margin-top: var(--dc-space-lg);
-	/* FIX #2 */
-	margin-bottom: var(--dc-space-sm);
-}
-
 p {
 	margin: 0 0 var(--dc-space-md) 0;
-	color: var(--color-text-secondary);
 }
 
 /* visual-layout-s-09: body copy never ends on a lone short word (the browser rebalances the
@@ -274,70 +197,6 @@ main:has(.dcg-game-layout) {
 }
 
 /* ============================================
-   FORM INPUTS
-   ============================================ */
-
-input[type='text'],
-input[type='email'],
-input[type='password'],
-textarea,
-select {
-	width: 100%;
-	padding: var(--dc-space-sm) var(--dc-space-md);
-	font-family: var(--dc-font-body);
-	font-size: var(--dc-size-3);
-	color: var(--dc-text-body);
-	background: var(--dc-surface-page);
-	border: var(--border-width-default) solid var(--dc-accent-alt);
-	margin-bottom: var(--dc-space-md);
-	/* FIX #5 */
-	transition: all var(--dc-dur-state) var(--dc-ease-enter);
-}
-
-/* Select dropdown chevron indicator */
-select {
-	appearance: none;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300FFFF' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
-	background-repeat: no-repeat;
-	background-position: right 12px center;
-	padding-right: 36px;
-}
-
-input:hover,
-textarea:hover,
-select:hover {
-	border-color: var(--dc-accent);
-	box-shadow: var(--dcg-glow-accent);
-	/* FIX #5 */
-	cursor: pointer;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-	outline: none;
-	/* FIX #5 */
-	cursor: text;
-}
-
-input::placeholder,
-textarea::placeholder {
-	color: var(--dc-text-muted);
-}
-
-label {
-	display: block;
-	font-family: var(--dc-font-body);
-	font-size: var(--dc-size-2);
-	font-weight: 600;
-	color: #ffffff;
-	/* FIX #4: WCAG AA */
-	text-transform: uppercase;
-	letter-spacing: var(--letter-spacing-wide);
-	margin-bottom: var(--dc-space-sm);
-}
-
-/* ============================================
    FOOTER - REMOVED
    ============================================ */
 
@@ -361,7 +220,6 @@ ol {
 
 li {
 	margin-bottom: var(--dc-space-sm);
-	color: var(--color-text-secondary);
 }
 
 li strong {
@@ -385,21 +243,7 @@ a {
 }
 
 a:hover {
-	color: var(--dc-accent);
-	text-decoration-thickness: 2px;
-}
-
-/* ============================================
-   CODE
-   ============================================ */
-
-code {
-	font-family: monospace;
-	font-size: var(--dc-size-2);
-	color: var(--dc-success);
-	background: var(--dc-surface-sunken);
-	padding: var(--dc-space-xs) var(--dc-space-sm);
-	border: 1px solid var(--dc-accent-alt);
+	color: var(--dc-link-hover);
 }
 
 /* ============================================
@@ -478,77 +322,6 @@ button > svg {
 		background: white;
 		color: black;
 	}
-
-	button {
-		border: 2px solid black;
-		background: white;
-		color: black;
-	}
-}
-
-/* ============================================
-   ABOUT PAGE CRITICAL FIXES
-   ============================================ */
-
-/* CRITICAL FIX #1: Line Length Constraint (Issue #1)
-   Optimal readability: 45-75 characters per line
-   Using 65ch as the optimal target */
-article p,
-article li {
-	max-width: 65ch;
-}
-
-/* CRITICAL FIX #2: About Page Container Overflow (Issue #2)
-   Ensure all content is accessible with proper scrolling */
-article {
-	overflow-y: auto;
-	padding-bottom: var(--dc-space-xl);
-	/* Ensure bottom content is visible */
-}
-
-/* CRITICAL FIX #4: Restore Brand Yellow to About Page Headings (Issue #4)
-   Component-scoped styles override globals, need !important for specificity */
-article h1,
-article h2,
-article h3 {
-	color: var(--dc-accent) !important;
-}
-
-/* ============================================
-   FOCUS INDICATORS - WCAG 2.1 COMPLIANCE
-   ============================================ */
-
-/* CRITICAL FIX #5: Focus Indicators (Issue #5)
-   All interactive elements must have visible focus states
-   WCAG 2.1 Level AA requirement */
-
-/* Global focus indicator for all interactive elements */
-*:focus-visible {
-	outline: 3px solid var(--dc-focus);
-	outline-offset: 2px;
-}
-
-/* Buttons and links: no halo */
-button:focus-visible,
-a:focus-visible {
-	outline: 3px solid var(--dc-focus);
-	outline-offset: 3px;
-	box-shadow: none;
-}
-
-/* Form input focus - already has custom focus styles,
-   but adding :focus-visible for keyboard-only focus */
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-	outline: 3px solid var(--dc-focus);
-	outline-offset: 2px;
-	box-shadow: none;
-}
-
-/* Remove focus outline on mouse click, keep for keyboard navigation */
-*:focus:not(:focus-visible) {
-	outline: none;
 }
 
 /* Focus mark hosts round fields (focus.css): an input, a select or a range cannot hold the

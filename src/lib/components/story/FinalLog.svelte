@@ -38,19 +38,17 @@
 	.final-log {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
-		padding-top: 8px;
+		gap: var(--dc-space-md);
+		padding-top: var(--dc-space-sm);
 		font-family: var(--dc-font-body);
 	}
 
 	/* Same small label as "The end" above it (under 28px: Inter, not the display face) */
 	.final-log-title {
 		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 		text-shadow: none;
 		color: var(--dc-link);
 	}
@@ -59,18 +57,17 @@
 		max-width: var(--dc-measure);
 		font-size: 1.125rem;
 		line-height: 1.75;
-		color: #f2f5f9;
+		color: var(--dc-text-strong);
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}
 
 	.voice-label {
-		margin: 0 0 8px;
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: #aebbcc;
+		margin: 0 0 var(--dc-space-sm);
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
+		color: var(--dc-text-muted);
 	}
 
 	@media (max-width: 640px) {

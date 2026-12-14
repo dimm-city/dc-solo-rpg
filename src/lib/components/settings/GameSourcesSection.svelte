@@ -4,6 +4,8 @@
 	 * owner/repo (a folder and @branch are optional), see what each holds and when it was last
 	 * checked, refresh them all, or remove one. Uses the shared cm-* styles (settings-rows.css).
 	 */
+	import { Button } from '@dimm-city/ui';
+	import { on } from 'svelte/events';
 	import '../../settings-rows.css';
 	import {
 		getGameSources,
@@ -67,7 +69,7 @@
 					oninput={() => (error = '')}
 				/></span
 			>
-			<button data-dc-focus type="submit" class="cm-btn add-button">Add repository</button>
+			<Button variant="secondary" type="submit">Add repository</Button>
 		</div>
 		{#if error}
 			<p class="cm-error" role="alert">{error}</p>
@@ -105,15 +107,13 @@
 			{/each}
 		</ul>
 		<div class="source-actions">
-			<button
-				data-dc-focus
-				type="button"
-				class="cm-btn refresh-button"
-				onclick={() => refreshGameSources({ force: true })}
+			<Button
+				variant="secondary"
 				disabled={refreshing}
+				{@attach (button) => on(button, 'click', () => refreshGameSources({ force: true }))}
 			>
 				{refreshing ? 'Checking…' : 'Refresh now'}
-			</button>
+			</Button>
 			<p class="cm-help">
 				Removing a repository takes its games off the home screen; your saved games stay.
 			</p>
@@ -142,11 +142,6 @@
 		flex: 1 1 220px;
 	}
 
-	.add-button {
-		flex: 0 0 auto;
-		min-width: 140px;
-	}
-
 	.source-list {
 		margin: 16px 0 0;
 		padding: 0;
@@ -173,19 +168,19 @@
 		font-family: var(--dcg-font-mono);
 		font-size: 1rem;
 		line-height: 1.4;
-		color: #fff;
+		color: var(--dc-text-strong);
 		overflow-wrap: anywhere;
 	}
 
 	.source-branch {
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	.source-status {
 		margin: 4px 0 0;
 		font-size: 0.875rem;
 		line-height: 1.5;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	.source-status.failed {
@@ -216,16 +211,6 @@
 		align-items: center;
 		gap: 8px 16px;
 		margin-top: 16px;
-	}
-
-	.refresh-button {
-		flex: 0 0 auto;
-		min-width: 140px;
-	}
-
-	.refresh-button:disabled {
-		opacity: 0.6;
-		cursor: progress;
 	}
 
 	.source-actions .cm-help {

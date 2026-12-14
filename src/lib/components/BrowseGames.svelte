@@ -6,7 +6,9 @@
 
 	import SortControls from './browse/SortControls.svelte';
 	import GameCard from './browse/GameCard.svelte';
-	import { ConfirmDialog } from '@dimm-city/ui/game';
+	import { Button } from '@dimm-city/ui';
+	import { ConfirmDialog, Loading } from '@dimm-city/ui/game';
+	import { on } from 'svelte/events';
 	import { useSavedGames } from '#lib/composables/useSavedGames.svelte.js';
 	import { getStoryOutcome } from '#lib/utils/storyOutcome.js';
 	import { fade, fly } from 'svelte/transition';
@@ -72,13 +74,15 @@
 	<div class="browse-content">
 		{#if saves.isLoading}
 			<div class="loading-state" in:fade={{ duration: duration(ANIMATION_DURATION.NORMAL) }}>
-				<div class="loading-spinner"></div>
-				<p>Loading your stories…</p>
+				<Loading label="Loading your stories…" />
 			</div>
 		{:else if saves.error}
 			<div class="error-state" in:fade={{ duration: duration(ANIMATION_DURATION.NORMAL) }}>
 				<p class="error-message">{saves.error}</p>
-				<button class="text-button" onclick={saves.loadCompletedGames}>Try again</button>
+				<Button
+					variant="secondary"
+					{@attach (button) => on(button, 'click', saves.loadCompletedGames)}>Try again</Button
+				>
 			</div>
 		{:else if saves.sortedGames.length === 0}
 			<div class="empty-state" in:fade={{ duration: duration(ANIMATION_DURATION.NORMAL) }}>
@@ -89,11 +93,17 @@
 				{#if saves.completedGames.length === 0}
 					<h2>No stories yet</h2>
 					<p>Finish a game, win or lose, and its story is kept here to read again.</p>
-					<button class="text-button" onclick={onBack}>Choose a game</button>
+					<Button variant="secondary" {@attach (button) => on(button, 'click', onBack)}
+						>Choose a game</Button
+					>
 				{:else}
 					<h2>Nothing to show</h2>
 					<p>No stories match this filter.</p>
-					<button class="text-button" onclick={() => (saves.sortBy = 'recent')}>Show all</button>
+					<Button
+						variant="secondary"
+						{@attach (button) => on(button, 'click', () => (saves.sortBy = 'recent'))}
+						>Show all</Button
+					>
 				{/if}
 			</div>
 		{:else}
@@ -124,6 +134,8 @@
 
 <style>
 	.browse-games {
+		/* The line height the page gave it before the library took the text styles */
+		line-height: 1.5;
 		display: flex;
 		flex-direction: column;
 		/* Its own full-page scroller (the page body does not scroll). Absolute, so the library and
@@ -134,9 +146,9 @@
 		   (visual-layout-s-08) */
 		background: linear-gradient(
 			180deg,
-			rgba(10, 10, 10, 0.85),
-			rgba(26, 26, 26, 0.85),
-			rgba(10, 10, 10, 0.85)
+			color-mix(in srgb, var(--dc-surface-page) 85%, transparent),
+			color-mix(in srgb, var(--dc-surface-raised) 85%, transparent),
+			color-mix(in srgb, var(--dc-surface-page) 85%, transparent)
 		);
 		padding: var(--dc-space-xl) var(--dc-space-xl) var(--dc-space-2xl);
 		gap: var(--dc-space-lg);
@@ -195,6 +207,9 @@
 
 	.page-title {
 		margin: 0;
+		/* What the page's global h1 rule gave it before the library took the heading styles */
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
 		font-family: var(--dc-font-title);
 		font-size: clamp(1.75rem, 6vw, 2.5rem);
 		font-weight: 400;
@@ -214,8 +229,8 @@
 		max-width: 1200px;
 		margin: 0 auto;
 		min-height: 0;
-		font-size: 0.875rem;
-		color: #b8c5d6;
+		font: var(--dc-type-small);
+		color: var(--dc-text-body);
 	}
 
 	.notice:empty {
@@ -244,29 +259,12 @@
 		text-align: center;
 	}
 
-	.loading-spinner {
-		width: 48px;
-		height: 48px;
-		border: 3px solid rgba(255, 255, 255, 0.1);
-		border-top-color: var(--dc-accent-alt);
-		border-radius: 50%;
-		animation: spin 1s linear infinite;
-	}
-
-	@keyframes spin {
-		to {
-			transform: rotate(360deg);
-		}
-	}
-
-	.loading-state p,
 	.error-message,
 	.empty-state p {
 		max-width: 420px;
 		margin: 0;
-		font-size: 1rem;
-		line-height: 1.5;
-		color: #b8c5d6;
+		font: var(--dc-type-body);
+		color: var(--dc-text-body);
 	}
 
 	.empty-icon {
@@ -279,35 +277,14 @@
 		stroke-linejoin: round;
 	}
 
-	/* Below 28px the display face is hard to read: Inter for small headings (MN-07) */
 	.empty-state h2 {
 		margin: 0;
-		font-family: var(--dc-font-body);
-		font-size: 1.25rem;
-		font-weight: 600;
-		letter-spacing: 0.02em;
-		text-transform: none;
+		font: var(--dc-type-subheading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		word-spacing: var(--dc-type-heading-word-spacing);
+		text-transform: var(--dc-type-heading-case);
 		text-shadow: none;
-		color: #fff;
-	}
-
-	.text-button {
-		min-height: 44px;
-		margin-top: var(--dc-space-sm);
-		padding: 8px 20px;
-		background: transparent;
-		border: 1px solid var(--dc-link);
-		border-radius: 4px;
-		color: #fff;
-		font-family: var(--dc-font-body);
-		font-size: 1rem;
-		font-weight: 600;
-		cursor: pointer;
-		transition: background-color 150ms ease-out;
-	}
-
-	.text-button:hover {
-		background: rgba(0, 255, 255, 0.14);
+		color: var(--dc-text-heading);
 	}
 
 	.games-grid {
@@ -320,6 +297,11 @@
 	}
 
 	@media (max-width: 640px) {
+		.games-grid {
+			grid-template-columns: 1fr;
+			gap: var(--dc-space-md);
+		}
+
 		.browse-games {
 			padding: var(--dc-space-md) var(--dc-space-md) var(--dc-space-xl);
 			gap: var(--dc-space-md);
@@ -347,11 +329,6 @@
 
 		.subtitle {
 			font-size: 0.875rem;
-		}
-
-		.games-grid {
-			grid-template-columns: 1fr;
-			gap: var(--dc-space-md);
 		}
 	}
 
@@ -412,13 +389,8 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.back-button,
-		.text-button {
+		.back-button {
 			transition: none;
-		}
-
-		.loading-spinner {
-			animation: none;
 		}
 	}
 </style>

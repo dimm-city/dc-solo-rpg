@@ -22,7 +22,7 @@ export async function openHomePage(page: Page) {
 	await expect(page.getByTestId('home-page')).toBeVisible();
 	// The game cards appear once each game's save has been read, with Play or Continue already
 	// in place
-	await expect(page.locator('.game-card').first()).toBeVisible();
+	await expect(page.locator('[data-testid^="game-card-"]').first()).toBeVisible();
 }
 
 /**
@@ -130,5 +130,5 @@ export async function addSecondGameCard(page: Page) {
 			BUILT_IN_GAME.replace('title: Locked in the Tech District', 'title: Another Game')
 		)
 	});
-	await expect(page.locator('.game-card')).toHaveCount(2);
+	await expect(page.locator('[data-testid^="game-card-"]')).toHaveCount(2);
 }

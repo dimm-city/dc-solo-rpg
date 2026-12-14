@@ -45,28 +45,28 @@ test.describe('Game Selection Screen', () => {
 	test('should display game cards with key art, title, subtitle and a time estimate', async ({
 		page
 	}) => {
-		const cards = page.locator('.game-card');
+		const cards = page.locator('[data-testid^="game-card-"]');
 		expect(await cards.count()).toBeGreaterThan(0);
 
 		for (let i = 0; i < (await cards.count()); i++) {
 			const card = cards.nth(i);
-			await expect(card.locator('.key-art svg')).toBeVisible();
-			await expect(card.locator('.game-card-title')).not.toBeEmpty();
-			await expect(card.locator('.game-subtitle')).not.toBeEmpty();
-			await expect(card.locator('.game-meta')).toContainText('About 30 min');
+			await expect(card.locator('.dcg-game-card__art svg')).toBeVisible();
+			await expect(card.locator('h3')).not.toBeEmpty();
+			await expect(card.locator('.dcg-game-card__description')).not.toBeEmpty();
+			await expect(card.locator('.dcg-game-card__meta')).toContainText('About 30 min');
 		}
 	});
 
 	test("should take each subtitle from the game's own frontmatter", async ({ page }) => {
 		await expect(
-			page.getByTestId('game-card-ghost-in-the-machine').locator('.game-subtitle')
+			page.getByTestId('game-card-ghost-in-the-machine').locator('.dcg-game-card__description')
 		).toHaveText('A grab-and-go turned mad dash for the gate');
 		await expect(page.getByText('Begin your adventure')).toHaveCount(0);
 	});
 
 	test('should draw different key art for each game', async ({ page }) => {
 		await addSecondGameCard(page);
-		const art = page.locator('.game-card .key-art svg');
+		const art = page.locator('[data-testid^="game-card-"] .dcg-game-card__art svg');
 		await expect(art).toHaveCount(2);
 		const first = await art.nth(0).innerHTML();
 		const second = await art.nth(1).innerHTML();
@@ -77,7 +77,7 @@ test.describe('Game Selection Screen', () => {
 		const gameCards = page.locator('[data-testid^="game-card-"]');
 		const count = await gameCards.count();
 		expect(count).toBeGreaterThan(0);
-		expect(count).toBe(await page.locator('.game-card').count());
+		expect(count).toBe(await page.locator('[data-testid^="game-card-"]').count());
 
 		for (let i = 0; i < count; i++) {
 			const testId = await gameCards.nth(i).getAttribute('data-testid');
@@ -89,7 +89,7 @@ test.describe('Game Selection Screen', () => {
 
 	test('should have augmented-ui styling on game cards', async ({ page }) => {
 		const augmentedAttr = await page
-			.locator('.game-card')
+			.locator('[data-testid^="game-card-"] .dcg-game-card__frame')
 			.first()
 			.getAttribute('data-augmented-ui');
 
@@ -98,7 +98,7 @@ test.describe('Game Selection Screen', () => {
 	});
 
 	test('should label the play button', async ({ page }) => {
-		for (const card of await page.locator('.game-card').all()) {
+		for (const card of await page.locator('[data-testid^="game-card-"]').all()) {
 			const play = card.getByRole('button', { name: 'Play' });
 			await expect(play).toBeVisible();
 			await expect(play).toHaveText('Play');
@@ -111,7 +111,10 @@ test.describe('Game Selection Screen', () => {
 			!canHover,
 			'a touch screen has no hover: the Button changes its fill only for (hover: hover)'
 		);
-		const play = page.locator('.game-card').first().getByRole('button', { name: 'Play' });
+		const play = page
+			.locator('[data-testid^="game-card-"]')
+			.first()
+			.getByRole('button', { name: 'Play' });
 		// The shared Button answers the pointer by changing its face's fill
 		const fill = () =>
 			play.evaluate(
@@ -138,7 +141,7 @@ test.describe('Game Selection Screen', () => {
 				)
 		);
 
-		const cards = page.locator('.game-card');
+		const cards = page.locator('[data-testid^="game-card-"]');
 		const a = await cards.nth(0).boundingBox();
 		const b = await cards.nth(1).boundingBox();
 		expect(Math.abs(a!.height - b!.height)).toBeLessThanOrEqual(1);
@@ -148,17 +151,17 @@ test.describe('Game Selection Screen', () => {
 		expect(Math.abs(playA!.y - playB!.y)).toBeLessThanOrEqual(1);
 
 		// Subtitles start on the same line, whatever the title length
-		const subA = await cards.nth(0).locator('.game-subtitle').boundingBox();
-		const subB = await cards.nth(1).locator('.game-subtitle').boundingBox();
+		const subA = await cards.nth(0).locator('.dcg-game-card__description').boundingBox();
+		const subB = await cards.nth(1).locator('.dcg-game-card__description').boundingBox();
 		expect(Math.abs(subA!.y - subB!.y)).toBeLessThanOrEqual(1);
 	});
 
 	test('should not select a card or open a confirmation when a card is clicked', async ({
 		page
 	}) => {
-		const firstCard = page.locator('.game-card').first();
+		const firstCard = page.locator('[data-testid^="game-card-"]').first();
 
-		await firstCard.locator('.game-card-title').click();
+		await firstCard.locator('h3').click();
 
 		await expect(firstCard).not.toHaveClass(/selected/);
 		await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -176,7 +179,7 @@ test.describe('Game Selection Screen', () => {
 
 	test('should have glassmorphism background on game cards', async ({ page }) => {
 		const backdropFilter = await page
-			.locator('.game-card')
+			.locator('[data-testid^="game-card-"] .dcg-game-card__frame')
 			.first()
 			.evaluate(
 				(el) =>
@@ -189,15 +192,15 @@ test.describe('Game Selection Screen', () => {
 
 	test('should have a different card variant for each game card', async ({ page }) => {
 		await addSecondGameCard(page);
-		const cards = page.locator('.game-card');
+		const cards = page.locator('[data-testid^="game-card-"]');
 		const count = await cards.count();
 		expect(count).toBeGreaterThan(1);
 
 		const variants: string[] = [];
 		for (let i = 0; i < Math.min(count, 5); i++) {
-			const cls = (await cards.nth(i).getAttribute('class')) ?? '';
-			expect(cls).toContain(`game-card-${i + 1}`);
-			variants.push(cls.match(/game-card-\d/)![0]);
+			const cls = (await cards.nth(i).locator('.dcg-game-card__frame').getAttribute('class')) ?? '';
+			expect(cls).toContain(`dcg-game-card__frame--${i + 1}`);
+			variants.push(cls.match(/frame--\d/)![0]);
 		}
 		expect(new Set(variants).size).toBe(variants.length);
 	});

@@ -53,8 +53,6 @@
 	:root {
 		--solo-default-font-family: inherit;
 		--solo-default-text-color: inherit;
-		--solo-default-border-radius: 0.5rem;
-		--solo-default-padding: 0.25rem;
 	}
 
 	.dc-game-container {
@@ -66,8 +64,6 @@
 		min-height: 0; /* CRITICAL: Allow grid to shrink below content size */
 		grid-template-rows: 100%; /* Constrain grid row to parent height */
 		box-sizing: border-box;
-		font-family: var(--solo-default-font-family);
-		color: var(--solo-default-text-color);
 		overflow: hidden; /* CRITICAL: Prevent all scrolling */
 		position: relative; /* Position context for the ambient background */
 		/* Own stacking context: the ambient background (z-index -1) paints above this
@@ -82,10 +78,6 @@
 	.dc-game-container.modal-active {
 		pointer-events: none;
 	}
-	.dc-game-container {
-		border-radius: var(--solo-default-border-radius);
-	}
-
 	/* Screen-specific styles moved to GameScreen.svelte */
 	:global(.dc-game-container select, .dc-game-container input, .dc-game-container textarea) {
 		color: var(--solo-default-text-color);
@@ -100,7 +92,6 @@
 		.dc-game-container button:not([data-dc='button'], dialog *):focus-visible
 	) {
 		background: transparent;
-		color: var(--solo-button-color);
 		text-shadow: none;
 		font-family: var(--solo-default-font-family);
 	}

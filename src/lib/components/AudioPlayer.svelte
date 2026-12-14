@@ -179,9 +179,9 @@
 
 	.play-button {
 		flex-shrink: 0;
-		width: 44px;
-		height: 44px;
-		min-height: 44px;
+		width: var(--dc-target-min);
+		height: var(--dc-target-min);
+		min-height: var(--dc-target-min);
 		/* No padding: the global phone button padding squeezed the icon to nothing */
 		padding: 0;
 		display: flex;
@@ -193,8 +193,8 @@
 		color: var(--dc-link);
 		cursor: pointer;
 		transition:
-			background-color 150ms ease-out,
-			border-color 150ms ease-out;
+			background-color var(--dc-dur-state) ease-out,
+			border-color var(--dc-dur-state) ease-out;
 	}
 
 	.play-button svg {
@@ -207,9 +207,9 @@
 	}
 
 	.play-button.playing {
-		background: rgba(217, 70, 239, 0.16);
-		border-color: rgba(217, 70, 239, 0.7);
-		color: #f3d9fb;
+		background: color-mix(in srgb, var(--dc-accent-alt) 16%, transparent);
+		border-color: color-mix(in srgb, var(--dc-accent-alt) 70%, transparent);
+		color: var(--dc-text-strong);
 	}
 
 	.progress-container {
@@ -248,7 +248,6 @@
 		background: linear-gradient(90deg, var(--dc-accent-alt), var(--dc-link));
 		border-radius: 3px;
 		transition: width 0.1s linear;
-		box-shadow: 0 0 10px rgba(217, 70, 239, 0.6);
 	}
 
 	.progress-handle {
@@ -260,7 +259,6 @@
 		background: var(--dc-link);
 		border: 2px solid rgba(0, 0, 0, 0.3);
 		border-radius: 50%;
-		box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
 		transition: left 0.1s linear;
 		opacity: 0;
 	}
@@ -276,11 +274,11 @@
 		font-family: var(--dc-font-body);
 		font-variant-numeric: tabular-nums;
 		font-size: 0.875rem;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	.current-time {
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	.separator {

@@ -14,12 +14,14 @@
 
 <div class="sort-controls">
 	<label for="sort-select">Show</label>
-	<select id="sort-select" bind:value={sortBy}>
-		<option value="recent">Newest first</option>
-		<option value="oldest">Oldest first</option>
-		<option value="won">Escapes only</option>
-		<option value="lost">Losses only</option>
-	</select>
+	<span class="dc-focus-field" data-dc-focus="within"
+		><select id="sort-select" bind:value={sortBy}>
+			<option value="recent">Newest first</option>
+			<option value="oldest">Oldest first</option>
+			<option value="won">Escapes only</option>
+			<option value="lost">Losses only</option>
+		</select></span
+	>
 </div>
 
 <style>
@@ -64,12 +66,6 @@
 
 	.sort-controls select:hover {
 		border-color: #9ab4cc;
-	}
-
-	.sort-controls select:focus-visible {
-		outline: 2px solid var(--dc-focus);
-		outline-offset: 2px;
-		border-color: var(--dc-link);
 	}
 
 	.sort-controls option {

@@ -2,9 +2,6 @@
    imported just before this file). Each line is a reviewed choice; everything else is the
    brand's. */
 :root {
-	/* Muted text: white at 60% on the black table */
-	--dc-text-muted: rgba(255, 255, 255, 0.6);
-
 	/* A game screen is a fixed box, so the type roles the core sets fluid are fixed sizes here
 	   (decision 5): the game's 56 and 20px steps */
 	--dc-type-title: 400 var(--text-4xl) / 1.2 var(--dc-font-title);

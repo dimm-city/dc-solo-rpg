@@ -641,18 +641,15 @@
 			max(var(--dc-space-md), env(safe-area-inset-left, 0px));
 	}
 
-	/* The one-line pitch: Inter (a sentence, under 28px, so not the display face) */
+	/* The one-line pitch: the lead role (a sentence, so not the display face) */
 	.home-pitch {
 		margin: 0 0 clamp(var(--dc-space-lg), 4vw, var(--dc-space-2xl));
-		font-family: var(--dc-font-body);
-		font-size: 1.5rem;
-		font-weight: 400;
-		line-height: 1.35;
+		font: var(--dc-type-lead);
 		letter-spacing: 0;
 		text-transform: none;
 		text-shadow: none;
 		text-wrap: balance;
-		color: #e2e9f2;
+		color: var(--dc-text-body);
 	}
 
 	.pitch-sentence {
@@ -669,17 +666,18 @@
 		}
 	}
 
-	@media (max-width: 600px) {
-		.home-pitch {
-			font-size: 1.25rem;
-		}
-	}
-
 	/* 2-up; equal heights per row come from the grid's stretch */
 	.game-cards-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: clamp(var(--dc-space-md), 3vw, var(--dc-space-xl));
+	}
+
+	/* What the page's global `article` rules gave a card before the library drew it: 32px under
+	   it, and a scroll if it is cut off */
+	.game-cards-grid > :global(.dcg-game-card) {
+		overflow-y: auto;
+		padding-bottom: var(--dc-space-xl);
 	}
 
 	@media (max-width: 640px) {

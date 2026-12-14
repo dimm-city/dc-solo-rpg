@@ -47,11 +47,11 @@
 <style>
 	.met-list {
 		margin: 0;
-		padding-left: 24px;
-		color: #e2e9f2;
+		padding-left: var(--dc-space-lg);
+		color: var(--dc-text-body);
 	}
 
 	.met-list li {
-		margin-bottom: 8px;
+		margin-bottom: var(--dc-space-sm);
 	}
 </style>

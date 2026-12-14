@@ -89,24 +89,19 @@
 		gap: 0.5em;
 		min-height: 1.5rem;
 		margin: 0 0 var(--dc-space-sm);
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
+		font: var(--dc-type-label);
 		line-height: 1.5rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 		font-variant-numeric: tabular-nums;
-		color: rgba(255, 255, 255, 0.78);
+		color: var(--dc-text-muted);
 	}
 
 	/* Same backdrop as the loss ending (GameOver), so the cut to it is seamless */
 	.ending-backdrop {
 		position: fixed;
 		inset: 0;
-		background-color: #05070a;
-		background-image:
-			radial-gradient(circle at 50% 50%, rgba(255, 0, 255, 0.08), transparent 75%),
-			radial-gradient(circle at 25% 75%, rgba(255, 42, 109, 0.1), transparent 70%);
+		background: var(--dcg-overlay-scrim-loss);
 		opacity: 0;
 		pointer-events: none;
 		transition: opacity var(--dc-dur-overlay) ease-out;

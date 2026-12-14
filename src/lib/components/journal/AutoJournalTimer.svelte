@@ -39,19 +39,19 @@
 		font-weight: 400;
 		font-variant-numeric: tabular-nums;
 		text-align: center;
-		color: rgba(255, 255, 255, 0.78);
+		color: var(--dc-text-muted);
 	}
 
 	.timer-track {
 		height: 3px;
-		background: rgba(0, 255, 255, 0.12);
+		background: color-mix(in srgb, var(--dc-link) 12%, transparent);
 		overflow: hidden;
 	}
 
 	/* Shrinks from the right; transform only, updated every 100ms */
 	.timer-bar {
 		height: 100%;
-		background: linear-gradient(90deg, var(--dc-link), var(--color-neon-pink, #f0f));
+		background: linear-gradient(90deg, var(--dc-link), var(--dc-accent-alt));
 		transform-origin: left center;
 		transition: transform 100ms linear;
 	}

@@ -185,11 +185,9 @@
 	/* 28px and up: the display face is legible here (MN-07) */
 	.round-title {
 		margin: 0;
-		font-family: var(--dc-font-title);
-		font-size: 1.75rem;
-		font-weight: 400;
-		line-height: 1.2;
-		letter-spacing: 0.04em;
+		font: var(--dc-type-heading);
+		letter-spacing: var(--dc-type-heading-tracking);
+		text-transform: var(--dc-type-heading-case);
 		color: var(--dc-text-title);
 		text-shadow: none;
 	}
@@ -216,20 +214,20 @@
 		align-items: center;
 		justify-content: center;
 		min-width: 52px;
-		min-height: 44px;
+		min-height: var(--dc-target-min);
 		padding: var(--dc-space-xs) 12px;
 		background: rgba(255, 255, 255, 0.04);
 		border: 1px solid rgba(255, 255, 255, 0.28);
 		border-radius: 4px;
-		color: #e6edf5;
+		color: var(--dc-text-strong);
 		font-family: var(--dc-font-body);
 		font-size: 1.125rem;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		cursor: pointer;
 		transition:
-			background-color 150ms ease-out,
-			border-color 150ms ease-out;
+			background-color var(--dc-dur-state) ease-out,
+			border-color var(--dc-dur-state) ease-out;
 	}
 
 	.chip.red {
@@ -255,7 +253,7 @@
 
 	.chip-sep {
 		padding: 0 var(--dc-space-sm);
-		color: #6f8197;
+		color: var(--dc-text-muted);
 	}
 
 	/* The open card's text */
@@ -265,7 +263,7 @@
 
 	.card-panel {
 		padding: var(--dc-space-md) 20px;
-		background: rgba(7, 16, 26, 0.85);
+		background: var(--dcg-page-surface);
 		border-left: 3px solid var(--dc-link);
 	}
 
@@ -280,20 +278,19 @@
 	.card-panel-name {
 		font-size: 1rem;
 		font-weight: 600;
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	.card-panel-type {
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 		color: var(--dc-link);
 	}
 
 	/* The card's picture, small: a wide thumbnail framed like the card face */
 	.card-panel-art {
-		--aug-border-all: 1px;
+		--aug-border-all: var(--dcg-caption-border-width);
 		--aug-border-bg: color-mix(in srgb, var(--dc-link) 45%, transparent);
 		--aug-tl: var(--dcg-caption-corner);
 		--aug-tr: var(--dcg-caption-corner);
@@ -318,23 +315,21 @@
 	.card-panel-desc {
 		margin: 0 0 var(--dc-space-sm);
 		max-width: var(--dc-measure);
-		font-size: 1.125rem;
-		line-height: 1.6;
+		font: var(--dc-type-lead);
 		font-style: italic;
-		color: #eef3f8;
+		color: var(--dc-text-strong);
 	}
 
 	.card-panel-story {
 		max-width: var(--dc-measure);
-		font-size: 1rem;
-		line-height: 1.65;
-		color: #c9d4e0;
+		font: var(--dc-type-body);
+		color: var(--dc-text-body);
 	}
 
 	.card-panel-note {
 		margin: var(--dc-space-sm) 0 0;
 		font-size: 0.875rem;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	/* The player's writing: the heart of the page. Running text keeps the reading measure (about
@@ -349,24 +344,23 @@
 		max-width: var(--dc-measure);
 		font-size: 1.125rem;
 		line-height: 1.75;
-		color: #f2f5f9;
+		color: var(--dc-text-strong);
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}
 
 	.voice-label {
 		margin: 0 0 var(--dc-space-sm);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: #aebbcc;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
+		color: var(--dc-text-muted);
 	}
 
 	.no-entry {
 		margin: 0;
 		font-size: 0.875rem;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	.card-prompts {
@@ -386,7 +380,7 @@
 		font-size: 1.125rem;
 		line-height: 1.7;
 		font-style: italic;
-		color: #d5dfeb;
+		color: var(--dc-text-body);
 	}
 
 	.prompt-card {
@@ -394,7 +388,7 @@
 		font-style: normal;
 		font-weight: 600;
 		font-size: 0.875rem;
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	.prompt-card.red {

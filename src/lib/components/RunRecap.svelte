@@ -207,12 +207,9 @@
 	}
 
 	dt {
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
-		line-height: 1.3;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font: var(--dc-type-label);
+		letter-spacing: var(--dc-type-label-tracking);
+		text-transform: var(--dc-type-label-case);
 		white-space: nowrap;
 		color: var(--label-color);
 	}

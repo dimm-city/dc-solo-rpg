@@ -56,10 +56,10 @@
 	.round-stats {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px 24px;
+		gap: var(--dc-space-sm) var(--dc-space-lg);
 		margin: 0;
 		padding: 12px 0 0;
-		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		border-top: var(--dcg-dialog-divider-width) solid var(--dcg-dialog-divider);
 		font-family: var(--dc-font-body);
 		font-size: 0.875rem;
 	}
@@ -67,18 +67,18 @@
 	.stat {
 		display: flex;
 		align-items: baseline;
-		gap: 8px;
+		gap: var(--dc-space-sm);
 	}
 
 	dt {
-		color: #aebbcc;
+		color: var(--dc-text-muted);
 	}
 
 	dd {
 		margin: 0;
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
-		color: #e6edf5;
+		color: var(--dc-text-strong);
 	}
 
 	.stat.danger dd {

@@ -394,9 +394,9 @@
 		container: bar / inline-size;
 	}
 
-	/* One 200ms fade as the table appears (no slide-down) */
+	/* One fade as the table appears (no slide-down) */
 	.header-fade-in {
-		animation: header-in 200ms ease-out both;
+		animation: header-in var(--dc-dur-enter) ease-out both;
 	}
 
 	@keyframes header-in {
@@ -431,7 +431,7 @@
 
 	/* The frame: its own layer, so it can be mirrored without touching the controls */
 	.bar-frame {
-		--aug-border-all: 2px;
+		--aug-border-all: var(--dcg-dialog-border-width);
 		--aug-border-bg: var(--dcg-frame-border);
 		/* Two 9px top steps (18px) mirror the 18px bottom bevels: the side points sit on the
 		   centre line, where the controls are */
@@ -479,28 +479,24 @@
 		gap: 2px;
 		flex: none;
 		box-sizing: border-box;
-		min-width: 44px;
-		min-height: 44px;
+		min-width: var(--dc-target-min);
+		min-height: var(--dc-target-min);
 		padding: 2px var(--dc-space-xs);
 		background: transparent;
 		border: 1px solid transparent;
 		border-radius: 4px;
-		color: #00eeff;
+		color: var(--dc-link);
 		cursor: pointer;
 		transition:
-			color 120ms ease-out,
-			background-color 120ms ease-out,
-			border-color 120ms ease-out;
+			color var(--dc-dur-state) ease-out,
+			background-color var(--dc-dur-state) ease-out,
+			border-color var(--dc-dur-state) ease-out;
 	}
 
 	/* Scoped so Game.svelte's button reset (.dc-game-container button: grey) does not win: the
 	   icons are the bar's cyan */
 	.player-round-bar .status-bar-button {
-		color: #00eeff;
-	}
-
-	.status-bar-button svg {
-		filter: drop-shadow(0 0 4px currentColor);
+		color: var(--dc-link);
 	}
 
 	.btn-label {
@@ -509,21 +505,21 @@
 		letter-spacing: var(--dc-type-label-tracking);
 		text-transform: uppercase;
 		white-space: nowrap;
-		color: #c8d6e5;
+		color: var(--dc-text-body);
 	}
 
 	/* The light under a button: on hover where a pointer can hover (on touch a tap would leave
 	   :hover stuck until the next tap elsewhere), and on press everywhere. Scoped to the bar so
 	   it outranks Game.svelte's button reset, which sets the background on :hover too. */
 	.player-round-bar .status-bar-button:active {
-		color: #fff;
-		background: rgba(0, 238, 255, 0.1);
+		color: var(--dc-text-strong);
+		background: color-mix(in srgb, var(--dc-link) 10%, transparent);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.player-round-bar .status-bar-button:hover {
-			color: #fff;
-			background: rgba(0, 238, 255, 0.1);
+			color: var(--dc-text-strong);
+			background: color-mix(in srgb, var(--dc-link) 10%, transparent);
 		}
 	}
 
@@ -558,7 +554,7 @@
 		position: relative;
 		outline: none;
 		/* The icon keeps the bar's cyan (Game.svelte's reset would turn it grey on focus) */
-		color: #00eeff;
+		color: var(--dc-link);
 	}
 
 	.player-round-bar .toggle-button.active:focus-visible {
@@ -599,13 +595,11 @@
 	}
 
 	.info-segment .label {
-		font-family: var(--dc-font-body);
-		font-size: 0.75rem;
-		font-weight: 600;
+		font: var(--dc-type-label);
 		line-height: 1;
-		letter-spacing: 0.06em;
+		letter-spacing: var(--dc-type-label-tracking);
 		white-space: nowrap;
-		color: #00ffff;
+		color: var(--dc-text-label);
 	}
 
 	.info-segment .value {
@@ -617,7 +611,7 @@
 		font-size: 1rem;
 		font-weight: 600;
 		line-height: 1.15;
-		color: #fff;
+		color: var(--dc-text-strong);
 	}
 
 	/* Centred on the bar: the middle track of a mirrored grid. A long title takes a second
@@ -637,7 +631,7 @@
 		line-height: 1.25;
 		letter-spacing: 0.02em;
 		text-transform: none;
-		color: #fff;
+		color: var(--dc-text-strong);
 		text-align: center;
 	}
 
@@ -695,7 +689,7 @@
 		border: 1px solid #6a87a3;
 		border-radius: 3px;
 		font-size: 0.75rem;
-		color: #c8d6e5;
+		color: var(--dc-text-body);
 	}
 
 	.toggle-item.active .state {
@@ -726,7 +720,7 @@
 	@container bar (max-width: 44rem) {
 		.player-round-bar {
 			--hdr-inset: var(--dc-space-sm);
-			--hdr-side: calc(2 * 44px + 2px);
+			--hdr-side: calc(2 * var(--dc-target-min) + 2px);
 			min-height: 48px;
 			padding-block: 2px;
 		}
@@ -736,7 +730,7 @@
 		}
 
 		.info-segment {
-			min-width: 44px;
+			min-width: var(--dc-target-min);
 		}
 
 		.wide-only {
@@ -801,13 +795,18 @@
 		}
 	}
 
-	/* Large text on a phone (the bar under 18rem, which it never is at the default size: 304px
-	   is 19rem): the controls on one line, each side as wide as its own, and the title on a
-	   line of its own under them, so the round's label never runs under it */
-	@container bar (max-width: 18rem) {
+	/* Large text, or a 320px phone (the bar under 21rem: 336px; 288px is 18rem, a 304px bar 19rem):
+	   the controls on one line, each side as wide as its own, and the title on a line of its own
+	   under them, so the round's label never runs under it */
+	@container bar (max-width: 21rem) {
 		.player-round-bar {
+			/* The touch target stays 44px here: in rem it would double with the text and the two
+			   groups (2 x 88px + the round) would no longer fit the bar */
+			--dc-target-min: 44px;
+			--hdr-inset: var(--dc-space-xs);
 			grid-template-columns: max-content minmax(0, 1fr) max-content;
 			row-gap: 0;
+			column-gap: 0;
 		}
 
 		.bar-start {
