@@ -174,12 +174,12 @@ test.describe('Story Library', () => {
 		await expect(win).toContainText('2 rounds');
 
 		await expect(page.getByTestId('story-card').first()).not.toContainText('Tower');
-		// The back button shows its mark (the library Button's, before the label)
+		// The back button shows its chevron (it collapsed to an empty circle on iPhone)
 		const chevron = await page
 			.getByRole('button', { name: 'Back to home' })
-			.locator('.dc-button__mark')
+			.locator('svg')
 			.boundingBox();
-		expect(chevron?.width).toBeGreaterThan(0);
+		expect(chevron?.width).toBeGreaterThanOrEqual(20);
 	});
 
 	test('with no finished game: the library says so, and offers a game', async ({ page }) => {

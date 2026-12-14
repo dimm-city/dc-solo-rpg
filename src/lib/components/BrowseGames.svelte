@@ -53,9 +53,11 @@
 	out:fade={{ duration: duration(ANIMATION_DURATION.STATE) }}
 >
 	<header class="browse-header">
-		<Button variant="secondary" back {@attach (button) => on(button, 'click', onBack)}
-			>Back to home</Button
-		>
+		<button class="back-button" onclick={onBack} aria-label="Back to home">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M15 19l-7-7 7-7" />
+			</svg>
+		</button>
 
 		<div class="title-section">
 			<h1 class="page-title">Story Library</h1>
@@ -132,6 +134,8 @@
 
 <style>
 	.browse-games {
+		/* The line height the page gave it before the library took the text styles */
+		line-height: 1.5;
 		display: flex;
 		flex-direction: column;
 		/* Its own full-page scroller (the page body does not scroll). Absolute, so the library and
@@ -162,28 +166,62 @@
 		margin: 0 auto;
 	}
 
+	.back-button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		min-height: 48px;
+		/* No padding: the global phone button padding squeezed the chevron to nothing (SM-04) */
+		padding: 0;
+		background: rgba(138, 43, 226, 0.2);
+		border: 1px solid rgba(217, 70, 239, 0.6);
+		border-radius: 50%;
+		color: #f3d9fb;
+		cursor: pointer;
+		transition:
+			background-color 150ms ease-out,
+			border-color 150ms ease-out;
+	}
+
+	.back-button svg {
+		flex-shrink: 0;
+		width: 24px;
+		height: 24px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.25;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.back-button:hover {
+		background: rgba(138, 43, 226, 0.35);
+		border-color: var(--dc-accent-alt);
+	}
+
 	.title-section {
 		min-width: 0;
 	}
 
 	.page-title {
 		margin: 0;
-		font: var(--dc-type-title);
-		letter-spacing: var(--dc-type-heading-tracking);
-		word-spacing: var(--dc-type-heading-word-spacing);
-		text-transform: var(--dc-type-heading-case);
-		text-shadow: none;
-		color: var(--dc-text-title);
-		/* The longest word fits the screen at any text size, so it never breaks inside */
-		font-size: min(var(--dc-size-8), 12vw);
-		overflow-wrap: normal;
-		word-break: normal;
+		/* What the page's global h1 rule gave it before the library took the heading styles */
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		font-family: var(--dc-font-title);
+		font-size: clamp(1.75rem, 6vw, 2.5rem);
+		font-weight: 400;
+		line-height: 1.15;
+		color: var(--dc-accent-alt);
+		overflow-wrap: break-word;
 	}
 
 	.subtitle {
 		margin: var(--dc-space-xs) 0 0;
-		font: var(--dc-type-body);
-		color: var(--dc-text-body);
+		font-size: 1rem;
+		color: #b8c5d6;
 	}
 
 	.notice {
@@ -269,16 +307,24 @@
 			gap: var(--dc-space-md);
 		}
 
-		/* One column: the back button, the title, then the sort control (the plate Button is
-		   too wide to share a row with it) */
+		/* Back and the sort control share the top row; the title gets the full width */
 		.browse-header {
-			grid-template-columns: minmax(0, 1fr);
-			justify-items: start;
+			grid-template-columns: auto minmax(0, 1fr);
 		}
 
-		/* The title and the line under it take the row, so large text wraps inside it */
+		.browse-header :global(.sort-controls) {
+			grid-area: 1 / 2;
+			justify-self: end;
+		}
+
 		.title-section {
-			justify-self: stretch;
+			grid-area: 2 / 1 / 3 / 3;
+		}
+
+		.back-button {
+			width: 44px;
+			height: 44px;
+			min-height: 44px;
 		}
 
 		.subtitle {
@@ -312,6 +358,14 @@
 			display: contents;
 		}
 
+		.back-button {
+			grid-area: 1 / 1;
+			width: 44px;
+			height: 44px;
+			min-height: 44px;
+			margin-block: calc(-1 * var(--overhang));
+		}
+
 		.page-title {
 			grid-area: 1 / 2 / 2 / 4;
 			font-size: 1.75rem;
@@ -331,6 +385,12 @@
 		.browse-header :global(.sort-controls) {
 			grid-area: 2 / 3;
 			justify-self: end;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.back-button {
+			transition: none;
 		}
 	}
 </style>
