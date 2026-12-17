@@ -1,15 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { logger } from '#lib/utils/logger.js';
 import { parseGameFile, ValidationError } from '#lib/parsers/markdownParser.js';
-
-/**
- * Format introduction sections into markdown
- * @param {Array} sections - Introduction sections
- * @returns {string} Formatted markdown
- */
-function formatIntroduction(sections) {
-	return sections.map((section) => `## ${section.heading}\n\n${section.content}`).join('\n\n');
-}
+import { gameConfigOf } from '#lib/stores/gameConfig.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, fetch, locals }) {
@@ -31,20 +23,8 @@ export async function load({ params, fetch, locals }) {
 
 		// Convert to internal game config format
 		const gameConfig = {
-			slug,
-			title: parsed.title,
-			subtitle: parsed.subtitle,
-			labels: {
-				successCheckWin: parsed['win-message'],
-				failureCheckLoss: parsed['lose-message'],
-				failureCounterLoss: parsed['lose-message']
-			},
-			options: parsed.options,
-			deck: parsed.deck,
-			introduction: formatIntroduction(parsed.introduction),
-			loaded: true,
-			stylesheet: '', // `/games/${slug}/game.css`, // Optional stylesheet
-			metadata: parsed.metadata
+			...gameConfigOf(parsed, slug),
+			stylesheet: '' // `/games/${slug}/game.css`, // Optional stylesheet
 		};
 
 		logger.info(`Successfully loaded "${slug}"`);
