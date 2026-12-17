@@ -1380,38 +1380,20 @@ Test
 			expect(() => parseGameFile(markdown)).toThrow(/description/i);
 		});
 
-		it('should handle missing card separator', () => {
-			const markdown = `---
-title: Test
-win-message: Win
-lose-message: Lose
----
-
-# Introduction
-
-## Who You Are
-
-Test
-
----
-
-## Card Deck
-
-### Primary Success
-
-**Card 1**
-
-### Failure Counter
-
-**Card 2 (no separator between)**
-`;
-
-			// Parser should handle or reject missing separators
+		it('names the card that has no --- after it, beside the wrong count', () => {
+			const markdown = createValidGameMarkdown();
+			const at = markdown.indexOf('\n---\n', markdown.indexOf('### Event'));
+			const description = markdown.slice(0, at).match(/\*\*([^*]+)\*\*[^*]*$/)[1];
+			let errors;
 			try {
-				parseGameFile(markdown);
+				parseGameFile(markdown.slice(0, at) + markdown.slice(at + 4));
 			} catch (error) {
-				expect(error).toBeInstanceOf(ValidationError);
+				errors = error.errors;
 			}
+			expect(errors).toEqual([
+				'Expected exactly 28 Event cards, found 27',
+				`A "---" line may be missing after the card "${description}"`
+			]);
 		});
 	});
 
@@ -1634,25 +1616,15 @@ ${generateCards('Event', 28)}
 			expect(result.deck).toHaveLength(52);
 		});
 
-		it('should handle Windows line endings (CRLF)', () => {
-			const markdown = createValidGameMarkdown().replace(/\n/g, '\r\n');
-
-			// Known limitation: Parser expects Unix line endings (\n)
-			// CRLF (\r\n) will cause parsing errors
-			expect(() => parseGameFile(markdown)).toThrow(ValidationError);
-			expect(() => parseGameFile(markdown)).toThrow(/frontmatter/i);
-		});
-
-		it('should handle mixed line endings', () => {
+		it('reads Windows line endings (CRLF), mixed ones and a byte order mark as the plain file', () => {
 			const markdown = createValidGameMarkdown();
-			const mixed = markdown.replace(/\n/g, (match, offset) => {
-				return offset % 3 === 0 ? '\r\n' : '\n';
-			});
+			const { metadata: _, ...plain } = parseGameFile(markdown);
 
-			// Known limitation: Parser expects consistent Unix line endings
-			// Mixed line endings break section detection
-			expect(() => parseGameFile(mixed)).toThrow(ValidationError);
-			expect(() => parseGameFile(mixed)).toThrow(/Card Deck/i);
+			const crlf = markdown.replace(/\n/g, '\r\n');
+			const mixed = markdown.replace(/\n/g, (_match, offset) => (offset % 3 === 0 ? '\r\n' : '\n'));
+			for (const file of [crlf, mixed, `\uFEFF${markdown}`, `\uFEFF${crlf}`]) {
+				expect(parseGameFile(file)).toMatchObject(plain);
+			}
 		});
 
 		it('should trim whitespace from card descriptions', () => {

@@ -46,19 +46,26 @@ describe('the parser entry, for a server', () => {
 		});
 	});
 
-	it('exports parseGameFile, ValidationError and gameConfigOf', () => {
+	it('exports parseGameFile, ValidationError, gameConfigOf and introductionLinks', () => {
 		expect(inNode('answer = Object.keys(solo).sort()')).toEqual([
 			'ValidationError',
 			'gameConfigOf',
+			'introductionLinks',
 			'parseGameFile'
 		]);
 	});
 
-	it('loads only plain JavaScript files of its own, and no browser global', () => {
+	it('loads only plain JavaScript, and no browser global', () => {
 		const loaded = inNode('answer = loaded');
 		expect(loaded).toContain(`${LIB}parsers/markdownParser.js`);
 		for (const url of loaded) {
-			// No package (Svelte is one), no component, no stylesheet, no rune file
+			// The Markdown and HTML parsers are the only packages (Svelte would be one)
+			const name = url.match(/.*\/node_modules\/([^/]+)/)?.[1];
+			if (name) {
+				expect(['marked', 'parse5', 'entities']).toContain(name);
+				continue;
+			}
+			// No component, no stylesheet, no rune file
 			expect(url.startsWith(LIB), url).toBe(true);
 			expect(url).toMatch(/(?<!\.svelte)\.js$/);
 			const unknown = new Linter().verify(readFileSync(new URL(url), 'utf-8'), {
@@ -87,6 +94,66 @@ describe('the parser entry, for a server', () => {
 				.map((c) => c.image.src)
 				.sort()
 		).toEqual(written.sort());
+	});
+
+	it('lists every address in the introduction, in Markdown or HTML', () => {
+		const introduction = [
+			'![](art/intro.jpg) and [a link](https://a.example/) and ![k][ref]',
+			'',
+			'[ref]: https://a.example/ref.jpg',
+			'',
+			'<IMG SRC=https://a.example/raw.jpg srcset="a.jpg 1x, b.jpg 2x">',
+			'',
+			'<video poster="p.jpg"><source src="v.mp4"></video>',
+			'',
+			'<noscript><img src="hidden.jpg"></noscript>',
+			'',
+			'<p style="background: url(bg.jpg)">Text</p>',
+			'',
+			'<svg><image xlink:href="s.jpg"/><rect fill="url(f.svg)" width="1"/></svg>',
+			'',
+			'<style>@import "x.css";</style>',
+			'',
+			'`![](code.jpg)`'
+		].join('\n');
+		const links = inNode(`
+			const parsed = solo.parseGameFile(game);
+			parsed.introduction = [{ heading: 'Who You Are', content: ${JSON.stringify(introduction)} }];
+			answer = solo.introductionLinks(parsed);
+		`);
+		expect(links.map((l) => [l.element, l.attribute, l.value])).toEqual([
+			['img', 'src', 'art/intro.jpg'],
+			['a', 'href', 'https://a.example/'],
+			['img', 'src', 'https://a.example/ref.jpg'],
+			['img', 'src', 'https://a.example/raw.jpg'],
+			['img', 'srcset', 'a.jpg 1x, b.jpg 2x'],
+			['video', 'poster', 'p.jpg'],
+			['source', 'src', 'v.mp4'],
+			['img', 'src', 'hidden.jpg'],
+			['p', 'style', 'background: url(bg.jpg)'],
+			['image', 'xlink:href', 's.jpg'],
+			['rect', 'fill', 'url(f.svg)'],
+			['style', null, '@import "x.css";']
+		]);
+		expect(inNode('answer = solo.introductionLinks(solo.parseGameFile(game))')).toEqual([]);
+	});
+
+	it('reads a hostile introduction without a crash or a long wait', () => {
+		const answers = inNode(`
+			const read = (content) => {
+				try {
+					return solo.introductionLinks({ introduction: [{ heading: 'H', content }] }).length;
+				} catch (error) {
+					return error.name;
+				}
+			};
+			answer = [
+				read('<div>'.repeat(15000) + '<img src="a.jpg">'),
+				read('> '.repeat(40000)),
+				read('*a '.repeat(30000))
+			];
+		`);
+		expect(answers).toEqual([1, 'ValidationError', 0]);
 	});
 
 	it('throws a ValidationError that lists every wrong count', () => {
