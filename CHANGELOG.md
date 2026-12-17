@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
+### Added
+
+- **A host site's own games.** `GamePage` plays a game the host passes it, full screen, and `gameConfigOf(parsed, slug)` makes the config `Game` plays from what `parseGameFile` answers. A host that reads a game's file itself, and so decides who gets it, no longer copies either. `convertToGameConfig` and the built-in game route use the same function.
+
 ### Changed
 
 - **Visible deviations from the library are removed (Solo PR 2).** `@dimm-city/ui` moves to 0cf6c26. The game's own copies give way to the library: the step button's label swap is the Button's `crossfade` (the old and new label fade one after the other, not over each other; the "changed" highlight stays Solo's); the status row is the library's `Hud` and `HudCell` (the six cells wrap, two rows of three at 360px; Stability has three tones, success, warning and danger, with a mark and a hidden word, where it had four colours; the cells no longer flash, ignite or pulse; the skulls, suits, roll arrows and lock are the cells' feet); the dice theme picker is the library's `DiceThemePicker` in the Dialog (an empty mark on every tile, a magenta chosen edge); the sign-in page uses `Card` and `GoogleSignIn` (Google's current G and look; the page itself is only reachable when sign-in is on). Removed from `styles.css`: the global heading, paragraph, list, field, label and `code` rules, the yellow link hover and its glow, the `article` rules, the print button rule, the global focus outline (the controls that relied on it are focus-mark hosts now), `--color-text-secondary`, `--font-ui-weight`, `--tracking-ui`, the line-height and letter-spacing scales; and from `solo-theme.css` the muted-text override. Every heading, paragraph and label sets its own type role. The hand-built buttons (Back, Try again, Read story, Play, Rules, Test key, Add repository, Refresh, Cancel, Save, Previous, Next, Library, Play again, Go home, the AI summary) are the library Button; the home and story cards are the library `Card` in a `Grid`; the loading states are `Loading`; the voice-note error is a toast. Colours, greys, line heights, tracking and glows in the game screens, the journal, the story reader, the card, the HUD frame and the header read the library's roles and tokens; the 44px targets, the 120 and 200ms times and the 8px cuts read the library's tokens. Not changed: the game card art, the fixed text sizes (`--dc-type-title`, `--dc-type-subheading`) and the game-over message tints.
@@ -444,6 +450,7 @@ All changes implemented following systematic design review process with comprehe
 
 ---
 
+[0.4.0]: https://github.com/dimm-city/dc-solo-rpg/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dimm-city/dc-solo-rpg/releases/tag/v0.3.0
 [0.2.0]: https://github.com/dimm-city/dc-solo-rpg/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/dimm-city/dc-solo-rpg/releases/tag/v0.1.0
