@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
+### Added
+
+- **The game file parser on its own.** `@dimm-city/dc-solo-rpg/parser` exports `parseGameFile`, `ValidationError` and `gameConfigOf` without any Svelte component, so a plain Node server can check a game file. The package's main entry still exports all three. `parseGameFile` now has a full return type (it was `object`), so typed code can read the deck.
+
 ## [0.4.0] - 2026-12-17
 
 ### Added

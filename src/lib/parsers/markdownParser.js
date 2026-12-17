@@ -572,7 +572,24 @@ function parseDifficulty(value) {
  * @param {string} markdown - Raw markdown content
  * @param {{baseUrl?: string}} [options] - baseUrl: the game file's URL or path, so a card
  *   image written as a relative path is fetched from beside the file
- * @returns {object} Game configuration object
+ * @returns {{
+ *   title: string,
+ *   subtitle: string,
+ *   'win-message': string,
+ *   'lose-message': string,
+ *   options: { difficulty: number },
+ *   introduction: { heading: string, content: string }[],
+ *   deck: {
+ *     card: string,
+ *     suit: string,
+ *     type: string,
+ *     description: string,
+ *     story: string | null,
+ *     modifier: string | null,
+ *     image: { src: string, alt: string } | null
+ *   }[],
+ *   metadata: { format: string, version: string, parsed: string }
+ * }} Game configuration object
  */
 export function parseGameFile(markdown, { baseUrl } = {}) {
 	if (!markdown || typeof markdown !== 'string') {
