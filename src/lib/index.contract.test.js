@@ -11,4 +11,11 @@ describe('the exports the website embeds', () => {
 		expect(typeof solo.CustomGamePage).toBe('function');
 		expect(solo.gameState).toBeTypeOf('object');
 	});
+
+	// A host's own games: the site reads the file and gives the page the game
+	it('keeps GamePage, gameConfigOf and parseGameFile', () => {
+		expect(typeof solo.GamePage).toBe('function');
+		expect(typeof solo.gameConfigOf).toBe('function');
+		expect(typeof solo.parseGameFile).toBe('function');
+	});
 });

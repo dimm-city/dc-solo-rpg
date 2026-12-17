@@ -4,18 +4,10 @@
  */
 import { logger } from '../utils/logger.js';
 import { parseGameFile, ValidationError } from '../parsers/markdownParser.js';
+import { gameConfigOf } from './gameConfig.js';
 
 const CUSTOM_GAMES_KEY = 'dc-solo-rpg-custom-games';
 const STORAGE_VERSION = '1.0';
-
-/**
- * Format introduction sections into markdown
- * @param {Array} sections - Introduction sections
- * @returns {string} Formatted markdown
- */
-function formatIntroduction(sections) {
-	return sections.map((section) => `## ${section.heading}\n\n${section.content}`).join('\n\n');
-}
 
 /**
  * Convert parsed game to internal game config format. Also used for a game fetched from a
@@ -25,22 +17,12 @@ function formatIntroduction(sections) {
  * @returns {object} Game configuration
  */
 export function convertToGameConfig(parsed, slug) {
+	const config = gameConfigOf(parsed, slug);
 	return {
-		slug,
-		title: parsed.title,
-		subtitle: parsed.subtitle,
-		labels: {
-			successCheckWin: parsed['win-message'],
-			failureCheckLoss: parsed['lose-message'],
-			failureCounterLoss: parsed['lose-message']
-		},
-		options: parsed.options,
-		deck: parsed.deck,
-		introduction: formatIntroduction(parsed.introduction),
-		loaded: true,
+		...config,
 		isCustom: true, // Flag to identify custom uploaded games
 		metadata: {
-			...parsed.metadata,
+			...config.metadata,
 			uploadedAt: new Date().toISOString()
 		}
 	};
