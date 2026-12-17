@@ -1,6 +1,6 @@
 {
 	"name": "@dimm-city/dc-solo-rpg",
-	"version": "0.5.0",
+	"version": "0.5.1",
 	"description": "Dimm City Solo RPG: a d20 solo journaling game for the browser, as a Svelte app and web component. Write a game as one Markdown file.",
 	"homepage": "https://dimm.city/solo",
 	"repository": {
@@ -99,6 +99,7 @@
 		"@dimm-city/ui": "github:dimm-city/ui#b499953ab1907d1b68ca5486bc85b54187b7d1f2",
 		"dompurify": "^3.4.17",
 		"idb": "^8.0.3",
-		"marked": "^17.0.0"
+		"marked": "^18.4.2",
+		"parse5": "^8.1.1"
 	}
 }

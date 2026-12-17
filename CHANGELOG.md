@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-17
+
+### Added
+
+- **The addresses in a game's introduction.** `introductionLinks(game)`, from `@dimm-city/dc-solo-rpg/parser`, lists every picture, link, recording and other address in the introduction, in Markdown or HTML. The game shows an introduction's pictures, but they are not in the deck, so a server that checks only `card.image` missed them.
+
+### Changed
+
+- **`marked` moves to version 18.** In version 17, an introduction full of unclosed emphasis (`*a *a *a`) could stall the page for many seconds.
+
+### Fixed
+
+- **Game files saved on Windows are read.** Windows line endings (CRLF) and a byte order mark made the parser say that the frontmatter was wrong.
+- **A missing `---` between two cards is named.** The error now says after which card, beside the wrong count.
+- **No card is skipped without an error.** The parser could have left out a card with only a console warning. Any such failure is now a `ValidationError`.
+
 ## [0.5.0] - 2026-12-17
 
 ### Added

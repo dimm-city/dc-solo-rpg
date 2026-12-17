@@ -3,7 +3,6 @@
  * Parses .game.md files into game configuration objects
  */
 
-import { logger } from '../utils/logger.js';
 import { DIFFICULTY, DIFFICULTY_BY_NAME } from '../constants/difficulty.js';
 
 /**
@@ -261,10 +260,15 @@ function parseCardSection(section) {
 	};
 }
 
+/** A card heading, such as `### Event` or `#### Narrative: return-king` */
+const CARD_HEADING =
+	/^#{3,4}\s+(?:primary[ -]success|failure[ -]counter|narrative|challenge|event)\s*(?::.*)?$/gim;
+
 /**
  * Parse all card sections from card deck markdown
  * @param {string} cardDeckContent - Card deck section
- * @returns {object} Cards grouped by type
+ * @returns {{cardsByType: object, merged: string[]}} Cards grouped by type, and a message for
+ *   each card that holds another card's heading
  */
 function parseCardDeck(cardDeckContent) {
 	// Split at the separator lines; a separator closing the file (the deck text is trimmed, so it
@@ -280,6 +284,7 @@ function parseCardDeck(cardDeckContent) {
 		challenge: [],
 		event: []
 	};
+	const merged = [];
 
 	for (const section of cardSections) {
 		// Skip the "# Card Deck" heading
@@ -287,36 +292,33 @@ function parseCardDeck(cardDeckContent) {
 			continue;
 		}
 
-		try {
-			const card = parseCardSection(section);
+		const card = parseCardSection(section);
 
-			// Special handling for narrative with modifiers
-			if (card.type === 'narrative' && card.modifiers.special) {
-				const key = `narrative-${card.modifiers.special}`;
-				cardsByType[key].push(card);
-			} else if (cardsByType[card.type]) {
-				cardsByType[card.type].push(card);
-			} else {
-				throw new ValidationError(`Unknown card type: ${card.type}`);
-			}
-		} catch (error) {
-			if (error instanceof ValidationError) {
-				throw error;
-			}
-			// Skip sections that don't parse (like extra whitespace)
-			logger.warn('Skipping card section:', error.message);
+		// Special handling for narrative with modifiers
+		if (card.type === 'narrative' && card.modifiers.special) {
+			const key = `narrative-${card.modifiers.special}`;
+			cardsByType[key].push(card);
+		} else if (cardsByType[card.type]) {
+			cardsByType[card.type].push(card);
+		} else {
+			throw new ValidationError(`Unknown card type: ${card.type}`);
+		}
+
+		if (section.match(CARD_HEADING)?.length > 1) {
+			merged.push(`A "---" line may be missing after the card "${card.description}"`);
 		}
 	}
 
-	return cardsByType;
+	return { cardsByType, merged };
 }
 
 /**
  * Validate card counts
  * @param {object} cardsByType - Cards grouped by type
+ * @param {string[]} merged - Messages that explain a wrong count (see parseCardDeck)
  * @throws {ValidationError} If counts are incorrect
  */
-function validateCardCounts(cardsByType) {
+function validateCardCounts(cardsByType, merged) {
 	const errors = [];
 
 	// Required exact counts
@@ -360,7 +362,7 @@ function validateCardCounts(cardsByType) {
 	}
 
 	if (errors.length > 0) {
-		throw new ValidationError(errors);
+		throw new ValidationError([...errors, ...merged]);
 	}
 }
 
@@ -597,8 +599,10 @@ export function parseGameFile(markdown, { baseUrl } = {}) {
 	}
 
 	try {
-		// 1. Parse frontmatter
-		const { frontmatter, content } = parseFrontmatter(markdown);
+		// 1. Parse frontmatter, without what a Windows editor adds (a byte order mark, CRLF)
+		const { frontmatter, content } = parseFrontmatter(
+			markdown.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')
+		);
 
 		// 2. Split into sections
 		const { introduction, cardDeck } = splitSections(content);
@@ -607,10 +611,10 @@ export function parseGameFile(markdown, { baseUrl } = {}) {
 		const introductionSections = parseIntroduction(introduction);
 
 		// 4. Parse card deck
-		const cardsByType = parseCardDeck(cardDeck);
+		const { cardsByType, merged } = parseCardDeck(cardDeck);
 
 		// 5. Validate card counts
-		validateCardCounts(cardsByType);
+		validateCardCounts(cardsByType, merged);
 
 		// 6. Assign cards to deck positions
 		const deck = assignCardsToDeck(cardsByType);

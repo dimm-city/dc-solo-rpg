@@ -147,22 +147,27 @@ What the site provides:
 
 ## Checking a Game File on a Server
 
-`@dimm-city/dc-solo-rpg/parser` is the game file parser on its own. It loads no Svelte component, stylesheet or other package, so plain Node can import it: a server can check a `.game.md` file that somebody uploads before it stores it.
+`@dimm-city/dc-solo-rpg/parser` is the game file parser on its own. It loads no Svelte component or stylesheet and needs no browser, so plain Node can import it: a server can check a `.game.md` file that somebody uploads before it stores it.
 
 ```js
-import { parseGameFile, ValidationError } from '@dimm-city/dc-solo-rpg/parser';
+import { introductionLinks, parseGameFile, ValidationError } from '@dimm-city/dc-solo-rpg/parser';
 
 try {
 	const game = parseGameFile(text); // the file's text
 	console.log(game.deck.length); // 52
 	console.log(game.deck.filter((card) => card.image).map((card) => card.image.src));
+	console.log(introductionLinks(game)); // [{ element: 'img', attribute: 'src', value: 'art/x.jpg' }]
 } catch (error) {
 	if (!(error instanceof ValidationError)) throw error;
 	console.log(error.errors); // what is wrong with the file, as a list of messages
 }
 ```
 
-Without a `baseUrl`, `card.image.src` is the path or web address as the author wrote it. `card.image` is `null` for a card without a picture. Only a picture on a line of its own in a card counts: one inside a paragraph or in the introduction is left in the text. The entry also exports `gameConfigOf`, which makes the `game` that `GamePage` plays.
+Without a `baseUrl`, `card.image.src` is the path or web address as the author wrote it. `card.image` is `null` for a card without a picture. Only a picture on a line of its own in a card counts: one inside a paragraph stays in the story, which shows it as text.
+
+The introduction is different: the game shows its Markdown and HTML, pictures included. `introductionLinks` lists every address in it (`src`, `srcset`, `href`, `poster` and so on, and any CSS, which can hold one), so check these as well as the cards' pictures. A `value` is as the author wrote it, and a `srcset` or CSS value can hold more than one address.
+
+The entry also exports `gameConfigOf`, which makes the `game` that `GamePage` plays.
 
 ## Authentication Setup
 
