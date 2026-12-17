@@ -207,9 +207,10 @@ When deploying to production:
 
 ## Releasing
 
-Set the new version in `package.json`, add it to `CHANGELOG.md`, merge to `main`, then push a tag
-`v` + that version (for example `v0.3.0`). The [Publish to npm](.github/workflows/publish.yml)
-workflow checks, builds and publishes it, using npm trusted publishing: no npm login or token.
+Set the new version in `package.json`, add it to `CHANGELOG.md` and merge to `main`. Then either
+run the [Publish to npm](.github/workflows/publish.yml) workflow by hand on `main` ("Run
+workflow"), which publishes that version and makes its tag (`v0.4.0`), or push the tag yourself.
+The workflow checks, builds and publishes, using npm trusted publishing: no npm login or token.
 
 ## Contributing
 

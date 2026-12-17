@@ -1,16 +1,20 @@
 name: Publish to npm
 
-# Publishes the package when a version tag (v0.3.0, v0.3.1, ...) is pushed. npm trusted
-# publishing (OIDC): npm accepts this workflow without a token, once it is added as a trusted
-# publisher in the package's settings on npmjs.com.
+# Publishes the package, in one of two ways:
+# - a version tag (v0.3.0, v0.3.1, ...) is pushed; or
+# - "Run workflow" on main: it publishes package.json's version, then makes the tag
+#   v<version> on the commit it published, so a release needs no tag pushed by hand.
+# npm trusted publishing (OIDC): npm accepts this workflow without a token, once it is added as a
+# trusted publisher in the package's settings on npmjs.com.
 
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # the by-hand run makes the version's tag
   id-token: write # npm trusted publishing (OIDC)
 
 jobs:
@@ -24,10 +28,30 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false # no cache in a release build
       - name: The tag matches package.json's version
+        if: github.event_name == 'push'
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - name: A by-hand run is on main, and its version has no tag yet
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "main"
+          tag="v$(node -p "require('./package.json').version")"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "$tag exists already: set a new version in package.json first" >&2
+            exit 1
+          fi
       - run: npm ci
       - run: npm run lint
       - run: npm run check
       - run: npx vitest run
       # prepublishOnly builds dist (svelte-package) and runs publint
       - run: npm publish
+      # Made with the workflow's own token, which starts no second run of this workflow
+      - name: Tag the published commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
